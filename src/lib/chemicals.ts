@@ -18,6 +18,9 @@ export type Chemical = {
   formula: string;
   /** Distinguishes a display label for a mixture from a molecular formula. */
   formulaKind?: "molecular" | "mixture";
+  /** Reference for entries added with the user's approval beyond simlab. */
+  sourceUrl?: string;
+  catalogOrigin?: "simlab" | "approved-extension";
   color: string;
   concentration?: string;
   category: ChemicalCategory;
@@ -1823,7 +1826,80 @@ const chemicalCatalog: Omit<Chemical, "hazard">[] = [
     "solidColorEnd": "#f8fafc",
     "solidType": "chunk",
     "molarMass": 306.0
-  }
+  },
+  {
+    id: "nahco3", name: "Sodium bicarbonate", formula: "NaHCO₃",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "powder", molarMass: 84.01, carbonate: true,
+    description: "White crystalline sodium hydrogencarbonate powder.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/516892",
+  },
+  {
+    id: "k2co3", name: "Potassium carbonate", formula: "K₂CO₃",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "powder", molarMass: 138.21, carbonate: true,
+    hazardous: true, description: "White hygroscopic salt. Irritating; forms an alkaline solution in water.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/11430",
+  },
+  {
+    id: "nh4no3", name: "Ammonium nitrate", formula: "NH₄NO₃",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "crystal", molarMass: 80.04, hazardous: true,
+    description: "Colorless to white crystalline oxidizing salt. Can intensify fire; not classified here as a flammable fuel.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/22985",
+  },
+  {
+    id: "nh4_2so4", name: "Ammonium sulfate", formula: "(NH₄)₂SO₄",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "crystal", molarMass: 132.14,
+    description: "White crystalline ammonium salt of sulfuric acid.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/6097028",
+  },
+  {
+    id: "na2s2o3", name: "Sodium thiosulfate", formula: "Na₂S₂O₃",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "crystal", molarMass: 158.11,
+    description: "White crystalline reducing agent, represented in its anhydrous form.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/24477",
+  },
+  {
+    id: "na2so3", name: "Sodium sulfite", formula: "Na₂SO₃",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "powder", molarMass: 126.05, hazardous: true,
+    description: "White reducing salt. Marked hazardous for irritation and sulfite sensitivity.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/24437",
+  },
+  {
+    id: "na3po4", name: "Trisodium phosphate", formula: "Na₃PO₄",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "crystal", molarMass: 163.94,
+    hazardous: true, corrosive: true,
+    description: "White anhydrous alkaline salt. Corrosive to skin and eyes.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/24243",
+  },
+  {
+    id: "mgco3", name: "Magnesium carbonate", formula: "MgCO₃",
+    category: "salt", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "powder", molarMass: 84.31, carbonate: true,
+    description: "White magnesium carbonate powder, represented in its anhydrous form.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/11029",
+  },
+  {
+    id: "urea", name: "Urea", formula: "CO(NH₂)₂",
+    category: "organic", state: "solid", color: "#ffffff", liquidColor: "transparent",
+    solidColor: "#ffffff", solidType: "crystal", molarMass: 60.06,
+    description: "White crystalline carbamide, a carbonyl compound with two amine groups.",
+    catalogOrigin: "approved-extension",
+    sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/1176",
+  },
 ];
 
 /** Preserve the source flags while exposing the safety flag used by the bench. */

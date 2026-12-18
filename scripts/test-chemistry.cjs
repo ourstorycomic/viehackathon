@@ -49,6 +49,7 @@ const {
 } = require(path.join(outputDirectory, "reactionPresentation.js"));
 
 test("catalog identifiers are unique and resolve to their own entries", () => {
+  assert.equal(labChemicals.length, 137);
   assert.equal(new Set(labChemicals.map((chemical) => chemical.id)).size, labChemicals.length);
   for (const chemical of labChemicals) {
     assert.ok(chemical.id.trim(), "Every chemical needs an identifier");
@@ -57,6 +58,21 @@ test("catalog identifiers are unique and resolve to their own entries", () => {
   for (const id of ["", "not-a-chemical", "constructor", "__proto__"]) {
     assert.equal(getChemicalById(id), undefined);
   }
+});
+
+test("the nine approved additions have traceable formulas and safety flags", () => {
+  const additions = labChemicals.filter((chemical) => chemical.catalogOrigin === "approved-extension");
+  assert.deepEqual(additions.map((chemical) => chemical.id), [
+    "nahco3", "k2co3", "nh4no3", "nh4_2so4", "na2s2o3",
+    "na2so3", "na3po4", "mgco3", "urea",
+  ]);
+  for (const chemical of additions) {
+    assert.match(chemical.sourceUrl, /^https:\/\/pubchem\.ncbi\.nlm\.nih\.gov\/compound\/\d+$/);
+    assert.equal(chemical.state, "solid");
+  }
+  assert.equal(getChemicalById("nh4no3").hazard, true);
+  assert.ok(!getChemicalById("nh4no3").flammable);
+  assert.equal(getChemicalById("na3po4").corrosive, true);
 });
 
 test("catalog entries expose names, formulas, states, and colors", () => {
