@@ -16,6 +16,8 @@ export type Chemical = {
   id: string;
   name: string;
   formula: string;
+  /** Distinguishes a display label for a mixture from a molecular formula. */
+  formulaKind?: "molecular" | "mixture";
   color: string;
   concentration?: string;
   category: ChemicalCategory;
@@ -198,11 +200,12 @@ const chemicalCatalog: Omit<Chemical, "hazard">[] = [
   {
     "id": "quytim",
     "name": "Litmus",
-    "formula": "-",
+    "formula": "Mixture",
+    "formulaKind": "mixture",
     "color": "#8855aa",
     "category": "indicator",
     "state": "solid",
-    "description": "Litmus, solid.",
+    "description": "Litmus indicator mixture on paper. Mixture is a display label, not a molecular formula.",
     "liquidColor": "rgba(136,85,170,0.6)",
     "liquidColorEnd": "rgba(136,85,170,0.3)",
     "solidColor": "#8855aa",

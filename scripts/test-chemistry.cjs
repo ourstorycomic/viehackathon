@@ -64,10 +64,18 @@ test("catalog entries expose names, formulas, states, and colors", () => {
   for (const chemical of labChemicals) {
     assert.ok(chemical.name.trim(), chemical.id);
     assert.ok(chemical.formula.trim(), chemical.id);
+    assert.doesNotMatch(chemical.formula, /^(?:-|unknown|N\/A)$/i, chemical.id);
     assert.ok(states.has(chemical.state), chemical.id);
     assert.ok(chemical.color.trim(), chemical.id);
     assert.ok(chemical.liquidColor.trim(), chemical.id);
   }
+});
+
+test("litmus has an explicit mixture label rather than a fabricated formula", () => {
+  const litmus = getChemicalById("quytim");
+  assert.equal(litmus.formula, "Mixture");
+  assert.equal(litmus.formulaKind, "mixture");
+  assert.match(litmus.description, /not a molecular formula/);
 });
 
 test("the bench hazard flag preserves every source safety flag", () => {
