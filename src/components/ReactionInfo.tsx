@@ -4,6 +4,8 @@ import React from "react";
 import { REACTION_TYPE_LABELS, type ReactionResult } from "@/lib/reactions";
 import { BookOpen, RotateCcw } from "lucide-react";
 import { ReactionVideoResources } from "./ExperimentMedia";
+import { equationMarkup } from "@/lib/equationMarkup";
+import "./ReactionInfo.css";
 
 interface ReactionInfoProps {
   reaction: ReactionResult;
@@ -41,7 +43,9 @@ export default function ReactionInfo({
         <p>{reaction.description}</p>
         <div className="reaction-equation">
           <span>Phương trình</span>
-          <strong>{reaction.equation}</strong>
+          {reaction.equationHtml ? (
+            <strong aria-label={reaction.equation} dangerouslySetInnerHTML={{ __html: equationMarkup(reaction.equationHtml) }} />
+          ) : <strong>{reaction.equation}</strong>}
         </div>
         <h3>Hiện tượng quan sát</h3>
         <ol>

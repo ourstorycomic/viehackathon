@@ -1,0 +1,6 @@
+.reaction-equation strong { display: block; overflow-wrap: anywhere; }
+.reaction-equation strong span { display: inline; font-size: inherit; font-weight: inherit; }
+.reaction-equation strong .text-white, .reaction-equation strong .text-gray-200, .reaction-equation strong .text-gray-300 { color: #33483d; }
+.reaction-equation strong .text-chemical-red { color: #ad3333; }
+.reaction-equation strong .text-chemical-blue { color: #225c9b; }
+.reaction-equation strong .text-chemical-orange { color: #955021; }
