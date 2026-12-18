@@ -4,6 +4,8 @@ const os = require("node:os");
 const path = require("node:path");
 const { after, test } = require("node:test");
 const ts = require("typescript");
+const { equationAtomCounts } = require("./chemistry-equations.cjs");
+const sourceManifest = require("./fixtures/chemistry-source.json");
 
 // Compile only the library modules. These checks do not need React or an API key.
 const libraryDirectory = path.resolve(__dirname, "../src/lib");
@@ -368,4 +370,34 @@ test("the shared chemistry entry point exports the complete offline API", () => 
   assert.ok(reaction.equationHtml);
   assert.ok(api.reactionPresentation(reaction).channels.length);
   assert.ok(api.getHeatingReaction("caco3").equationHtml);
+});
+
+test("catalog, reaction pairs, heating cases, and lessons preserve source membership", () => {
+  assert.deepEqual(
+    labChemicals.filter((chemical) => chemical.catalogOrigin !== "approved-extension").map((chemical) => chemical.id).sort(),
+    sourceManifest.chemicalIds,
+  );
+  assert.deepEqual(
+    reactionDefinitions.map((definition) => [...definition.reactants].sort().join("+")).sort(),
+    sourceManifest.pairKeys,
+  );
+  assert.deepEqual(heatingDefinitions.map((definition) => definition.chemicalId).sort(), sourceManifest.heatingIds);
+  assert.deepEqual(experiments.map((experiment) => experiment.id).sort(), sourceManifest.experimentIds);
+  for (const id of sourceManifest.excludedIds) assert.equal(getChemicalById(id), undefined, id);
+});
+
+test("all 154 quantitative source equations conserve atoms", () => {
+  const quantitative = [...reactionDefinitions, ...heatingDefinitions].filter((definition) =>
+    definition.type !== "none" && !/\.\.\.|Protein|Litmus|Methyl orange|Phenolphthalein|Starch/.test(definition.equation));
+  assert.equal(quantitative.length, 154);
+  const equations = [...quantitative.map((definition) => definition.equation), getReaction("cu", "hno3").equation];
+  for (const equation of equations) {
+    const { left, right } = equationAtomCounts(equation);
+    for (const symbol of new Set([...Object.keys(left), ...Object.keys(right)])) {
+      assert.ok(Math.abs((left[symbol] || 0) - (right[symbol] || 0)) < 1e-8, `${symbol}: ${equation}`);
+    }
+  }
+  // Control case: the original incorrect carbonate coefficient must fail.
+  const { left, right } = equationAtomCounts("Na2CO3 + H2SO4 -> 2Na2SO4 + H2O + CO2".replace("->", "\u2192"));
+  assert.notEqual(left.Na, right.Na);
 });
