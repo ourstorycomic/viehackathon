@@ -38,7 +38,7 @@ export default function DailyQuestions({ person }: { person: string }) {
         <header className="daily-heading">
           <p className="daily-eyebrow">MỖI NGÀY MỘT CHÚT HÓA HỌC</p>
           <h1>5 câu hỏi. <span>Một thói quen tốt.</span></h1>
-          <p>Ôn lại kiến thức Hóa, khám phá điều mới và nối dài chuỗi học tập của bạn.</p>
+          <p>Luyện phương trình Hóa cơ bản qua 5 câu trắc nghiệm. Mỗi câu chọn một đáp án A, B, C hoặc D.</p>
           <div className="daily-date"><span aria-hidden="true">◷</span> {dateLabel(today)} · Đổi câu hỏi lúc 00:00, giờ Việt Nam</div>
         </header>
 
@@ -99,7 +99,7 @@ export default function DailyQuestions({ person }: { person: string }) {
 
             <section className="daily-how-card">
               <h2>Một chút mỗi ngày</h2>
-              <ul><li>5 câu hỏi Hóa mới mỗi ngày.</li><li>Trả lời đủ 5 câu để tính một ngày, không cần đúng tất cả.</li><li>Bỏ lỡ một ngày sẽ ngắt chuỗi.</li></ul>
+              <ul><li>5 câu trắc nghiệm phương trình đơn giản mỗi ngày.</li><li>Chọn sản phẩm hoặc hệ số cân bằng từ 4 đáp án A–D.</li><li>Trả lời đủ 5 câu để tính một ngày, không cần đúng tất cả.</li><li>Bỏ lỡ một ngày sẽ ngắt chuỗi.</li></ul>
               <p>{person === "guest" ? "Bạn đang học với tư cách khách. Tiến độ khách được lưu riêng trên trình duyệt này." : "Tiến độ được lưu riêng cho tài khoản của bạn trên trình duyệt này."} Hãy quay lại bằng cùng trình duyệt để tiếp tục chuỗi.</p>
             </section>
           </aside>

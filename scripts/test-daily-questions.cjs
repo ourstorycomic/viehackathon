@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const ts = require("typescript");
+const { equationAtomCounts } = require("./chemistry-equations.cjs");
 
 // Load the pure TypeScript module without adding a test runtime dependency.
 const filename = path.join(__dirname, "../src/lib/dailyQuestions.ts");
@@ -34,6 +35,25 @@ test("question bank has unique IDs and four valid choices per question", () => {
 test("the Vietnamese day changes exactly at 17:00 UTC, independently of host timezone", () => {
     assert.equal(getStudyDate(new Date("2026-12-31T16:59:59.999Z")), "2026-12-31");
     assert.equal(getStudyDate(new Date("2026-12-31T17:00:00.000Z")), "2027-01-01");
+});
+
+test("all exercises are four-choice equations with balanced correct answers", () => {
+    for (const question of CHEMISTRY_QUESTIONS) {
+        assert.ok(["products", "balance"].includes(question.kind));
+        assert.ok(question.prompt.includes("→"));
+        const { left, right } = equationAtomCounts(question.equation);
+        assert.deepEqual(left, right, question.id);
+        if (question.kind === "products") {
+            assert.equal(question.equation.split("→")[1].trim(), question.options[question.correctAnswer]);
+        } else {
+            const selected = question.options[question.correctAnswer].split(",").map(Number);
+            const gcd = (a, b) => b ? gcd(b, a % b) : a;
+            assert.ok(selected.every((coefficient) => Number.isInteger(coefficient) && coefficient >= 1));
+            assert.equal(selected.reduce(gcd), 1, question.id + " uses smallest coefficients");
+            const equationCoefficients = question.equation.split(/[→+]/).map((term) => Number(term.trim().match(/^\d+/)?.[0] ?? 1));
+            assert.deepEqual(selected, equationCoefficients, question.id);
+        }
+    }
 });
 test("date arithmetic handles leap days, month ends, and year ends", () => {
     assert.equal(shiftDate("2028-02-28", 1), "2028-02-29");
@@ -166,4 +186,23 @@ test("legacy bench history belongs only to guests and never overrides the new re
     const latest = finishDay(emptyProgress(), "2026-12-18", 2);
     saveDailyProgress(storage, "guest", latest);
     assert.deepEqual(readDailyProgress(storage, "guest"), latest);
+});
+
+test("replacing the general bank preserves earned streaks without reusing old choices", () => {
+    const oldAnswers = { "molar-water": 0, rusting: 1, "identify-base": 2, "covalent-hydrogen": 3, "calcium-carbonate": 0 };
+    const migrated = parseProgress(JSON.stringify({ version: 1, days: { "2026-12-17": oldAnswers } }));
+    assert.equal(getStreakSummary(migrated, "2026-12-18").current, 1);
+    assert.equal(getDaySummary(migrated, "2026-12-17").answered, 0);
+    const continued = finishDay(mergeProgress(emptyProgress(), migrated), "2026-12-18");
+    const restored = parseProgress(JSON.stringify(continued));
+    assert.equal(getStreakSummary(restored, "2026-12-18").current, 2);
+    assert.equal(getStreakSummary(restored, "2026-12-18").longest, 2);
+});
+
+test("partial or invalid old answers cannot migrate a completed day", () => {
+    const oldAnswers = { "molar-water": 0, rusting: 1, "identify-base": 2, "covalent-hydrogen": 3 };
+    for (const extra of [{}, { "calcium-carbonate": 4 }, { "calcium-carbonate": "0" }]) {
+        const progress = parseProgress(JSON.stringify({ version: 1, days: { "2026-12-17": { ...oldAnswers, ...extra } } }));
+        assert.equal(getStreakSummary(progress, "2026-12-18").current, 0);
+    }
 });

@@ -42,7 +42,8 @@ export function useDailyQuestions(person: string) {
       const hasMissingAnswers = Object.entries(merged.days).some(([date, answers]) =>
         Object.keys(answers).some((id) => incoming.days[date]?.[id] === undefined),
       );
-      if (hasMissingAnswers) {
+      const hasMissingCompletions = merged.completedDays?.some((date) => !incoming.completedDays?.includes(date));
+      if (hasMissingAnswers || hasMissingCompletions) {
         try {
           saveDailyProgress(window.localStorage, person, merged);
           setStorageUnavailable(false);
