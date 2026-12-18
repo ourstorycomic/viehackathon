@@ -229,8 +229,24 @@
 
 .bench-toolbar-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
+
+.bench-daily-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid #8aaf8c;
+  border-radius: 999px;
+  background: #e7f2e6;
+  color: #2c5d40;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bench-daily-link:hover { background: #dbead9; }
+.bench-daily-link:focus-visible { outline: 3px solid #50876c; outline-offset: 3px; }
 
 .bench-toolbar > button:disabled,
 .bench-toolbar-actions button:disabled {

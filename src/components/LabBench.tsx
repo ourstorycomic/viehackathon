@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import ChemicalShelf from "@/components/chemical-shelf/ChemicalShelf";
 import ChemistryBenchWelcome from "@/components/chemical-shelf/ChemistryBenchWelcome";
 import { shelfChemicals } from "@/components/chemical-shelf/catalog";
@@ -205,6 +206,7 @@ export default function LabBench() {
             ))}
           </div>
           <div className="bench-toolbar-actions">
+            <Link href="/daily-question" className="bench-daily-link">Daily Question</Link>
             <button type="button" onClick={() => setExperimentsOpen(true)}>
               Experiments
             </button>
