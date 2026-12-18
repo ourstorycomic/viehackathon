@@ -162,6 +162,7 @@ export function getReaction(
   }
 
   const result = resultFromDefinition(selected, conditions);
+  result.medium = [a, b].some((chemical) => chemical.state === "liquid" || chemical.state === "aqueous") ? "liquid" : "dry";
   if (result.unverified) return result;
   if (required.some((satisfied) => !satisfied)) {
     return {
@@ -196,6 +197,7 @@ export function getHeatingReaction(
     : "Sufficient heating for the recorded thermal decomposition is required."];
   if (chemical.id === "cuo") conditions.push("The recorded CuO decomposition requires a temperature above 1000 °C.");
   const result = resultFromDefinition(definition, conditions);
+  result.medium = chemical.state === "liquid" || chemical.state === "aqueous" ? "liquid" : "dry";
   if (settings.heated || (combustion && settings.ignited)) return result;
   return {
     ...result, type: "none", status: "pending-conditions", pendingConditions: true,

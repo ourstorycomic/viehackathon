@@ -41,6 +41,7 @@ export interface ReactionResult {
   heatChange: HeatChange;
   conditions: string[];
   effects: ReactionEffect[];
+  medium?: "liquid" | "dry";
   pendingConditions?: boolean;
   unverified?: boolean;
 }

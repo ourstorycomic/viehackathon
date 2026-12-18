@@ -46,6 +46,8 @@ const {
   reactionGasLabels,
   isReactionEffectType,
   isReactionGas,
+  reactionPresentation,
+  channelActivity,
 } = require(path.join(outputDirectory, "reactionPresentation.js"));
 const { reactionDefinitions } = require(path.join(outputDirectory, "reactionData.js"));
 const { heatingDefinitions } = require(path.join(outputDirectory, "heatingData.js"));
@@ -277,4 +279,55 @@ test("heating lookup covers all fourteen source cases and rejects missing cases"
   assert.equal(getHeatingReaction("caco3", "ignited").pendingConditions, true);
   assert.equal(getHeatingReaction("caco3", "invalid").unverified, true);
   assert.equal(getHeatingReaction("h2o2").heatChange, "exothermic");
+});
+
+test("presentation uses finite valid channels for every pair, mode, and heating case", () => {
+  const results = reactionDefinitions.flatMap(({ reactants: [a, b] }) => reactionModes.map((mode) => getReaction(a, b, mode)));
+  results.push(...heatingDefinitions.map((definition) => getHeatingReaction(definition.chemicalId)));
+  for (const result of results) {
+    const view = reactionPresentation(result);
+    assert.ok(Number.isFinite(view.durationMs) && view.durationMs >= 0);
+    if (result.type === "none" || result.unverified || result.pendingConditions) assert.deepEqual(view.channels, []);
+    for (const channel of view.channels) {
+      assert.ok(isReactionEffectType(channel.kind));
+      assert.ok(channel.durationMs > 0 && Number.isFinite(channel.durationMs));
+      assert.ok(channel.delayMs >= 0 && Number.isFinite(channel.delayMs));
+      assert.ok(channel.label.trim());
+      assert.equal(channelActivity(channel, -1), 0);
+      assert.equal(channelActivity(channel, view.durationMs), 0);
+    }
+  }
+  assert.deepEqual(reactionPresentation(null).channels, []);
+});
+
+test("colorless gases, magnesium light, and ordinary crystals have distinct effects", () => {
+  const no = reactionPresentation(getReaction("cu", "hno3"));
+  assert.equal(no.gasIsColorless, true);
+  assert.ok(no.gasLabel.includes("NO"));
+  assert.ok(!no.channels.some((channel) => channel.kind === "plume"));
+  const no2 = reactionPresentation(getReaction("cu", "hno3", "concentrated"));
+  assert.equal(no2.gasIsColorless, false);
+  assert.ok(no2.channels.some((channel) => channel.kind === "plume" && channel.color === "#a34f27"));
+  const sulfur = reactionPresentation(getHeatingReaction("s"));
+  assert.ok(!sulfur.channels.some((channel) => channel.kind === "plume" || channel.kind === "bubbles"));
+  const magnesium = reactionPresentation(getHeatingReaction("mg"));
+  assert.ok(magnesium.channels.some((channel) => channel.kind === "flame" && channel.color === "#f6f8ff"));
+  assert.ok(magnesium.channels.some((channel) => channel.kind === "plume"));
+  assert.ok(!magnesium.channels.some((channel) => channel.kind === "burst" || channel.kind === "bubbles"));
+  const crystals = reactionPresentation(getReaction("pbno32", "ki"));
+  assert.ok(crystals.channels.some((channel) => channel.kind === "precipitate"));
+  assert.ok(!crystals.channels.some((channel) => channel.kind === "sparks" || channel.kind === "flash"));
+  const pulse = reactionPresentation(getReaction("k", "water"));
+  assert.ok(pulse.channels.some((channel) => channel.kind === "burst"));
+  assert.ok(pulse.channels.filter((channel) => channel.kind === "burst").every((channel) => channel.durationMs <= 650));
+});
+
+test("channel activity handles delay, fade, and termination", () => {
+  const channel = { kind: "bubbles", color: "#fff", intensity: "medium", durationMs: 2000, delayMs: 500, label: "Gas" };
+  assert.equal(channelActivity(channel, 400), 0);
+  assert.equal(channelActivity(channel, 500), 0);
+  assert.equal(channelActivity(channel, 1000), 1);
+  assert.ok(channelActivity(channel, 2400) > 0 && channelActivity(channel, 2400) < 1);
+  assert.equal(channelActivity(channel, 2500), 0);
+  assert.equal(channelActivity(channel, Infinity), 0);
 });
