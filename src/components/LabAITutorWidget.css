@@ -1,0 +1,25 @@
+.lab-analyst-card { display: flex; flex-direction: column; margin-bottom: 12px; overflow: hidden; border: 1px solid #d8e3dd; border-radius: 12px; background: #fff; color: #173d34; }
+.lab-analyst-header { display: flex; align-items: center; gap: 10px; padding: 14px; border-bottom: 1px solid #e0e8e4; }
+.lab-analyst-header h2 { margin: 0; font-size: 14px; font-weight: 700; }
+.lab-analyst-header p { margin: 3px 0 0; font-size: 11px; color: #526b63; }
+.lab-analyst-header > button { margin-left: auto; padding: 7px; border-radius: 6px; }
+.lab-analyst-context { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 9px 14px; background: #f1f6f3; font-size: 11px; }
+.lab-analyst-messages { flex: 1; min-height: 140px; overflow-y: auto; overscroll-behavior: contain; padding: 12px; }
+.lab-analyst-message { margin-bottom: 10px; padding: 10px; border: 1px solid #e1e8e4; border-radius: 9px; font-size: 12px; }
+.lab-analyst-message > small { display: block; margin-bottom: 6px; color: #526b63; font-size: 10px; }
+.lab-analyst-message.is-user { margin-left: 24px; background: #edf5f0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-analyst-message.is-warning { background: #fff6ed; border-color: #efd6b7; }
+.lab-analyst-source { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e1e8e4; font-size: 10px; }
+.lab-analyst-source a { color: #176148; text-decoration: underline; }
+.lab-analyst-source > strong, .lab-analyst-source > b { width: 100%; }
+.lab-analyst-suggestions { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px; border-top: 1px solid #e1e8e4; }
+.lab-analyst-suggestions button { padding: 5px 8px; border: 1px solid #d8e3dd; border-radius: 5px; font-size: 10px; }
+.lab-analyst-form { display: flex; gap: 8px; padding: 10px; background: #f1f6f3; }
+.lab-analyst-form input { width: 0; flex: 1; padding: 9px; border: 1px solid #cbdcd2; border-radius: 6px; background: #fff; font-size: 12px; }
+.lab-analyst-form button { padding: 9px 12px; border-radius: 6px; background: #24664f; color: #fff; }
+.lab-analyst button:disabled { opacity: .5; cursor: wait; }
+.lab-analyst button:focus-visible, .lab-analyst input:focus-visible { outline: 2px solid #28755c; outline-offset: 2px; }
+.lab-analyst-alert { position: absolute; right: -2px; top: -2px; width: 10px; height: 10px; border-radius: 50%; background: #c95830; border: 2px solid #fff; }
+@media (max-width: 480px) { .lab-analyst { right: 12px; bottom: 12px; } .lab-analyst-card { max-width: calc(100vw - 24px); max-height: calc(100dvh - 110px); } }
+.lab-analyst { z-index: 160; }
+.lab-analyst-message strong[aria-label] .text-white, .lab-analyst-message strong[aria-label] .text-gray-200, .lab-analyst-message strong[aria-label] .text-gray-300 { color: #33483d; }

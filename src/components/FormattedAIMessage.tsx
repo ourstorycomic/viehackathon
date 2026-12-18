@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
+import { equationMarkup } from "@/lib/equationMarkup";
 
 interface FormattedAIMessageProps {
   content: string;
   className?: string;
+  equation?: { text: string; html: string };
 }
 
 /**
@@ -166,7 +168,7 @@ function renderInlineContent(text: string): React.ReactNode[] {
   });
 }
 
-export function FormattedAIMessage({ content, className = "" }: FormattedAIMessageProps) {
+export function FormattedAIMessage({ content, className = "", equation }: FormattedAIMessageProps) {
   if (!content) return null;
 
   const lines = content.split("\n");
@@ -384,5 +386,11 @@ export function FormattedAIMessage({ content, className = "" }: FormattedAIMessa
     );
   }
 
-  return <div className={`space-y-0.5 text-xs ${className}`}>{renderedElements}</div>;
+  return <div className={`space-y-0.5 text-xs ${className}`}>
+    {equation && <div className="my-2 rounded-md border border-slate-200 bg-slate-50 p-2">
+      <small className="block text-slate-500">Simulation equation</small>
+      <strong aria-label={equation.text} dangerouslySetInnerHTML={{ __html: equationMarkup(equation.html || equation.text) }} />
+    </div>}
+    {renderedElements}
+  </div>;
 }

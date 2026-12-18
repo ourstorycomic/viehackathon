@@ -1481,6 +1481,7 @@ export default function LabBench() {
           chemical1={chemical1}
           chemical2={chemical2}
           activeReaction={activeReaction}
+          conditionMode={conditionMode}
         />
       </div>
       <PracticeFooter>

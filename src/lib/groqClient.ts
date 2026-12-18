@@ -47,12 +47,14 @@ export async function callGroqChat({
   temperature = 0.3,
   max_tokens = 600,
   useCache = true,
+  fallbackReply,
 }: {
   messages: ChatMessage[];
   model?: string;
   temperature?: number;
   max_tokens?: number;
   useCache?: boolean;
+  fallbackReply?: string;
 }): Promise<string> {
   const cacheKey = JSON.stringify({ model, messages });
 
@@ -72,7 +74,7 @@ export async function callGroqChat({
     apiKey.trim() === "" ||
     apiKey === "gsk_your_groq_api_key_here"
   ) {
-    return generateSmartFallback(messages);
+    return fallbackReply ?? generateSmartFallback(messages);
   }
 
   // 3. Thử model chính, nếu model không tồn tại thì tự động thử các model khả dụng khác
@@ -130,7 +132,7 @@ export async function callGroqChat({
   }
 
   // 4. Nếu toàn bộ model trên Groq bị lỗi mạng, dùng fallback tri thức SGK
-  return generateSmartFallback(messages);
+  return fallbackReply ?? generateSmartFallback(messages);
 }
 
 /**

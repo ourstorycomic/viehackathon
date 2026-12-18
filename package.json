@@ -19,6 +19,7 @@
     "test:system:http": "node scripts/test-system-http.mjs",
     "audit:media": "tsx scripts/audit-reaction-media.ts",
     "test:reactions": "tsx scripts/test-reaction-presentation.tsx",
+    "test:view": "tsx scripts/test-view.tsx",
     "test:media:http": "node scripts/test-reaction-media-http.mjs",
     "test:desktop": "tsx scripts/test-desktop-lab.tsx",
     "test:phone:http": "tsx scripts/test-phone-session-http.ts",
