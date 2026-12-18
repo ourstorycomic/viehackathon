@@ -72,7 +72,7 @@ export function useDailyQuestions(person: string) {
   const submitAnswer = useCallback((date: string, questionId: string, choice: number) => {
     if (date !== getStudyDate()) {
       refresh();
-      setAnnouncement("Đã sang ngày mới. Bộ 5 câu hỏi hôm nay đã sẵn sàng.");
+      setAnnouncement("A new study day has started. Today's quiz has been refreshed.");
       return;
     }
     let latest = progressRef.current;

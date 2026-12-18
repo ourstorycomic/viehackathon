@@ -8,7 +8,7 @@ import {
 } from "@/lib/dailyQuestions";
 import { useDailyQuestions } from "./useDailyQuestions";
 
-const dateLabel = (date: string) => new Intl.DateTimeFormat("vi-VN", {
+const dateLabel = (date: string) => new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC", day: "numeric", month: "long", year: "numeric",
 }).format(new Date(`${date}T12:00:00Z`));
 
@@ -16,8 +16,8 @@ export default function DailyQuestions({ person }: { person: string }) {
   const { today, progress, storageUnavailable, announcement, submitAnswer } = useDailyQuestions(person);
 
   if (!today) return (
-    <main className="daily-page" lang="vi">
-      <div className="daily-loading" role="status">Đang chuẩn bị câu hỏi hôm nay…</div>
+    <main className="daily-page" lang="en">
+      <div className="daily-loading" role="status">Preparing today's questions…</div>
     </main>
   );
 
@@ -26,41 +26,48 @@ export default function DailyQuestions({ person }: { person: string }) {
   const streak = getStreakSummary(progress, today);
   const completed = new Set(streak.completedDates);
   const recentDays = Array.from({ length: 7 }, (_, index) => shiftDate(today, index - 6));
+  const available = questions.length === DAILY_QUESTION_COUNT;
 
   return (
-    <main className="daily-page" lang="vi">
+    <main className="daily-page" lang="en">
       <div className="daily-container">
-        <nav className="daily-nav" aria-label="Điều hướng">
-          <Link href="/lab" className="daily-back">← Phòng thí nghiệm</Link>
-          <span className="daily-brand">Câu hỏi Hóa mỗi ngày</span>
+        <nav className="daily-nav" aria-label="Navigation">
+          <Link href="/lab" className="daily-back">← Chemistry lab</Link>
+          <span className="daily-brand">Daily chemistry questions</span>
         </nav>
 
         <header className="daily-heading">
-          <p className="daily-eyebrow">MỖI NGÀY MỘT CHÚT HÓA HỌC</p>
-          <h1>5 câu hỏi. <span>Một thói quen tốt.</span></h1>
-          <p>Luyện phương trình Hóa cơ bản qua 5 câu trắc nghiệm. Mỗi câu chọn một đáp án A, B, C hoặc D.</p>
-          <div className="daily-date"><span aria-hidden="true">◷</span> {dateLabel(today)} · Đổi câu hỏi lúc 00:00, giờ Việt Nam</div>
+          <p className="daily-eyebrow">A LITTLE CHEMISTRY EVERY DAY</p>
+          <h1>5 questions. <span>One good habit.</span></h1>
+          <p>Practise recorded chemical equations. Choose one answer from A, B, C or D.</p>
+          <div className="daily-date"><span aria-hidden="true">◷</span> {dateLabel(today)} · New questions at 00:00, Vietnam time (UTC+7)</div>
         </header>
 
         {storageUnavailable && <p className="daily-storage-warning" role="alert">
-          Trình duyệt đang chặn lưu tiến độ. Bạn vẫn có thể làm bài, nhưng kết quả và chuỗi có thể mất khi đóng hoặc tải lại trang.
+          Your browser could not save progress. You can keep answering, but your answers and streak may be lost when this page closes or reloads.
         </p>}
         <p className="daily-sr-only" role="status">{announcement}</p>
 
         <div className="daily-layout">
-          <section className="daily-quiz" aria-label="Câu hỏi Hóa hôm nay">
+          <section className="daily-quiz" aria-label="Today's chemistry questions">
             <div className="daily-progress-card">
               <div className="daily-section-heading">
-                <div><p className="daily-eyebrow">THỬ THÁCH HÔM NAY</p><h2>{summary.completed ? "Bạn đã hoàn thành!" : "Từng câu một, tiến bộ mỗi ngày"}</h2></div>
+                <div><p className="daily-eyebrow">TODAY'S CHALLENGE</p><h2>{summary.completed ? "You have completed today's quiz!" : available ? "One question at a time" : "No quiz available today"}</h2></div>
                 <span className="daily-count">{summary.answered}<span> / {DAILY_QUESTION_COUNT}</span></span>
               </div>
-              <progress className="daily-progress" value={summary.answered} max={DAILY_QUESTION_COUNT} aria-label="Số câu đã hoàn thành" />
-              <p>{summary.completed ? `Đúng ${summary.correct}/${DAILY_QUESTION_COUNT} câu · Hôm nay đã được ghi nhận vào chuỗi.` : "Trả lời đủ 5 câu để tích chuỗi. Mỗi câu đều có giải thích giúp bạn học thêm."}</p>
+              <progress className="daily-progress" value={summary.answered} max={DAILY_QUESTION_COUNT} aria-label="Questions completed" />
+              <p>{summary.completed ? `${summary.correct}/${DAILY_QUESTION_COUNT} correct · Today has been added to your streak.` : available ? "Answer all five questions to complete the day. Every answer includes an explanation." : "An empty day does not count as a completed quiz."}</p>
             </div>
 
-            {summary.completed && <section className="daily-complete" role="status" aria-label="Kết quả hôm nay">
+            {!available && <section className="daily-empty" role="status">
+              <h2>No recorded equations available</h2>
+              <p>There are not enough verified, recorded chemistry results for five questions. Please check again later.</p>
+              <Link href="/lab">Return to the chemistry lab →</Link>
+            </section>}
+
+            {summary.completed && <section className="daily-complete" role="status" aria-label="Today's results">
               <span className="daily-complete-icon" aria-hidden="true">✓</span>
-              <div><h2>Thêm một ngày học Hóa!</h2><p>Bạn trả lời đúng <strong>{summary.correct}/5 câu</strong> và đang có chuỗi <strong>{streak.current} ngày</strong>. Hẹn bạn ngày mai với 5 câu hỏi mới.</p><a href="#daily-question-list">Xem lại đáp án và giải thích ↓</a></div>
+              <div><h2>Another day of chemistry!</h2><p>You answered <strong>{summary.correct}/5 correctly</strong> and your streak is <strong>{streak.current} days</strong>. Come back tomorrow for five more questions.</p><a href="#daily-question-list">Review the answers and explanations ↓</a></div>
             </section>}
 
             <div id="daily-question-list" className="daily-question-list" key={today}>
@@ -74,37 +81,37 @@ export default function DailyQuestions({ person }: { person: string }) {
             </div>
           </section>
 
-          <aside className="daily-sidebar" aria-label="Chuỗi học tập">
+          <aside className="daily-sidebar" aria-label="Study streak">
             <section className={`daily-streak-card ${summary.completed ? "is-complete" : ""}`}>
-              <div className="daily-streak-top"><span className="daily-flame" aria-hidden="true">🔥</span><span>CHUỖI HỌC TẬP</span></div>
-              <div className="daily-streak-value">{streak.current}<span>ngày liên tiếp</span></div>
-              <p>{summary.completed ? "Hôm nay đã hoàn thành. Giữ nhịp này vào ngày mai nhé!" : streak.current > 0 ? "Hoàn thành 5 câu hôm nay để nối dài chuỗi của bạn." : "Bắt đầu chuỗi của bạn bằng 5 câu hỏi hôm nay."}</p>
-              <div className="daily-streak-record"><span>Kỷ lục của bạn</span><strong>{streak.longest} ngày</strong></div>
+              <div className="daily-streak-top"><span className="daily-flame" aria-hidden="true">🔥</span><span>STUDY STREAK</span></div>
+              <div className="daily-streak-value">{streak.current}<span>consecutive days</span></div>
+              <p>{summary.completed ? "Today is complete. Keep it going tomorrow!" : streak.current > 0 ? "Complete all five questions today to continue your streak." : "Start your streak with today's five questions."}</p>
+              <div className="daily-streak-record"><span>Your best streak</span><strong>{streak.longest} days</strong></div>
             </section>
 
             <section className="daily-week-card">
-              <h2>7 ngày gần đây</h2>
+              <h2>The last 7 days</h2>
               <ol className="daily-week">
                 {recentDays.map((date) => {
                   const done = completed.has(date);
                   const day = new Date(`${date}T12:00:00Z`);
-                  const weekday = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][day.getUTCDay()];
-                  return <li key={date} className={`${done ? "is-done" : ""} ${date === today ? "is-today" : ""}`} aria-current={date === today ? "date" : undefined} aria-label={`${dateLabel(date)}: ${done ? "đã hoàn thành" : "chưa hoàn thành"}`}>
+                  const weekday = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][day.getUTCDay()];
+                  return <li key={date} className={`${done ? "is-done" : ""} ${date === today ? "is-today" : ""}`} aria-current={date === today ? "date" : undefined} aria-label={`${dateLabel(date)}: ${done ? "completed" : "not completed"}`}>
                     <span>{weekday}</span><span className="daily-day-circle" aria-hidden="true">{done ? "✓" : day.getUTCDate()}</span>
                   </li>;
                 })}
               </ol>
-              <p><span className="daily-legend-dot" /> Đã hoàn thành 5 câu</p>
+              <p><span className="daily-legend-dot" /> All five questions completed</p>
             </section>
 
             <section className="daily-how-card">
-              <h2>Một chút mỗi ngày</h2>
-              <ul><li>5 câu trắc nghiệm phương trình đơn giản mỗi ngày.</li><li>Chọn sản phẩm hoặc hệ số cân bằng từ 4 đáp án A–D.</li><li>Trả lời đủ 5 câu để tính một ngày, không cần đúng tất cả.</li><li>Bỏ lỡ một ngày sẽ ngắt chuỗi.</li></ul>
-              <p>{person === "guest" ? "Bạn đang học với tư cách khách. Tiến độ khách được lưu riêng trên trình duyệt này." : "Tiến độ được lưu riêng cho tài khoản của bạn trên trình duyệt này."} Hãy quay lại bằng cùng trình duyệt để tiếp tục chuỗi.</p>
+              <h2>A little every day</h2>
+              <ul><li>Five questions from the chemistry API each day.</li><li>Choose products or balancing coefficients from four options.</li><li>Answer all five to complete the day, regardless of score.</li><li>Missing a day breaks the streak.</li></ul>
+              <p>{person === "guest" ? "You are studying as a guest. Guest progress is saved separately in this browser." : "Your account's progress is saved separately in this browser."} Use the same browser to continue your streak.</p>
             </section>
           </aside>
         </div>
-        <footer className="daily-footer">Kiến thức nhỏ hôm nay. Nền tảng vững ngày mai.</footer>
+        <footer className="daily-footer">Small steps today. A stronger foundation tomorrow.</footer>
       </div>
     </main>
   );
@@ -121,8 +128,10 @@ function QuestionCard({ question, number, answer, onSubmit }: {
 
   return (
     <article className={`daily-question-card ${answered ? "is-answered" : ""}`} aria-labelledby={`title-${question.id}`}>
-      <div className="daily-question-meta"><span className="daily-question-number">CÂU {String(number).padStart(2, "0")}</span><span className="daily-topic">{question.topic}</span>{answered && <span className={`daily-answer-state ${correct ? "is-correct" : ""}`}>{correct ? "✓ Chính xác" : "Đã trả lời"}</span>}</div>
+      <div className="daily-question-meta"><span className="daily-question-number">QUESTION {String(number).padStart(2, "0")}</span><span className="daily-topic">{question.topic}</span>{answered && <span className={`daily-answer-state ${correct ? "is-correct" : ""}`}>{correct ? "✓ Correct" : "Answered"}</span>}</div>
       <h3 id={`title-${question.id}`}>{question.prompt}</h3>
+      <p className="daily-equation-prompt">{question.kind === "products" ? `${question.reactants} → ?` : question.skeleton}</p>
+      <p className="daily-condition">Conditions: {question.condition}</p>
       <form onSubmit={(event) => {
         event.preventDefault();
         if (selected === null || answered) return;
@@ -131,22 +140,23 @@ function QuestionCard({ question, number, answer, onSubmit }: {
         window.requestAnimationFrame(() => feedbackRef.current?.focus());
       }}>
         <fieldset disabled={answered} className="daily-options" aria-describedby={answered ? feedbackId : undefined}>
-          <legend className="daily-sr-only">Chọn đáp án cho câu {number}: {question.prompt}</legend>
+          <legend className="daily-sr-only">Choose an answer for question {number}: {question.prompt}</legend>
           {question.options.map((option, index) => {
             const chosen = answered ? answer === index : selected === index;
             const right = answered && index === question.correctAnswer;
             const wrong = answered && chosen && !right;
-            return <label key={index} className={`daily-option ${chosen ? "is-selected" : ""} ${right ? "is-right" : ""} ${wrong ? "is-wrong" : ""}`}>
-              <input type="radio" name={question.id} value={index} checked={chosen} onChange={() => setSelected(index)} />
+            return <label key={option.value} className={`daily-option ${chosen ? "is-selected" : ""} ${right ? "is-right" : ""} ${wrong ? "is-wrong" : ""}`}>
+              <input type="radio" name={question.id} value={option.value} checked={chosen} onChange={() => setSelected(index)} />
               <span className="daily-option-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-              <span>{option}</span><span className="daily-option-mark">{right ? <><span aria-hidden="true">✓</span><span className="daily-sr-only"> Đáp án đúng</span></> : wrong ? <><span aria-hidden="true">✕</span><span className="daily-sr-only"> Bạn đã chọn, chưa chính xác</span></> : null}</span>
+              <span>{option.label}</span><span className="daily-option-mark">{right ? <><span aria-hidden="true">✓</span><span className="daily-sr-only"> Correct answer</span></> : wrong ? <><span aria-hidden="true">✕</span><span className="daily-sr-only"> Your choice is incorrect</span></> : null}</span>
             </label>;
           })}
         </fieldset>
-        {!answered && <div className="daily-question-actions"><span>Chọn một đáp án</span><button type="submit" className="daily-submit" disabled={selected === null}>Kiểm tra đáp án <span aria-hidden="true">→</span></button></div>}
+        {!answered && <div className="daily-question-actions"><span>Choose one answer</span><button type="submit" className="daily-submit" disabled={selected === null}>Check answer <span aria-hidden="true">→</span></button></div>}
       </form>
       {answered && <div id={feedbackId} ref={feedbackRef} tabIndex={-1} className={`daily-feedback ${correct ? "is-correct" : ""}`}>
-        <strong>{correct ? "Chính xác!" : `Đáp án đúng: ${String.fromCharCode(65 + question.correctAnswer)}. ${question.options[question.correctAnswer]}`}</strong><p>{question.explanation}</p>
+        <strong>{correct ? "Correct!" : `Correct answer: ${String.fromCharCode(65 + question.correctAnswer)}. ${question.options[question.correctAnswer].label}`}</strong><p>{question.explanation}</p>
+        <div className="daily-recorded-equation" dangerouslySetInnerHTML={{ __html: question.equationHtml }} />
       </div>}
     </article>
   );

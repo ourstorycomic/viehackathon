@@ -1,3 +1,6 @@
+import { buildChemistryQuestions, type ChemistryQuestion } from "./dailyQuestionBank";
+export type { ChemistryQuestion, QuizChoice } from "./dailyQuestionBank";
+
 export const DAILY_QUESTION_COUNT = 5;
 export const STUDY_TIME_ZONE = "Asia/Ho_Chi_Minh";
 export const DAILY_STORAGE_PREFIX = "simlab:daily-questions:v1:";
@@ -11,18 +14,7 @@ export interface DailyQuestionStorage {
   setItem(key: string, value: string): void;
 }
 
-export type ChemistryQuestion = {
-  id: string;
-  kind: "products" | "balance";
-  topic: string;
-  prompt: string;
-  options: readonly [string, string, string, string];
-  correctAnswer: number;
-  explanation: string;
-  equation: string;
-};
-
-// Existing completed days can be recognized without retaining the old general quiz.
+// IDs only: recognize earned days from earlier quiz releases without retaining authored equations.
 const LEGACY_GENERAL_QUESTION_IDS = [
   "atom-proton", "atomic-number", "neutral-oxygen", "isotopes", "mass-number",
   "water-formula", "salt-formula", "carbon-dioxide", "calcium-carbonate", "sulfuric-acid",
@@ -33,81 +25,50 @@ const LEGACY_GENERAL_QUESTION_IDS = [
   "ionic-bond", "covalent-hydrogen", "salt-dissolving", "electrolyte", "oxidation-number",
   "co2-limewater", "oxygen-combustion", "rusting", "copper-sulfate-color", "physical-change",
 ] as const;
+const LEGACY_EQUATION_QUESTION_IDS = [
+  "eq-products-water",
+  "eq-products-magnesium-oxide",
+  "eq-products-carbon-dioxide",
+  "eq-products-sulfur-dioxide",
+  "eq-products-copper-oxide",
+  "eq-products-sodium-chloride",
+  "eq-products-iron-sulfide",
+  "eq-products-slaked-lime",
+  "eq-products-sodium-hydroxide",
+  "eq-products-limewater",
+  "eq-products-neutralization",
+  "eq-products-sulfate-salt",
+  "eq-products-calcium-chloride",
+  "eq-products-zinc-acid",
+  "eq-products-magnesium-acid",
+  "eq-products-iron-acid",
+  "eq-products-limestone-acid",
+  "eq-products-sodium-carbonate-acid",
+  "eq-products-iron-copper-sulfate",
+  "eq-products-copper-hydroxide",
+  "eq-balance-water",
+  "eq-balance-magnesium-oxide",
+  "eq-balance-aluminium-oxide",
+  "eq-balance-sodium-chloride",
+  "eq-balance-iron-oxide",
+  "eq-balance-neutralization",
+  "eq-balance-sulfate-salt",
+  "eq-balance-calcium-chloride",
+  "eq-balance-zinc-acid",
+  "eq-balance-aluminium-acid",
+  "eq-balance-iron-copper-sulfate",
+  "eq-balance-copper-hydroxide",
+  "eq-balance-silver-chloride",
+  "eq-balance-limestone-decomposition",
+  "eq-balance-potassium-chlorate",
+  "eq-balance-hydrogen-peroxide",
+  "eq-balance-methane",
+  "eq-balance-ethylene",
+  "eq-balance-limestone-acid",
+  "eq-balance-iron-hydroxide"
+] as const;
 
-function productQuestion(
-  id: string, left: string, options: ChemistryQuestion["options"], correctAnswer: number, condition?: string,
-): ChemistryQuestion {
-  const equation = `${left} → ${options[correctAnswer]}`;
-  return {
-    id: `eq-products-${id}`, kind: "products", topic: "Hoàn thành phương trình",
-    prompt: `Chọn sản phẩm đúng: ${left} → ?${condition ? ` (${condition})` : ""}`,
-    options, correctAnswer, equation,
-    explanation: `Phương trình đúng: ${equation}.${condition ? ` Điều kiện: ${condition}.` : ""}`,
-  };
-}
-
-function balanceQuestion(
-  id: string, skeleton: string, options: ChemistryQuestion["options"], correctAnswer: number, condition?: string,
-): ChemistryQuestion {
-  const coefficients = options[correctAnswer].split(",").map(Number);
-  let index = 0;
-  const equation = skeleton.split("→").map((side) => side.split("+").map((term) => {
-    const coefficient = coefficients[index++];
-    return `${coefficient === 1 ? "" : coefficient}${term.trim()}`;
-  }).join(" + ")).join(" → ");
-  return {
-    id: `eq-balance-${id}`, kind: "balance", topic: "Cân bằng phương trình",
-    prompt: `Chọn hệ số nguyên tối giản theo thứ tự các chất: ${skeleton}${condition ? ` (${condition})` : ""}`,
-    options, correctAnswer, equation,
-    explanation: `Phương trình cân bằng: ${equation}. Hệ số lần lượt là ${options[correctAnswer]}.${condition ? ` Điều kiện: ${condition}.` : ""}`,
-  };
-}
-
-// Keep IDs and option order stable: saved answers refer to these IDs and indexes.
-// All questions are introductory, single-answer multiple-choice equation exercises.
-export const CHEMISTRY_QUESTIONS: readonly ChemistryQuestion[] = [
-  productQuestion("water", "2H₂ + O₂", ["2H₂O", "2H₂O₂", "H₂O", "H₂ + 2O₂"], 0, "đốt cháy"),
-  productQuestion("magnesium-oxide", "2Mg + O₂", ["MgO₂", "2MgO", "Mg₂O", "2Mg + O₂"], 1, "đốt cháy"),
-  productQuestion("carbon-dioxide", "C + O₂", ["CO", "C₂O", "CO₂", "CO₃"], 2, "đốt cháy trong oxygen dư"),
-  productQuestion("sulfur-dioxide", "S + O₂", ["SO₃", "S₂O", "H₂S", "SO₂"], 3, "đốt cháy"),
-  productQuestion("copper-oxide", "2Cu + O₂", ["2CuO", "CuO₂", "Cu₂O", "CuSO₄"], 0, "đun nóng"),
-  productQuestion("sodium-chloride", "2Na + Cl₂", ["NaCl₂", "2NaCl", "Na₂Cl", "2NaOH"], 1),
-  productQuestion("iron-sulfide", "Fe + S", ["FeSO₄", "FeS₂", "FeS", "Fe₂S₃"], 2, "đun nóng"),
-  productQuestion("slaked-lime", "CaO + H₂O", ["CaH₂ + O₂", "CaCO₃", "CaO₂ + H₂", "Ca(OH)₂"], 3),
-  productQuestion("sodium-hydroxide", "Na₂O + H₂O", ["2NaOH", "NaOH", "Na₂CO₃", "2NaH + O₂"], 0),
-  productQuestion("limewater", "CO₂ + Ca(OH)₂", ["CaO + H₂O", "CaCO₃ + H₂O", "CaCl₂ + H₂", "CaCO₃ + H₂"], 1, "nước vôi trong dư"),
-  productQuestion("neutralization", "HCl + NaOH", ["NaCl + H₂", "NaCl + O₂", "NaCl + H₂O", "Na₂O + H₂O"], 2),
-  productQuestion("sulfate-salt", "H₂SO₄ + 2NaOH", ["Na₂SO₃ + 2H₂O", "Na₂SO₄ + H₂", "Na₂SO₄ + H₂O", "Na₂SO₄ + 2H₂O"], 3),
-  productQuestion("calcium-chloride", "2HCl + Ca(OH)₂", ["CaCl₂ + 2H₂O", "CaCl₂ + H₂", "CaCl₂ + H₂O", "CaO + 2H₂O"], 0),
-  productQuestion("zinc-acid", "Zn + 2HCl", ["ZnCl₂ + H₂O", "ZnCl₂ + H₂", "ZnCl + H₂", "ZnO + H₂"], 1, "dung dịch HCl loãng"),
-  productQuestion("magnesium-acid", "Mg + 2HCl", ["MgO + H₂", "MgCl₂ + H₂O", "MgCl₂ + H₂", "MgCl + H₂"], 2, "dung dịch HCl loãng"),
-  productQuestion("iron-acid", "Fe + 2HCl", ["FeCl₃ + H₂", "FeO + H₂", "FeCl₂ + H₂O", "FeCl₂ + H₂"], 3, "dung dịch HCl loãng"),
-  productQuestion("limestone-acid", "CaCO₃ + 2HCl", ["CaCl₂ + CO₂ + H₂O", "CaCl₂ + H₂", "CaO + CO₂", "CaCl₂ + CO + H₂O"], 0),
-  productQuestion("sodium-carbonate-acid", "Na₂CO₃ + 2HCl", ["2NaCl + H₂", "2NaCl + CO₂ + H₂O", "NaCl + CO₂ + H₂O", "2NaCl + CO + H₂O"], 1),
-  productQuestion("iron-copper-sulfate", "Fe + CuSO₄", ["Fe₂(SO₄)₃ + Cu", "FeO + Cu", "FeSO₄ + Cu", "FeS + CuO"], 2),
-  productQuestion("copper-hydroxide", "CuSO₄ + 2NaOH", ["CuO + Na₂SO₄", "Cu + Na₂SO₄", "Cu(OH)₂ + NaCl", "Cu(OH)₂ + Na₂SO₄"], 3),
-
-  balanceQuestion("water", "H₂ + O₂ → H₂O", ["2, 1, 2", "1, 1, 1", "1, 2, 1", "2, 2, 1"], 0, "đốt cháy"),
-  balanceQuestion("magnesium-oxide", "Mg + O₂ → MgO", ["1, 1, 1", "2, 1, 2", "1, 2, 2", "2, 2, 1"], 1, "đốt cháy"),
-  balanceQuestion("aluminium-oxide", "Al + O₂ → Al₂O₃", ["2, 1, 1", "2, 3, 2", "4, 3, 2", "4, 2, 3"], 2, "đốt cháy"),
-  balanceQuestion("sodium-chloride", "Na + Cl₂ → NaCl", ["1, 1, 1", "1, 2, 1", "2, 2, 1", "2, 1, 2"], 3),
-  balanceQuestion("iron-oxide", "Fe + O₂ → Fe₃O₄", ["3, 2, 1", "1, 1, 1", "3, 1, 2", "2, 3, 1"], 0, "đốt cháy"),
-  balanceQuestion("neutralization", "HCl + NaOH → NaCl + H₂O", ["2, 1, 1, 1", "1, 1, 1, 1", "1, 2, 1, 1", "1, 1, 1, 2"], 1),
-  balanceQuestion("sulfate-salt", "H₂SO₄ + NaOH → Na₂SO₄ + H₂O", ["1, 1, 1, 1", "2, 1, 1, 2", "1, 2, 1, 2", "1, 2, 2, 1"], 2),
-  balanceQuestion("calcium-chloride", "HCl + Ca(OH)₂ → CaCl₂ + H₂O", ["1, 1, 1, 1", "1, 2, 1, 2", "2, 1, 2, 1", "2, 1, 1, 2"], 3),
-  balanceQuestion("zinc-acid", "Zn + HCl → ZnCl₂ + H₂", ["1, 2, 1, 1", "1, 1, 1, 1", "2, 1, 1, 2", "1, 2, 2, 1"], 0, "dung dịch HCl loãng"),
-  balanceQuestion("aluminium-acid", "Al + HCl → AlCl₃ + H₂", ["1, 3, 1, 1", "2, 6, 2, 3", "2, 3, 2, 3", "1, 6, 2, 3"], 1, "dung dịch HCl loãng"),
-  balanceQuestion("iron-copper-sulfate", "Fe + CuSO₄ → FeSO₄ + Cu", ["2, 1, 1, 1", "1, 2, 1, 1", "1, 1, 1, 1", "1, 1, 2, 1"], 2),
-  balanceQuestion("copper-hydroxide", "CuSO₄ + NaOH → Cu(OH)₂ + Na₂SO₄", ["1, 1, 1, 1", "2, 1, 1, 2", "1, 2, 2, 1", "1, 2, 1, 1"], 3),
-  balanceQuestion("silver-chloride", "AgNO₃ + NaCl → AgCl + NaNO₃", ["1, 1, 1, 1", "2, 1, 1, 1", "1, 2, 1, 1", "1, 1, 1, 2"], 0),
-  balanceQuestion("limestone-decomposition", "CaCO₃ → CaO + CO₂", ["2, 1, 1", "1, 1, 1", "1, 2, 1", "1, 1, 2"], 1, "nung nóng"),
-  balanceQuestion("potassium-chlorate", "KClO₃ → KCl + O₂", ["1, 1, 1", "2, 3, 2", "2, 2, 3", "3, 2, 2"], 2, "đun nóng, xúc tác MnO₂"),
-  balanceQuestion("hydrogen-peroxide", "H₂O₂ → H₂O + O₂", ["1, 1, 1", "1, 2, 2", "2, 1, 2", "2, 2, 1"], 3, "xúc tác MnO₂"),
-  balanceQuestion("methane", "CH₄ + O₂ → CO₂ + H₂O", ["1, 2, 1, 2", "1, 1, 1, 1", "2, 1, 2, 1", "1, 2, 2, 1"], 0, "đốt cháy hoàn toàn"),
-  balanceQuestion("ethylene", "C₂H₄ + O₂ → CO₂ + H₂O", ["1, 2, 2, 2", "1, 3, 2, 2", "2, 3, 2, 2", "1, 3, 1, 2"], 1, "đốt cháy hoàn toàn"),
-  balanceQuestion("limestone-acid", "CaCO₃ + HCl → CaCl₂ + CO₂ + H₂O", ["1, 1, 1, 1, 1", "2, 1, 1, 1, 1", "1, 2, 1, 1, 1", "1, 2, 2, 1, 1"], 2),
-  balanceQuestion("iron-hydroxide", "FeCl₃ + NaOH → Fe(OH)₃ + NaCl", ["1, 1, 1, 1", "1, 2, 1, 2", "3, 1, 3, 1", "1, 3, 1, 3"], 3),
-];
+export const CHEMISTRY_QUESTIONS = buildChemistryQuestions();
 
 export type DayAnswers = Record<string, number>;
 export type DailyProgress = {
@@ -138,14 +99,20 @@ export function shiftDate(date: string, days: number): string {
 
 function dailySelection<T>(items: readonly T[], date: string): T[] {
   if (!isDateKey(date)) throw new Error("Invalid study date");
+  if (items.length < DAILY_QUESTION_COUNT) return [];
   const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / DAY_MS);
-  // A fixed rotation prevents repeats on adjacent days and survives reloads.
-  // The coprime stride mixes exercises while visiting every question in the bank.
+  // A deterministic rotation gives five unique questions and survives reloads.
   const count = items.length;
   const offset = ((day * DAILY_QUESTION_COUNT) % count + count) % count;
   return Array.from({ length: DAILY_QUESTION_COUNT }, (_, index) =>
-    items[((offset + index) * 17) % count],
+    items[(offset + index) % count],
   );
+}
+
+function legacySelection(items: readonly string[], date: string): string[] {
+  const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / DAY_MS);
+  const offset = ((day * DAILY_QUESTION_COUNT) % items.length + items.length) % items.length;
+  return Array.from({ length: DAILY_QUESTION_COUNT }, (_, index) => items[((offset + index) * 17) % items.length]);
 }
 
 export function getDailyQuestions(date: string): ChemistryQuestion[] {
@@ -175,10 +142,12 @@ export function parseProgress(serialized: string | null): DailyProgress {
     if (!isDateKey(date) || !isRecord(values)) continue;
     // A new bank must not erase streaks earned with the earlier general questions.
     // Only a full set of five valid old answers can migrate a completed day.
-    const legacyCompleted = dailySelection(LEGACY_GENERAL_QUESTION_IDS, date).every((id) => {
-      const choice = values[id];
-      return typeof choice === "number" && Number.isInteger(choice) && choice >= 0 && choice < 4;
-    });
+    const legacyCompleted = [LEGACY_GENERAL_QUESTION_IDS, LEGACY_EQUATION_QUESTION_IDS].some((ids) =>
+      legacySelection(ids, date).every((id) => {
+        const choice = values[id];
+        return typeof choice === "number" && Number.isInteger(choice) && choice >= 0 && choice < 4;
+      }),
+    );
     if (legacyCompleted) completedDays.add(date);
     const answers: DayAnswers = {};
     for (const question of getDailyQuestions(date)) {
@@ -233,10 +202,14 @@ export function recordAnswer(progress: DailyProgress, date: string, questionId: 
   const question = getDailyQuestions(date).find((item) => item.id === questionId);
   if (!question || !Number.isInteger(choice) || choice < 0 || choice >= question.options.length) return progress;
   if (progress.days[date]?.[questionId] !== undefined) return progress;
-  return {
+  const updated: DailyProgress = {
     ...progress,
     days: { ...progress.days, [date]: { ...progress.days[date], [questionId]: choice } },
   };
+  if (getDaySummary(updated, date).completed) {
+    updated.completedDays = Array.from(new Set([...(progress.completedDays ?? []), date])).sort();
+  }
+  return updated;
 }
 
 export function getStreakSummary(progress: DailyProgress, today: string) {
