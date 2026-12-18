@@ -2,6 +2,7 @@
 
 import React, { useId } from "react";
 import { glasswareGeometries, glasswareNames, type ChemicalSample, type GlasswareType, type ReactionPresentation } from "../lib/glassware";
+import ReactionVesselEffects from "./ReactionVesselEffects";
 import "./Beaker.css";
 
 export interface BeakerProps {
@@ -44,6 +45,7 @@ export default function Beaker({ chemical, glassware = "test-tube", presentation
         </g> : <g>{Array.from({ length: 5 }, (_, index) => <path key={index} d="M-8 0L-4-10L7-8L11 2L2 8Z" transform={`translate(${area.x + area.width * (.2 + index % 3 * .28)} ${bottom - 8 - Math.floor(index / 3) * 12}) scale(${solidScale})`} fill={solidColour} stroke="#526c65" strokeWidth=".6"/>)}</g>)}
         {chemical?.state === "gas" && <text x={area.x + area.width / 2} y={area.y + area.height / 2} textAnchor="middle" fontSize="10" fill="#496670">Gas: {chemical.formula}</text>}
       </g>
+      <ReactionVesselEffects presentation={presentation || null} geometry={geometry} clipId={`${uid}-inside`} surfaceY={liquid ? surface : bottom - 20} active={isReacting} startedAt={reactionStartedAt}/>
       <path d={geometry.rim} fill="#e7f0f3" fillOpacity=".8" stroke="#86a8b3" strokeWidth="1.1"/>
       {glassware === "beaker" && [1, 2, 3, 4].map((mark) => <g key={mark}><path d={`M${area.x + 4} ${bottom - mark * 23}h12`} stroke="#668b97" strokeWidth=".7"/><text x={area.x + 19} y={bottom - mark * 23 + 3} fontSize="7" fill="#496873">{mark * 20}</text></g>)}
       <path d={`M${area.x + 6} ${area.y + 9}v${Math.max(12, area.height * .5)}`} stroke="white" strokeWidth="3" strokeLinecap="round" opacity=".65"/>
