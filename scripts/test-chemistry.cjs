@@ -49,7 +49,7 @@ const {
 } = require(path.join(outputDirectory, "reactionPresentation.js"));
 const { reactionDefinitions } = require(path.join(outputDirectory, "reactionData.js"));
 const { heatingDefinitions } = require(path.join(outputDirectory, "heatingData.js"));
-const { getReaction, reactionModes } = require(path.join(outputDirectory, "reactions.js"));
+const { getReaction, getHeatingReaction, reactionModes } = require(path.join(outputDirectory, "reactions.js"));
 const { formatEquationHtml, reactionPairKey } = require(path.join(outputDirectory, "equationFormat.js"));
 
 test("catalog identifiers are unique and resolve to their own entries", () => {
@@ -257,4 +257,24 @@ test("equation HTML is escaped and lookup results do not share mutable arrays", 
   assert.ok(!next.conditions.includes("mutated"));
   assert.ok(next.effects[0].duration > 0);
   assert.deepEqual(getReaction(getChemicalById("zn"), getChemicalById("hcl")), next);
+});
+
+test("heating lookup covers all fourteen source cases and rejects missing cases", () => {
+  for (const definition of heatingDefinitions) {
+    const result = getHeatingReaction(definition.chemicalId);
+    assert.equal(result.status, "recorded", definition.chemicalId);
+    assert.equal(result.equation, definition.equation);
+    assert.ok(result.equationHtml);
+    assert.ok(result.observations.length);
+    assert.ok(result.conditions.length);
+    assert.equal(getHeatingReaction(definition.chemicalId, "room").pendingConditions, true);
+    assert.deepEqual(getHeatingReaction(getChemicalById(definition.chemicalId)), result);
+  }
+  for (const id of ["water", "nahco3", "not-a-reagent", null, undefined]) {
+    assert.equal(getHeatingReaction(id), null);
+  }
+  assert.equal(getHeatingReaction("mg", "ignited").status, "recorded");
+  assert.equal(getHeatingReaction("caco3", "ignited").pendingConditions, true);
+  assert.equal(getHeatingReaction("caco3", "invalid").unverified, true);
+  assert.equal(getHeatingReaction("h2o2").heatChange, "exothermic");
 });

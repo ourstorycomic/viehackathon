@@ -1,6 +1,7 @@
 import { getChemicalById, type Chemical } from "./chemicals";
 import { formatEquationHtml, reactionPairKey } from "./equationFormat";
 import { reactionDefinitions } from "./reactionData";
+import { heatingDefinitions } from "./heatingData";
 import { reactionGasLabels, isReactionGas } from "./reactionPresentation";
 import type {
   ReactionConditions, ReactionDefinition, ReactionMode, ReactionResult,
@@ -17,6 +18,7 @@ export type ChemicalReference = string | { id: string };
 const pairDefinitions = new Map(reactionDefinitions.map((definition) => [
   reactionPairKey(...definition.reactants), definition,
 ]));
+const heatingById = new Map(heatingDefinitions.map((definition) => [definition.chemicalId, definition]));
 
 const modeConditions: Record<ReactionMode, ReactionConditions> = {
   room: {},
@@ -175,4 +177,30 @@ export function getReaction(
     if (!settings.concentrated) result.effects = result.effects.filter((effect) => effect.type !== "plume");
   }
   return result;
+}
+
+/** Calling without a mode explicitly requests the recorded heating case. */
+export function getHeatingReaction(
+  reference: ChemicalReference | null | undefined,
+  context: ReactionMode | ReactionConditions = "heated",
+): ReactionResult | null {
+  const chemical = resolveChemical(reference);
+  if (!chemical) return null;
+  const definition = heatingById.get(chemical.id);
+  if (!definition) return null;
+  const settings = readConditions(context);
+  if (!settings) return unverifiedReaction(chemical, null, "The requested heating conditions are not supported.");
+  const combustion = definition.type === "combustion";
+  const conditions = [combustion
+    ? "Heating or ignition in air is assumed; oxygen is supplied by the surrounding atmosphere."
+    : "Sufficient heating for the recorded thermal decomposition is required."];
+  if (chemical.id === "cuo") conditions.push("The recorded CuO decomposition requires a temperature above 1000 °C.");
+  const result = resultFromDefinition(definition, conditions);
+  if (settings.heated || (combustion && settings.ignited)) return result;
+  return {
+    ...result, type: "none", status: "pending-conditions", pendingConditions: true,
+    effects: [], products: [], heatChange: "none",
+    description: "The requested heating or ignition has not been supplied.",
+    observations: ["No thermal reaction is shown at room temperature."],
+  };
 }
