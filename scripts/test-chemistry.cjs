@@ -53,6 +53,7 @@ const { reactionDefinitions } = require(path.join(outputDirectory, "reactionData
 const { heatingDefinitions } = require(path.join(outputDirectory, "heatingData.js"));
 const { getReaction, getHeatingReaction, reactionModes } = require(path.join(outputDirectory, "reactions.js"));
 const { formatEquationHtml, reactionPairKey } = require(path.join(outputDirectory, "equationFormat.js"));
+const { experiments, getExperimentById } = require(path.join(outputDirectory, "experiments.js"));
 
 test("catalog identifiers are unique and resolve to their own entries", () => {
   assert.equal(labChemicals.length, 137);
@@ -330,4 +331,27 @@ test("channel activity handles delay, fade, and termination", () => {
   assert.ok(channelActivity(channel, 2400) > 0 && channelActivity(channel, 2400) < 1);
   assert.equal(channelActivity(channel, 2500), 0);
   assert.equal(channelActivity(channel, Infinity), 0);
+});
+
+test("all twenty-two chemistry lessons resolve to their declared equations and conditions", () => {
+  assert.equal(experiments.length, 22);
+  assert.equal(new Set(experiments.map((experiment) => experiment.id)).size, 22);
+  for (const experiment of experiments) {
+    assert.equal(experiment.subject, "chemistry");
+    assert.equal(getExperimentById(experiment.id), experiment);
+    assert.ok(experiment.name.trim() && experiment.description.trim() && experiment.expected.trim());
+    assert.ok(experiment.equations.length && experiment.equations.every((equation) => equation.trim()));
+    for (const id of experiment.chemicalIds) assert.ok(getChemicalById(id), id);
+    assert.deepEqual(experiment.stepLabels, experiment.chemicalIds.map((id) => getChemicalById(id).formula));
+    const result = experiment.heating
+      ? getHeatingReaction(experiment.chemicalIds[0], experiment.context ?? experiment.mode)
+      : getReaction(...experiment.chemicalIds, experiment.context ?? experiment.mode);
+    assert.deepEqual(experiment.equations, [result.equation], experiment.id);
+    assert.equal(experiment.status, result.status, experiment.id);
+    assert.equal(result.pendingConditions, undefined, experiment.id);
+  }
+  assert.equal(getExperimentById("exp-fecl3-kscn").status, "unverified");
+  assert.equal(getExperimentById("exp-cu-h2so4").mode, "concentrated-heated");
+  assert.equal(getExperimentById("exp-feso4-kmno4").context.acidified, true);
+  assert.equal(getExperimentById("unknown"), undefined);
 });
