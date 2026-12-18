@@ -27,6 +27,11 @@ interface BeakerProps {
 }
 
 // ─── Solid matter renderer (geometry-aware) ───
+const grain = (index: number, salt: number) => {
+  const value = Math.sin((index + 1) * 127.1 + salt * 311.7) * 43758.5453;
+  return value - Math.floor(value);
+};
+
 function SolidContent({
   chemical,
   contentArea,
@@ -58,7 +63,7 @@ function SolidContent({
                 <polygon
                   points={`0,${-12 * s} ${8 * s},${-4 * s} ${8 * s},${8 * s} 0,${12 * s} ${-8 * s},${8 * s} ${-8 * s},${-4 * s}`}
                   fill={solidColor}
-                  opacity={0.6 + Math.random() * 0.3}
+                  opacity={0.6 + grain(i, 1) * 0.3}
                   stroke="rgba(255,255,255,0.15)"
                   strokeWidth="0.4"
                 />
@@ -83,8 +88,8 @@ function SolidContent({
         <g>
           {Array.from({ length: Math.max(2, Math.round(4 * s)) }).map(
             (_, i) => {
-              const wx = 8 * s + Math.random() * 14 * s;
-              const wy = 6 * s + Math.random() * 8 * s;
+              const wx = 8 * s + grain(i, 2) * 14 * s;
+              const wy = 6 * s + grain(i, 3) * 8 * s;
               return (
                 <g
                   key={i}
@@ -97,7 +102,7 @@ function SolidContent({
                     height={wy}
                     rx={2}
                     fill={solidColor}
-                    opacity={0.7 + Math.random() * 0.25}
+                    opacity={0.7 + grain(i, 4) * 0.25}
                     stroke="rgba(255,255,255,0.1)"
                     strokeWidth="0.3"
                   />
@@ -144,11 +149,11 @@ function SolidContent({
           {Array.from({ length: Math.round(20 * s) }).map((_, i) => (
             <circle
               key={i}
-              cx={contentArea.x + 6 + Math.random() * (contentArea.width - 12)}
-              cy={contentArea.y + 8 + Math.random() * (contentArea.height - 16)}
-              r={1 * s + Math.random() * 1.5 * s}
+              cx={contentArea.x + 6 + grain(i, 5) * (contentArea.width - 12)}
+              cy={bottomY - 3 - grain(i, 6) * 18 * s}
+              r={1 * s + grain(i, 7) * 1.5 * s}
               fill="rgba(255,255,255,0.1)"
-              opacity={0.3 + Math.random() * 0.4}
+              opacity={0.3 + grain(i, 8) * 0.4}
             />
           ))}
         </g>
@@ -760,9 +765,11 @@ export default function Beaker({
                   </defs>
                 </g>
               ) : (
-                /* ─── SOLID ─── */
+                /* ─── SOLID / GAS ─── */
                 <g clipPath={`url(#liquid-clip-${slotNumber})`}>
-                  {!showContent ? (
+                  {chemical.state === "gas" ? (
+                    <text x={cx} y={ca.y + ca.height / 2} textAnchor="middle" fontSize="9" fill="#526d78">Khí · {chemical.formula}</text>
+                  ) : !showContent ? (
                     <g opacity={0}>
                       <animate
                         attributeName="opacity"
@@ -837,6 +844,7 @@ export default function Beaker({
               e.currentTarget.style.borderColor = "#d1d5db";
             }}
             title="Xóa"
+            aria-label={`Xóa hóa chất khỏi ${glasswareNames[glasswareType]} ${slotNumber}`}
           >
             <svg
               className="w-3.5 h-3.5"
