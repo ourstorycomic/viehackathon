@@ -3,6 +3,8 @@
 import React from "react";
 import type { ReactionPresentation } from "../lib/glassware";
 import { observationLabels, gasObservation } from "./ReactionEffects";
+import ReactionVideoPlayer, { matchCommonsClip, type VideoReference } from "./ReactionVideoPlayer";
+import type { ConditionMode } from "./ReactionConditions";
 import "./ReactionInfo.css";
 
 export interface ReactionViewData {
@@ -16,6 +18,7 @@ export interface ReactionViewData {
   observationsEn?: readonly string[];
   conditionsEn?: readonly string[];
   presentation?: ReactionPresentation | null;
+  realVideo?: VideoReference;
 }
 
 /** Only the host supplies equation text; model responses never enter this renderer. */
@@ -48,13 +51,17 @@ export function englishObservations(reaction: ReactionViewData, presentation?: R
   return gas ? [...lines, gas] : lines;
 }
 
-export default function ReactionInfo({ reaction, presentation = reaction.presentation, onReset, onReplay, onOpenExperiments }: {
+export default function ReactionInfo({ reaction, presentation = reaction.presentation, reactantIds, conditionMode = "room", video, onReset, onReplay, onOpenExperiments }: {
   reaction: ReactionViewData;
   presentation?: ReactionPresentation | null;
+  reactantIds?: readonly string[];
+  conditionMode?: ConditionMode;
+  video?: VideoReference | null;
   onReset?: () => void;
   onReplay?: () => void;
   onOpenExperiments?: () => void;
 }) {
+  const selectedVideo = video || reaction.realVideo || (reactantIds ? matchCommonsClip(reactantIds, conditionMode) : null);
   return <section className="dat-reaction-info" id="reaction-details-area" aria-label="Reaction results">
     <header><div><span>EXPERIMENT RESULTS</span><h2>{reactionNames[reaction.type || ""] || "Reaction observations"}</h2></div><small>{reaction.heatChange === "exothermic" ? "Exothermic · heat released" : reaction.heatChange === "endothermic" ? "Endothermic · heat absorbed" : "No heat change specified"}</small></header>
     {reaction.descriptionEn && <p>{reaction.descriptionEn}</p>}
@@ -62,6 +69,7 @@ export default function ReactionInfo({ reaction, presentation = reaction.present
     <h3>Observations</h3>
     <ol>{englishObservations(reaction, presentation).map((line, index) => <li key={index}>{line}</li>)}</ol>
     {!!reaction.conditionsEn?.length && <p><b>Conditions:</b> {reaction.conditionsEn.join(" · ")}</p>}
+    <ReactionVideoPlayer video={selectedVideo}/>
     <footer>{onReset && <button type="button" onClick={onReset}>Clear bench</button>}{onReplay && <button type="button" onClick={onReplay}>Replay</button>}{onOpenExperiments && <button type="button" onClick={onOpenExperiments}>Choose experiment</button>}</footer>
   </section>;
 }
