@@ -355,3 +355,17 @@ test("all twenty-two chemistry lessons resolve to their declared equations and c
   assert.equal(getExperimentById("exp-feso4-kmno4").context.acidified, true);
   assert.equal(getExperimentById("unknown"), undefined);
 });
+
+test("the shared chemistry entry point exports the complete offline API", () => {
+  const api = require(path.join(outputDirectory, "chemistry.js"));
+  assert.equal(api.labChemicals, labChemicals);
+  assert.equal(api.getChemicalById, getChemicalById);
+  assert.equal(api.getReaction, getReaction);
+  assert.equal(api.getHeatingReaction, getHeatingReaction);
+  assert.equal(api.reactionPresentation, reactionPresentation);
+  assert.equal(api.experiments, experiments);
+  const reaction = api.getReaction("zn", "hcl");
+  assert.ok(reaction.equationHtml);
+  assert.ok(api.reactionPresentation(reaction).channels.length);
+  assert.ok(api.getHeatingReaction("caco3").equationHtml);
+});
