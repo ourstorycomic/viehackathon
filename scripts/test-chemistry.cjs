@@ -49,6 +49,8 @@ const {
 } = require(path.join(outputDirectory, "reactionPresentation.js"));
 const { reactionDefinitions } = require(path.join(outputDirectory, "reactionData.js"));
 const { heatingDefinitions } = require(path.join(outputDirectory, "heatingData.js"));
+const { getReaction, reactionModes } = require(path.join(outputDirectory, "reactions.js"));
+const { formatEquationHtml, reactionPairKey } = require(path.join(outputDirectory, "equationFormat.js"));
 
 test("catalog identifiers are unique and resolve to their own entries", () => {
   assert.equal(labChemicals.length, 137);
@@ -162,4 +164,97 @@ test("all 196 source pairs and 14 heating cases have valid references and effect
       assert.ok(Number.isFinite(effect.duration) && effect.duration > 0);
     }
   }
+});
+
+test("pair lookup is symmetric across every source pair and condition mode", () => {
+  for (const { reactants: [left, right] } of reactionDefinitions) {
+    for (const mode of reactionModes) {
+      const result = getReaction(left, right, mode);
+      assert.deepEqual(result, getReaction(right, left, mode), `${left}/${right}/${mode}`);
+      assert.ok(result.equationHtml.trim());
+      assert.ok(result.observations.length);
+      assert.ok(Array.isArray(result.conditions));
+    }
+  }
+});
+
+test("the approved coefficient and reagent label corrections are retained", () => {
+  assert.equal(getReaction("na2co3", "h2so4").equation, "Na\u2082CO\u2083 + H\u2082SO\u2084 \u2192 Na\u2082SO\u2084 + H\u2082O + CO\u2082\u2191");
+  assert.match(getReaction("koh", "caco3").equation, /KOH/);
+  assert.doesNotMatch(getReaction("koh", "caco3").equation, /NaOH/);
+});
+
+test("unknown data is distinct from a recorded absence of reaction", () => {
+  assert.equal(getReaction("hcl", "cu").status, "no-reaction");
+  assert.equal(getReaction("nahco3", "hcl").status, "unverified");
+  assert.equal(getReaction("not-a-reagent", "water").unverified, true);
+  assert.equal(getReaction(null, "hcl"), null);
+  assert.equal(getReaction("hcl", undefined), null);
+  for (const mode of ["invalid", "constructor", { heated: "yes" }, null]) {
+    assert.equal(getReaction("al", "fe2o3", mode).unverified, true);
+  }
+  for (const [a, b] of [["fecl3", "kscn"], ["agno3", "glucose"]]) {
+    const result = getReaction(a, b, "heated");
+    assert.equal(result.unverified, true);
+    assert.deepEqual(result.effects, []);
+    assert.deepEqual(result.products, []);
+  }
+});
+
+test("condition gates keep products and effects dormant until activation", () => {
+  for (const mode of ["room", "heated", "concentrated", "ignited"]) {
+    assert.equal(getReaction("cu", "h2so4", mode).pendingConditions, true);
+  }
+  assert.equal(getReaction("cu", "h2so4", "concentrated-heated").status, "recorded");
+  assert.equal(getReaction("al", "fe2o3", "room").pendingConditions, true);
+  assert.equal(getReaction("al", "fe2o3", "heated").pendingConditions, true);
+  assert.equal(getReaction("al", "fe2o3", "ignited").status, "recorded");
+  assert.equal(getReaction("h2", "cl2", "ignited").status, "recorded");
+  assert.equal(getReaction("ch4", "o2", "room").pendingConditions, true);
+  assert.equal(getReaction("ch4", "o2", "ignited").status, "recorded");
+  assert.equal(getReaction("kclo3", "mno2", "room").pendingConditions, true);
+  assert.equal(getReaction("kclo3", "mno2", "heated").status, "recorded");
+  assert.equal(getReaction("feso4", "kmno4").pendingConditions, true);
+  assert.equal(getReaction("feso4", "kmno4", { acidified: true }).status, "recorded");
+  assert.equal(getReaction("protein", "cuso4").pendingConditions, true);
+  assert.equal(getReaction("protein", "cuso4", { alkaline: true }).status, "recorded");
+  for (const { reactants: [a, b] } of reactionDefinitions) {
+    for (const mode of reactionModes) {
+      const result = getReaction(a, b, mode);
+      if (result.pendingConditions || result.unverified) {
+        assert.deepEqual(result.effects, []);
+        assert.deepEqual(result.products, []);
+        assert.equal(result.heatChange, "none");
+      }
+    }
+  }
+});
+
+test("nitric acid variants follow concentration without inventing other variants", () => {
+  assert.ok(getReaction("cu", "hno3").products.includes("no"));
+  assert.ok(!getReaction("cu", "hno3").products.includes("no2"));
+  assert.ok(getReaction("cu", "hno3", "concentrated").products.includes("no2"));
+  assert.equal(getReaction("fe", "hno3", "concentrated").unverified, true);
+  assert.equal(getReaction("ag", "hno3", "room").pendingConditions, true);
+  assert.equal(getReaction("ag", "hno3", "concentrated").status, "recorded");
+  assert.ok(!getReaction("nh3", "hcl").effects.some((effect) => effect.type === "plume"));
+  assert.ok(getReaction("nh3", "hcl", "concentrated").effects.some((effect) => effect.type === "plume"));
+});
+
+test("equation HTML is escaped and lookup results do not share mutable arrays", () => {
+  const html = formatEquationHtml('<img src=x onerror="alert(1)"> & H2');
+  assert.ok(!html.includes("<img"));
+  assert.ok(html.includes("&lt;img"));
+  assert.ok(html.includes("&amp;"));
+  assert.equal(reactionPairKey("a|b", "c"), reactionPairKey("c", "a|b"));
+  assert.notEqual(reactionPairKey("a|b", "c"), reactionPairKey("a", "b|c"));
+  const result = getReaction("zn", "hcl");
+  result.products.length = 0;
+  result.conditions.push("mutated");
+  result.effects[0].duration = -1;
+  const next = getReaction("zn", "hcl");
+  assert.ok(next.products.includes("h2"));
+  assert.ok(!next.conditions.includes("mutated"));
+  assert.ok(next.effects[0].duration > 0);
+  assert.deepEqual(getReaction(getChemicalById("zn"), getChemicalById("hcl")), next);
 });

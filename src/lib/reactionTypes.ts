@@ -17,6 +17,8 @@ export interface ReactionConditions {
   ignited?: boolean;
   /** Additional reagent context; none of the five modes implies an alkali. */
   alkaline?: boolean;
+  acidified?: boolean;
+  catalysts?: readonly string[];
 }
 
 export interface ReactionEffect {
