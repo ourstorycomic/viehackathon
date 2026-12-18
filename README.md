@@ -2,6 +2,8 @@
 
 The project was imported from `simlab-main.zip`. The assigned lab features are implemented on the `feat/view` branch.
 
+This handoff documents the six assigned features of the 2D chemistry lab.
+
 ## Getting started
 
 Use Node.js 22 LTS or later and npm:
@@ -27,6 +29,12 @@ To enable AI analysis, add `GROQ_API_KEY` to `.env.local` and restart the server
 | English lab analyst | `LabAITutorWidget.tsx`, `FormattedAIMessage.tsx`, `src/app/api/analyze/route.ts` | Analyses the selected chemicals and conditions. The server recomputes the reaction from chemical IDs; equations come directly from the engine, separately from AI responses. |
 
 Components listed without a full path are under `src/components/`. The reaction engine in `src/lib/reactions.ts` and the shared interface CSS files included in the ZIP remain unchanged.
+
+## Chemistry references
+
+- [Chemical reaction reference](HUONG_DAN_PHAN_UNG_HOA_HOC.md)
+- [Reaction effects and video notes](docs/REACTION_EFFECTS_UPDATE.md)
+- [Reaction video coverage](docs/REACTION_MEDIA_COVERAGE.md)
 
 ## Validation
 
