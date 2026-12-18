@@ -1,0 +1,9 @@
+.dat-vessel { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 24px 18px 12px; border: 2px solid transparent; border-radius: 12px; color: #244c42; }
+.dat-vessel--drop { border-color: #317c62; background: #edf8f1; }
+.dat-vessel > figcaption { font: 600 12px/1.5 system-ui, sans-serif; }
+.dat-vessel > svg { overflow: visible; max-width: 100%; }
+.dat-vessel__label { display: grid; gap: 4px; text-align: center; }
+.dat-vessel__label strong { font: 600 15px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+.dat-vessel__label small { color: #627f77; font: 11px/1.5 system-ui, sans-serif; }
+.dat-vessel__clear { background: white; border: 1px solid #c8dcd1; color: #2a6350; padding: 5px 12px; border-radius: 5px; font: 11px system-ui, sans-serif; cursor: pointer; }
+.dat-vessel__clear:focus-visible { outline: 2px solid #28755c; outline-offset: 3px; }
