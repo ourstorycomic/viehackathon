@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:chemistry": "node --test scripts/test-chemistry.cjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^14.2.5",
