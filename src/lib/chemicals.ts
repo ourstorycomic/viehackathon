@@ -25,6 +25,9 @@ export type Chemical = {
   carbonate?: boolean;
   liquidColor: string;
   liquidColorEnd?: string;
+  /** The bench reads this flag before placing a reagent. */
+  hazard: boolean;
+  /** Kept for compatibility with the original catalog. */
   hazardous?: boolean;
   corrosive?: boolean;
   flammable?: boolean;
@@ -47,7 +50,7 @@ export const chemicalCategories: Array<{ id: ChemicalCategory | "all"; name: str
 ];
 
 /** Reagents only. Lab equipment is not part of this catalog. */
-export const labChemicals: Chemical[] = [
+const chemicalCatalog: Omit<Chemical, "hazard">[] = [
   {
     "id": "hcl",
     "name": "Hydrochloric acid",
@@ -1820,6 +1823,14 @@ export const labChemicals: Chemical[] = [
   }
 ];
 
-export function getChemicalById(id: string) {
+/** Preserve the source flags while exposing the safety flag used by the bench. */
+export const labChemicals: Chemical[] = chemicalCatalog.map((chemical) => ({
+  ...chemical,
+  hazard: Boolean(
+    chemical.hazardous || chemical.corrosive || chemical.toxic || chemical.flammable,
+  ),
+}));
+
+export function getChemicalById(id: string): Chemical | undefined {
   return labChemicals.find((chemical) => chemical.id === id);
 }
