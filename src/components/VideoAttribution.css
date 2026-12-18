@@ -1,0 +1,3 @@
+.video-attribution { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 8px 0; color: #52665d; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.video-attribution a { color: #24664f; text-decoration: underline; text-underline-offset: 2px; }
+.video-attribution a:focus-visible { outline: 2px solid #28755c; outline-offset: 3px; }

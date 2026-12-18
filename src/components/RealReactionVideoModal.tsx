@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { RealVideoDemo, ReactionResult } from "@/lib/reactions";
 import { videoPoster } from "@/lib/videoPosters";
+import VideoAttribution from "./VideoAttribution";
 import "./ExperimentMedia.css";
 export default function RealReactionVideoModal({
   isOpen,
@@ -17,6 +18,7 @@ export default function RealReactionVideoModal({
   const [index, setIndex] = useState(0),
     [failed, setFailed] = useState(false);
   const close = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const urls = [video.url, ...(video.fallbackUrls || [])];
@@ -28,6 +30,13 @@ export default function RealReactionVideoModal({
     close.current?.focus();
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") onCloseRef.current();
+      if (event.key === "Tab") {
+        const nodes = dialog.current?.querySelectorAll<HTMLElement>('button, a[href], video[controls]');
+        if (!nodes?.length) return;
+        const first = nodes[0], last = nodes[nodes.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener("keydown", escape);
     return () => {
@@ -44,6 +53,7 @@ export default function RealReactionVideoModal({
       }}
     >
       <section
+        ref={dialog}
         className="experiment-video-dialog"
         role="dialog"
         aria-modal="true"
@@ -87,7 +97,7 @@ export default function RealReactionVideoModal({
           )}
           <p>{video.description}</p>
           {reaction.equation && (
-            <div className="experiment-video-equation">{reaction.equation}</div>
+            <div className="experiment-video-equation"><small>Phương trình trong mô phỏng đang chọn</small><p>{reaction.equation}</p></div>
           )}
           {reaction.conditions?.length ? (
             <p>
@@ -95,7 +105,7 @@ export default function RealReactionVideoModal({
             </p>
           ) : null}
           {reaction.observations.length > 0 && (
-            <ul>
+            <ul aria-label="Hiện tượng trong mô phỏng đang chọn">
               {reaction.observations.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
@@ -105,19 +115,8 @@ export default function RealReactionVideoModal({
             <p className="experiment-video-safety">{video.safetyWarning}</p>
           )}
           <footer>
-            {video.sourceUrl ? (
-              <a href={video.sourceUrl} target="_blank" rel="noreferrer">
-                {video.sourceName || "Trang nguồn"}
-              </a>
-            ) : (
-              <span>{video.sourceName || "Video có sẵn trong dự án"}</span>
-            )}
-            {video.author && <span>Tác giả: {video.author}</span>}
-            {video.license && (
-              <a href={video.licenseUrl} target="_blank" rel="noreferrer">
-                {video.license} · giữ nguyên video gốc
-              </a>
-            )}
+            <VideoAttribution video={video}/>
+            {!video.sourceUrl && <span>{video.sourceName || "Video có sẵn trong dự án"}</span>}
           </footer>
           <small>
             Video có điều kiện thực nghiệm riêng. Mô hình định tính không khẳng

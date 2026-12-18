@@ -12,6 +12,7 @@ import coverage from "@/data/reaction-media-coverage.json";
 import type { ReactionResult, RealVideoDemo } from "@/lib/reactions";
 import ReactionEffects from "./ReactionEffects";
 import RealReactionVideoModal from "./RealReactionVideoModal";
+import VideoAttribution from "./VideoAttribution";
 import Modal from "./workspace/Modal";
 import {
   VIDEO_GROUPS,
@@ -104,7 +105,7 @@ export function ExperimentVideoLibrary() {
                     <span>
                       <strong>{experimentVideoTitle(video)}</strong>
                       <small>
-                        {videoGroup(video)} &#183; {video.license}
+                        {videoGroup(video)} &#183; {video.author} &#183; {video.license}
                       </small>
                     </span>
                     <span>Xem &#8599;</span>
@@ -145,6 +146,7 @@ export function ReactionVideoResources({reaction,compact=false}:{reaction:Reacti
       <span>{reaction.realVideo.match === "different-conditions" ? "Cùng cặp chất · điều kiện video khác" : "Video cùng cặp chất"}</span>
       {!compact && <><strong>{reaction.realVideo.title}</strong><p>{reaction.realVideo.description}</p></>}
       <button className="video-resource-card" data-hand-action onClick={()=>setSelected(reaction.realVideo!)}><VideoThumbnail url={reaction.realVideo.url}/><span><strong>{reaction.realVideo.title}</strong><small>Xem video đối chiếu phản ứng</small></span></button>
+      <VideoAttribution video={reaction.realVideo}/>
     </div> : <p className="reaction-video-missing">Chưa có video đúng cặp chất này. Các video bên dưới minh họa hiện tượng liên quan, có chất hoặc điều kiện khác.</p>}
     {related.length>0 && <details open={!compact} className="reaction-related-videos">
       <summary>Video tham khảo cùng hiện tượng</summary>
