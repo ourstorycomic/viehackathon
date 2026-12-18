@@ -23,4 +23,9 @@ export type ShelfChemical = {
   liquidColor: string;
   solidColor?: string;
   solidType?: "crystal" | "metal" | "powder" | "chunk";
+  /** Shown on the safety gate. The chemistry branch can replace these flags. */
+  hazard?: boolean;
+  corrosive?: boolean;
+  toxic?: boolean;
+  flammable?: boolean;
 };

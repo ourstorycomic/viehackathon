@@ -5,6 +5,8 @@ import ChemicalShelf from "@/components/chemical-shelf/ChemicalShelf";
 import ChemistryBenchWelcome from "@/components/chemical-shelf/ChemistryBenchWelcome";
 import { shelfChemicals } from "@/components/chemical-shelf/catalog";
 import { CHEMICAL_DRAG_TYPE, type ShelfChemical } from "@/components/chemical-shelf/types";
+import ExperimentPanel, { type BenchExperiment } from "@/components/ExperimentPanel";
+import SafetyModal, { type SafetyWarning } from "@/components/SafetyModal";
 
 export type GlasswareKind = "test-tube" | "beaker" | "erlenmeyer";
 
@@ -38,6 +40,15 @@ function isLiquid(chemical: ShelfChemical) {
   return chemical.state === "liquid" || chemical.state === "aqueous";
 }
 
+function safetyWarnings(chemical: ShelfChemical): SafetyWarning[] {
+  const warnings: SafetyWarning[] = [];
+  if (chemical.corrosive) warnings.push("corrosive");
+  if (chemical.toxic) warnings.push("toxic");
+  if (chemical.flammable) warnings.push("flammable");
+  if (chemical.hazard && warnings.length === 0) warnings.push("hazard");
+  return warnings;
+}
+
 export default function LabBench() {
   const [slot1, setSlot1] = useState<ShelfChemical | null>(null);
   const [slot2, setSlot2] = useState<ShelfChemical | null>(null);
@@ -45,7 +56,11 @@ export default function LabBench() {
   const [dragOver, setDragOver] = useState(false);
   const [pouring, setPouring] = useState<ShelfChemical | null>(null);
   const [reaction, setReaction] = useState<BenchReaction | null>(null);
+  const [pendingChemical, setPendingChemical] = useState<ShelfChemical | null>(null);
+  const [queuedChemicals, setQueuedChemicals] = useState<ShelfChemical[] | null>(null);
+  const [experimentsOpen, setExperimentsOpen] = useState(false);
   const pourTimer = useRef<number | null>(null);
+  const safetyAccepted = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -57,6 +72,16 @@ export default function LabBench() {
     if (pourTimer.current) window.clearTimeout(pourTimer.current);
     setPouring(chemical);
     pourTimer.current = window.setTimeout(() => setPouring(null), 700);
+  }
+
+  function requestPlace(chemical: ShelfChemical) {
+    const alreadyPlaced = slot1?.id === chemical.id || slot2?.id === chemical.id;
+    if (!alreadyPlaced && !safetyAccepted.current && safetyWarnings(chemical).length > 0) {
+      setQueuedChemicals(null);
+      setPendingChemical(chemical);
+      return;
+    }
+    placeChemical(chemical);
   }
 
   function placeChemical(chemical: ShelfChemical) {
@@ -94,6 +119,9 @@ export default function LabBench() {
     setPouring(null);
     setReaction(null);
     setDragOver(false);
+    setPendingChemical(null);
+    setQueuedChemicals(null);
+    setExperimentsOpen(false);
   }
 
   function dropChemical(event: React.DragEvent<HTMLDivElement>) {
@@ -101,7 +129,48 @@ export default function LabBench() {
     setDragOver(false);
     const id = event.dataTransfer.getData(CHEMICAL_DRAG_TYPE);
     const chemical = shelfChemicals.find((item) => item.id === id);
-    if (chemical) placeChemical(chemical);
+    if (chemical) requestPlace(chemical);
+  }
+
+  function loadChemicals(chemicals: ShelfChemical[]) {
+    if (pourTimer.current) window.clearTimeout(pourTimer.current);
+    setPouring(null);
+    setDragOver(false);
+    setSlot1(chemicals[0] ?? null);
+    setSlot2(chemicals[1] ?? null);
+    setReaction(
+      chemicals[0] && chemicals[1] ? getReaction(chemicals[0], chemicals[1], "room") : null,
+    );
+    if (chemicals[0]) startPour(chemicals[chemicals.length - 1]);
+  }
+
+  function runExperiment(experiment: BenchExperiment) {
+    const chemicals = experiment.chemicalIds
+      .map((id) => shelfChemicals.find((item) => item.id === id))
+      .filter((item): item is ShelfChemical => item !== undefined);
+    const gated = chemicals.find(
+      (chemical) => safetyWarnings(chemical).length > 0 && !safetyAccepted.current,
+    );
+    setExperimentsOpen(false);
+    if (gated) {
+      setQueuedChemicals(chemicals);
+      setPendingChemical(gated);
+      return;
+    }
+    loadChemicals(chemicals);
+  }
+
+  function acceptSafety() {
+    safetyAccepted.current = true;
+    const queued = queuedChemicals;
+    const pending = pendingChemical;
+    setPendingChemical(null);
+    setQueuedChemicals(null);
+    if (queued) {
+      loadChemicals(queued);
+      return;
+    }
+    if (pending) placeChemical(pending);
   }
 
   const contents = [slot1, slot2].filter((item): item is ShelfChemical => item !== null);
@@ -118,7 +187,7 @@ export default function LabBench() {
         chemicals={shelfChemicals}
         slot1={slot1}
         slot2={slot2}
-        onSelect={placeChemical}
+        onSelect={requestPlace}
         onReset={resetBench}
       />
       <section className="lab-stage" aria-label="Bench">
@@ -135,9 +204,14 @@ export default function LabBench() {
               </button>
             ))}
           </div>
-          <button type="button" onClick={resetBench} disabled={contents.length === 0 && !pouring}>
-            Reset bench
-          </button>
+          <div className="bench-toolbar-actions">
+            <button type="button" onClick={() => setExperimentsOpen(true)}>
+              Experiments
+            </button>
+            <button type="button" onClick={resetBench} disabled={contents.length === 0 && !pouring}>
+              Reset bench
+            </button>
+          </div>
         </div>
         <div
           className={`lab-beaker-slot ${dragOver ? "is-over" : ""}`}
@@ -188,6 +262,21 @@ export default function LabBench() {
           </div>
         </section>
       </section>
+      <SafetyModal
+        open={pendingChemical !== null}
+        chemicalName={pendingChemical?.name ?? ""}
+        warnings={pendingChemical ? safetyWarnings(pendingChemical) : []}
+        onClose={() => {
+          setPendingChemical(null);
+          setQueuedChemicals(null);
+        }}
+        onAccept={acceptSafety}
+      />
+      <ExperimentPanel
+        open={experimentsOpen}
+        onClose={() => setExperimentsOpen(false)}
+        onRun={runExperiment}
+      />
     </main>
   );
 }
