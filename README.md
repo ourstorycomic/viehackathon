@@ -1,34 +1,34 @@
-# SimLab · Phòng lab hóa học 2D
+# SimLab · 2D Chemistry Lab
 
-Mã nguồn được nhập từ `simlab-main.zip`, triển khai phần việc trong bảng phân công trên nhánh `feat/view`.
+The project was imported from `simlab-main.zip`. The assigned lab features are implemented on the `feat/view` branch.
 
-## Chạy dự án
+## Getting started
 
-Dùng Node.js 22 LTS trở lên và npm:
+Use Node.js 22 LTS or later and npm:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Mở [phòng lab 2D](http://localhost:3000/lab). Ví dụ: `/lab?experiment=exp-cu-hno3`, sau đó chọn nhiệt độ phòng hoặc axit đặc để so sánh NO và NO₂.
+Open the [2D chemistry lab](http://localhost:3000/lab). For example, visit `/lab?experiment=exp-cu-hno3`, then select room temperature or concentrated acid to compare NO and NO₂.
 
-Để bật phân tích bằng AI, thêm `GROQ_API_KEY` vào `.env.local` rồi khởi động lại server. Khi chưa cấu hình hoặc dịch vụ không phản hồi, trợ lý dùng hướng dẫn tiếng Anh từ dữ liệu mô phỏng và hiển thị rõ trạng thái này. Phần lab 2D không yêu cầu Supabase; các tính năng tài khoản của dự án gốc cần cấu hình Supabase riêng.
+To enable AI analysis, add `GROQ_API_KEY` to `.env.local` and restart the server. If the key is missing or the service is unavailable, the analyst provides English guidance from simulation data and clearly identifies this fallback mode. The 2D lab does not require Supabase; the original project's account features require a separate Supabase configuration.
 
-## Phần việc đã hoàn thiện
+## Implemented features
 
-| Mục | File chính | Kết quả |
+| Feature | Main files | Behavior |
 | --- | --- | --- |
-| Ba dụng cụ | `src/lib/glassware.ts`, `src/components/Beaker.tsx` | Ống nghiệm, cốc có mỏ và bình tam giác; chất lỏng được cắt theo lòng dụng cụ; chất rắn, bột và công thức hiển thị ổn định. |
-| Hiệu ứng | `ReactionEffects.tsx`, `ReactionVesselEffects.tsx` | Đọc `reactionPresentation`; dùng thời điểm bắt đầu chung; hiệu ứng có trễ và kết thúc; không lặp nhãn khí. |
-| Năm điều kiện | `ReactionConditions.tsx`, `src/lib/reactionModes.ts` | Trả về mode, dùng chung ánh xạ điều kiện; `LabBench` gọi engine phản ứng. |
-| Phương trình | `ReactionInfo.tsx`, `src/lib/equationMarkup.ts` | Render `equationHtml`, hiện tượng và nhiệt; chỉ cho phép markup định dạng; CSS mới riêng cho bảng kết quả. |
-| Video Commons | `ExperimentMedia.tsx`, `RealReactionVideoModal.tsx`, `VideoAttribution.tsx` | Dùng lại 84 clip trong ZIP, hiện tác giả/giấy phép/link nguồn/trạng thái chỉnh sửa; giữ nhãn video khác điều kiện và video tham khảo. |
-| Trợ lý tiếng Anh | `LabAITutorWidget.tsx`, `FormattedAIMessage.tsx`, `src/app/api/analyze/route.ts` | Phân tích theo hóa chất và điều kiện đang chọn; server tính lại từ ID; phương trình lấy riêng từ engine, không lấy từ câu trả lời AI. |
+| Three glassware types | `src/lib/glassware.ts`, `src/components/Beaker.tsx` | Test tube, beaker with a spout, and Erlenmeyer flask. Liquids are clipped to the vessel interior; solids, powders, and formulas render consistently. |
+| Reaction effects | `ReactionEffects.tsx`, `ReactionVesselEffects.tsx` | Uses `reactionPresentation` and a shared start time. Effects respect delays and end times, and gas labels are not duplicated. |
+| Five reaction conditions | `ReactionConditions.tsx`, `src/lib/reactionModes.ts` | Returns the selected mode and shares the condition mapping. `LabBench` calls the reaction engine. |
+| Equation panel | `ReactionInfo.tsx`, `src/lib/equationMarkup.ts` | Renders `equationHtml`, observations, and heat changes. Only formatting markup is allowed; the results panel has its own CSS. |
+| Wikimedia Commons videos | `ExperimentMedia.tsx`, `RealReactionVideoModal.tsx`, `VideoAttribution.tsx` | Reuses the 84 clips included in the ZIP. Displays authors, licenses, source links, and modification status. Preserves labels for different experimental conditions and related reference videos. |
+| English lab analyst | `LabAITutorWidget.tsx`, `FormattedAIMessage.tsx`, `src/app/api/analyze/route.ts` | Analyses the selected chemicals and conditions. The server recomputes the reaction from chemical IDs; equations come directly from the engine, separately from AI responses. |
 
-Các component trong bảng nằm ở `src/components/` nếu không ghi đường dẫn đầy đủ. Không thay đổi bộ máy phản ứng `src/lib/reactions.ts` và các file CSS giao diện chung có sẵn trong ZIP.
+Components listed without a full path are under `src/components/`. The reaction engine in `src/lib/reactions.ts` and the shared interface CSS files included in the ZIP remain unchanged.
 
-## Kiểm tra
+## Validation
 
 ```sh
 npm run typecheck
@@ -38,4 +38,4 @@ npm run test:view
 npm run build
 ```
 
-`test:view` kiểm tra năm mode, markup phương trình, attribution của 84 clip, dữ liệu đầu vào API, phương trình không bị dữ liệu client/AI ghi đè và phản hồi tiếng Anh khi không có kết nối AI. Bộ `test:reactions` kiểm tra 182 cặp chất ở năm điều kiện và tính toàn vẹn của các video trong ZIP.
+`test:view` checks all five condition modes, equation markup, attribution for the 84 clips, API input validation, protection against client or AI equation overrides, and English guidance when AI is unavailable. `test:reactions` checks 182 chemical pairs under five conditions and verifies the integrity of the video assets included in the ZIP.
