@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import ChemicalSampleIllustration from "./ChemicalSampleIllustration";
-import type { ShelfCategory, ShelfChemical } from "./types";
+import { CHEMICAL_DRAG_TYPE, type ShelfCategory, type ShelfChemical } from "./types";
 
 const CATEGORIES: Array<{ id: ShelfCategory | "all"; label: string }> = [
   { id: "all", label: "All" },
@@ -105,6 +105,11 @@ export default function ChemicalShelf({
                 <button
                   type="button"
                   className={`chemical-row ${picked}`}
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData(CHEMICAL_DRAG_TYPE, chemical.id);
+                    event.dataTransfer.effectAllowed = "copy";
+                  }}
                   onClick={() => onSelect(chemical)}
                 >
                   <ChemicalSampleIllustration chemical={chemical} />

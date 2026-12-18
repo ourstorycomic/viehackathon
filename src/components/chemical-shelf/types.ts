@@ -10,6 +10,8 @@ export type ShelfCategory =
 
 export type ShelfState = "liquid" | "solid" | "gas" | "aqueous";
 
+export const CHEMICAL_DRAG_TYPE = "application/viehackathon-chemical";
+
 /** Fields the shelf draws. The chemistry branch owns equations and hazards. */
 export type ShelfChemical = {
   id: string;

@@ -4,7 +4,7 @@ export default function ChemistryBenchWelcome() {
       <p className="bench-welcome-kicker">Chemistry bench</p>
       <h2>Choose two chemicals</h2>
       <p>
-        Search the shelf by name or formula, then add a chemical to each slot.
+        Search the shelf by name or formula, or drag a chemical into the vessel.
       </p>
     </div>
   );

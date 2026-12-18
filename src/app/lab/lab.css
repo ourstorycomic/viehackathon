@@ -194,15 +194,156 @@
   padding: 28px 24px 40px;
 }
 
+.bench-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.glassware-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.glassware-switch button,
+.bench-toolbar > button {
+  border: 1px solid var(--ui-line);
+  background: #fff;
+  color: #3d5c48;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.glassware-switch button[aria-pressed="true"] {
+  background: #e7f2e6;
+  border-color: #8aaf8c;
+}
+
+.bench-toolbar > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .lab-beaker-slot {
   display: grid;
   place-items: center;
-  min-height: 280px;
+  min-height: 320px;
   border: 1px dashed #b7c9b8;
   border-radius: 8px;
   background: #fff;
   color: var(--ui-muted);
   font-size: 14px;
+}
+
+.lab-beaker-slot.is-over {
+  border-color: #5f8f68;
+  background: #f3faf3;
+}
+
+.vessel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 240px;
+}
+
+.vessel svg {
+  width: 140px;
+  height: 200px;
+}
+
+.vessel svg path {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: #7f9d86;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.vessel-fill {
+  position: absolute;
+  left: 46px;
+  right: 46px;
+  bottom: 36px;
+  border-radius: 0 0 18px 18px;
+  pointer-events: none;
+}
+
+.vessel-beaker .vessel-fill {
+  left: 38px;
+  right: 38px;
+  bottom: 52px;
+  border-radius: 0 0 10px 10px;
+}
+
+.vessel-erlenmeyer .vessel-fill {
+  left: 34px;
+  right: 34px;
+  bottom: 28px;
+}
+
+.pour-stream {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 8px;
+  margin-left: -4px;
+  height: 0;
+  border-radius: 4px;
+  animation: pour-down 0.7s ease-in forwards;
+  pointer-events: none;
+}
+
+.pour-solid {
+  width: 10px;
+  margin-left: -5px;
+  border-radius: 2px;
+}
+
+@keyframes pour-down {
+  to {
+    height: 62%;
+  }
+}
+
+.vessel-contents {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.vessel-contents strong,
+.vessel-contents span {
+  display: block;
+}
+
+.vessel-contents strong {
+  color: #2c5d40;
+  font-size: 13px;
+}
+
+.vessel-contents span {
+  color: var(--ui-muted);
+  font-size: 11px;
+}
+
+.reaction-pending {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ui-muted);
 }
 
 .reaction-result-note {
