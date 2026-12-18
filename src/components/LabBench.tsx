@@ -1173,6 +1173,7 @@ export default function LabBench() {
                         chemical={displayChemical}
                         reaction={activeReaction?.result ?? null}
                         isReacting={labStatus === "reacting"}
+                        reactionStartedAt={activeReaction?.startTime}
                         slotNumber={1}
                         onClear={() => handleClearSlot(1)}
                         isDragOver={false}

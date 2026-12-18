@@ -4,6 +4,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import { Chemical, isLiquidState } from "@/lib/chemicals";
 import { ReactionResult } from "@/lib/reactions";
 import ReactionVesselEffects from "./ReactionVesselEffects";
+import { reactionPresentation } from "@/lib/reactionPresentation";
 import {
   GlasswareType,
   glasswareGeometries,
@@ -12,6 +13,7 @@ import {
 } from "@/lib/glassware";
 
 interface BeakerProps {
+  reactionStartedAt?: number;
   displayScale?: number;
   chemical: Chemical | null;
   reaction: ReactionResult | null;
@@ -556,6 +558,7 @@ export default function Beaker({
   transactionColor,
   showTransaction = false,
   onTransactionEnd,
+  reactionStartedAt,
 }: BeakerProps) {
   const [pourProgress, setPourProgress] = useState(0);
   const [showContent, setShowContent] = useState(false);
@@ -613,8 +616,7 @@ export default function Beaker({
 
   const reactionColor = useMemo(() => {
     if (!reaction) return null;
-    const colorEffect = reaction.effects.find((e) => e.type === "color_change");
-    return colorEffect?.targetColor || null;
+    return reactionPresentation(reaction).liquidColor;
   }, [reaction]);
 
   const currentColor = reactionColor || liquidColor;
@@ -795,6 +797,7 @@ export default function Beaker({
             surfaceY={isLiquid ? liquidY : ca.y + ca.height - 22}
             active={isReacting}
             slotNumber={slotNumber}
+            startedAt={reactionStartedAt}
           />
 
           {/* Dragover highlight */}
