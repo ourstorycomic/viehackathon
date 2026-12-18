@@ -1,0 +1,18 @@
+.dat-reaction-info { padding: 22px; border: 1px solid #d5e3d9; border-radius: 12px; background: white; color: #264b3e; font: 13px/1.8 system-ui, sans-serif; }
+.dat-reaction-info > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e3ebe5; }
+.dat-reaction-info header span { color: #63816e; font-size: 10px; letter-spacing: .09em; }
+.dat-reaction-info h2 { margin: 3px 0 0; font-size: 21px; }
+.dat-reaction-info header small { align-self: center; padding: 5px 9px; border-radius: 5px; background: #edf5ed; font-size: 11px; }
+.dat-reaction-info h3 { margin: 18px 0 6px; font-size: 14px; }
+.dat-reaction-info ol { padding-left: 20px; }
+.dat-reaction-info footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.dat-reaction-info footer button { padding: 7px 12px; background: white; border: 1px solid #c9dccd; border-radius: 6px; color: #315e46; cursor: pointer; font: inherit; }
+.dat-reaction-info button:focus-visible { outline: 2px solid #28755c; outline-offset: 3px; }
+.dat-equation { margin: 16px 0; padding: 13px; border-left: 3px solid #6c9b78; background: #f0f7f0; font-family: system-ui, sans-serif; }
+.dat-equation > span { display: block; font-size: 10px; color: #5c7b65; margin-bottom: 5px; }
+.dat-equation > strong { display: block; color: #244c3a; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.dat-equation > strong span { font-size: inherit; display: inline; }
+.dat-equation .text-white, .dat-equation .text-gray-200, .dat-equation .text-gray-300 { color: #33483b; }
+.dat-equation .text-chemical-red { color: #a13030; }
+.dat-equation .text-chemical-blue { color: #215c91; }
+.dat-equation .text-chemical-orange { color: #8d4c23; }
