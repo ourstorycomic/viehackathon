@@ -1,0 +1,562 @@
+.biology-workspace.biology-focus {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 90;
+}
+.cell-view-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #dce4d5;
+  flex: 0 0 auto;
+  background: #fff;
+}
+.cell-view-toolbar > span {
+  font-size: 12px;
+  color: #54705b;
+  font-weight: 500;
+}
+.cell-view-toolbar > div {
+  display: flex;
+  gap: 7px;
+}
+.cell-view-toolbar .ui-button {
+  font-size: 11px;
+  padding: 6px 10px;
+}
+.cell-view-toolbar button[aria-expanded="true"] {
+  background: #edf4e7;
+  border-color: #acc7a4;
+  color: #33683f;
+}
+.cell-specimen-workspace:not(.cell-details-open) > .cell-details-panel {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .cell-specimen-workspace > .cell-details-panel {
+    width: clamp(280px, 23vw, 340px);
+  }
+}
+
+.bio-mode-navigation {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+.bio-mode-navigation button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #62726b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.bio-mode-navigation button:hover {
+  background: #f3f6f4;
+}
+.bio-mode-navigation button[aria-pressed="true"] {
+  background: #eaf3ee;
+  border-color: #bbd2c5;
+  color: #205c46;
+  font-weight: 600;
+}
+.bio-mode-navigation small {
+  border-radius: 3px;
+  background: #fff;
+  padding: 1px 5px;
+  color: #6a7c72;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.organ-study-workspace {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr) clamp(290px, 23vw, 360px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #fff;
+  color: #263f36;
+}
+.organ-catalog,
+.organ-inspector {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #fff;
+}
+.organ-catalog {
+  border-right: 1px solid #dce5df;
+}
+.organ-inspector {
+  border-left: 1px solid #dce5df;
+}
+.organ-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 49px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5ebe7;
+}
+.organ-panel-heading h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.organ-panel-heading > span {
+  font-size: 10px;
+  color: #7b8b82;
+}
+.organ-catalog-scroll,
+.organ-inspector-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.organ-catalog-scroll {
+  padding: 7px 9px 18px;
+  flex: 1;
+}
+.organ-catalog section h3 {
+  margin: 17px 7px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #7a8a80;
+}
+.organ-catalog-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 7px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 5px;
+  text-align: left;
+}
+.organ-catalog-item:hover {
+  background: #f4f7f5;
+}
+.organ-catalog-item[aria-pressed="true"] {
+  background: #eaf3ee;
+  border-color: #c6dcd0;
+  border-left-color: #277457;
+  color: #1e5d45;
+}
+.organ-catalog-preview {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 40px;
+  border-radius: 4px;
+  background: #f2f5f2;
+  color: #7f9c8b;
+}
+.organ-catalog-preview img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.organ-catalog-item > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.organ-catalog-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.organ-catalog-item small {
+  display: block;
+  font-size: 10px;
+  color: #7b8c82;
+  margin-top: 1px;
+}
+.organ-catalog-item > svg {
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+.organ-catalog-hint {
+  border-top: 1px solid #e5ebe7;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #77897c;
+}
+.organ-study-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.organ-stage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  min-height: 49px;
+  border-bottom: 1px solid #e0e7e1;
+  background: #fafcf9;
+}
+.organ-stage-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.organ-stage-heading h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.organ-stage-heading span {
+  font-size: 11px;
+  color: #7d8b7e;
+}
+.organ-back {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  width: 30px;
+  border: 1px solid #d6e1d8;
+  border-radius: 4px;
+  background: #fff;
+}
+.organ-model-area {
+  min-height: 0;
+  flex: 1;
+  position: relative;
+}
+.organ-inspector-scroll {
+  padding: 18px 18px 80px;
+}
+.organ-introduction .organ-eyebrow {
+  margin: 0 0 5px;
+  color: #71907e;
+  font-size: 10px;
+}
+.organ-introduction > h2 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0;
+}
+.organ-introduction > span {
+  display: block;
+  color: #8b978e;
+  font-style: italic;
+  font-size: 11px;
+  margin-top: 1px;
+}
+.organ-facts > p {
+  font-size: 12px;
+  line-height: 1.85;
+  margin: 12px 0 0;
+  color: #5c7063;
+}
+.organ-structures {
+  margin-top: 21px;
+}
+.organ-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.organ-section-heading h3,
+.organ-facts > h3 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+}
+.organ-section-heading > span {
+  font-size: 10px;
+  color: #6c8473;
+  padding: 1px 6px;
+  background: #eff4ef;
+  border-radius: 3px;
+}
+.organ-structures > p {
+  font-size: 10px;
+  color: #7e8d81;
+  line-height: 1.75;
+  margin: 6px 0 9px;
+}
+.organ-structure-list {
+  display: grid;
+  gap: 5px;
+}
+.organ-structure-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  text-align: left;
+  border: 1px solid #e1e8e2;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.organ-structure-list button:hover {
+  border-color: #9fbfa9;
+  background: #f5f8f4;
+}
+.organ-structure-list button[aria-pressed="true"] {
+  border-color: #87b49a;
+  background: #e7f2eb;
+  color: #1f6247;
+  box-shadow: inset 3px 0 #2b7955;
+  font-weight: 500;
+}
+.organ-structure-number {
+  color: #82948a;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.organ-structure-list button > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #8aa18f;
+}
+.organ-explanation {
+  margin-top: 17px;
+  padding: 13px;
+  background: #f5f8f4;
+  border: 1px solid #e0e8de;
+  border-radius: 5px;
+}
+.organ-explanation.is-selected {
+  background: #edf6ef;
+  border-color: #acccb4;
+}
+.organ-explanation p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.85;
+  color: #4a6754;
+}
+.organ-explanation button {
+  padding: 4px;
+  border-radius: 3px;
+}
+.organ-facts {
+  margin-top: 22px;
+}
+.organ-facts dl {
+  margin: 10px 0 0;
+}
+.organ-facts dl > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0ec;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.organ-facts dt {
+  color: #8a978e;
+}
+.organ-facts dd {
+  margin: 0;
+  color: #4f6859;
+}
+.organ-study-note {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding: 12px;
+  background: #faf8ef;
+  border-left: 2px solid #cfb66e;
+}
+.organ-study-note svg {
+  flex-shrink: 0;
+  color: #a38a4d;
+  margin-top: 2px;
+}
+.organ-study-note p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #7b735b;
+  margin: 0;
+}
+.biology-workspace button:focus-visible {
+  outline: 2px solid #397b5c;
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .organ-study-workspace {
+    grid-template-columns: 190px minmax(0, 1fr) 280px;
+  }
+  .organ-catalog-item {
+    gap: 6px;
+  }
+  .organ-inspector-scroll {
+    padding: 14px 14px 75px;
+  }
+  .organ-stage-heading > span {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .cell-specimen-workspace > .cell-details-panel {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    box-shadow: none;
+  }
+  .organ-study-workspace {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .organ-catalog {
+    flex: 0 0 auto;
+    border-right: 0;
+    border-bottom: 1px solid #dce5df;
+  }
+  .organ-catalog > .organ-panel-heading {
+    min-height: 35px;
+    padding: 8px 14px;
+  }
+  .organ-catalog-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 7px 12px 9px;
+  }
+  .organ-catalog-scroll section {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+    gap: 3px;
+    max-width: 660px;
+  }
+  .organ-catalog-scroll section h3 {
+    flex: 0 0 100%;
+    margin: 0 5px 3px;
+    font-size: 9px;
+  }
+  .organ-catalog-item {
+    width: auto;
+    padding: 5px 7px;
+  }
+  .organ-catalog-preview {
+    width: 30px;
+    height: 32px;
+  }
+  .organ-catalog-preview img {
+    width: 29px;
+    height: 29px;
+  }
+  .organ-catalog-item small,
+  .organ-catalog-item > svg,
+  .organ-catalog-hint {
+    display: none;
+  }
+  .organ-study-stage {
+    flex: 0 0 auto;
+    height: max(420px, 65dvh);
+  }
+  .organ-inspector {
+    min-height: 0;
+    flex: 0 0 auto;
+    border-left: 0;
+    border-top: 1px solid #dce5df;
+  }
+  .organ-inspector-scroll {
+    overflow: visible;
+    padding: 18px 22px 75px;
+  }
+  .organ-structure-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bio-mode-navigation {
+    flex: 1 0 100%;
+    order: 2;
+  }
+  .bio-mode-navigation button {
+    flex: 1;
+    justify-content: center;
+    padding: 8px;
+  }
+}
+@media (max-width: 480px) {
+  #tour-bio-tabs {
+    padding: 8px;
+    gap: 8px;
+  }
+  .bio-mode-navigation {
+    gap: 3px;
+  }
+  .bio-mode-navigation button {
+    min-width: 0;
+    gap: 5px;
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+  .bio-mode-navigation small {
+    display: none;
+  }
+  .biology-workspace-actions {
+    width: 100%;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .biology-workspace-actions > button {
+    font-size: 10px;
+    padding: 7px;
+    border-radius: 4px;
+  }
+  .biology-workspace-actions > button > span:last-child:not(:only-child) {
+    font-size: 10px;
+  }
+  .organ-stage-heading {
+    padding: 8px 12px;
+  }
+  .organ-stage-heading > div > span {
+    display: none;
+  }
+  .biology-model-dock {
+    gap: 6px;
+    padding: 7px;
+  }
+  .biology-model-dock button {
+    padding: 7px;
+  }
+  .organ-inspector-scroll {
+    padding: 16px 16px 70px;
+  }
+}
+@media (max-width: 639px) {
+  .cell-view-toolbar {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  .cell-view-toolbar > span {
+    display: none;
+  }
+  .cell-view-toolbar .ui-button {
+    font-size: 10px;
+    padding: 7px;
+  }
+}

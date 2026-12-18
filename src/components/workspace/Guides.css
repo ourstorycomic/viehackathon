@@ -1,0 +1,111 @@
+.driver-popover.simlab-guide {
+  background: #fff;
+  color: #294b3c;
+  border: 1px solid #d4e2d7;
+  border-radius: 9px;
+  box-shadow: 0 15px 55px #1b392c24;
+  width: min(340px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 20px;
+  font-family: "SimLab Sans", Arial, sans-serif;
+}
+.simlab-guide .driver-popover-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding-right: 13px;
+}
+.simlab-guide .driver-popover-description {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #607369;
+}
+.simlab-guide .driver-popover-description p {
+  margin: 0;
+}
+.simlab-guide .driver-popover-close-btn {
+  color: #6d8374;
+  font-size: 22px;
+  right: 7px;
+  top: 7px;
+}
+.simlab-guide .driver-popover-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #e8eee7;
+}
+.simlab-guide .driver-popover-progress-text {
+  font-size: 10px;
+  color: #8a998f;
+  margin-left: auto;
+}
+.simlab-guide .driver-popover-footer button {
+  text-shadow: none;
+  box-shadow: none;
+  border: 1px solid #d7e3d8;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  background: #fff;
+  color: #55715e;
+}
+.simlab-guide .driver-popover-footer .driver-popover-next-btn {
+  background: #28634b;
+  color: #fff;
+  border-color: #28634b;
+}
+.simlab-guide .driver-popover-footer .guide-skip {
+  border: 0;
+  padding: 5px 0;
+  color: #84958a;
+  background: transparent;
+}
+.simlab-guide .driver-popover-navigation-btns {
+  display: flex;
+  gap: 6px;
+}
+.simlab-guide button:focus-visible {
+  outline: 2px solid #428462;
+  outline-offset: 2px;
+}
+.guide-drawing {
+  display: block;
+  width: 100%;
+  height: 82px;
+  padding: 5px;
+  margin: 12px 0;
+  background: #f3f7f1;
+  border-radius: 5px;
+  fill: none;
+  stroke: #829d87;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide-drawing .guide-drawing-selected {
+  fill: #d7e9d9;
+  stroke: #3d7d58;
+}
+@media (max-width: 760px) {
+  .app-header .header-help {
+    display: inline-flex;
+    padding: 8px;
+  }
+  .app-header .header-help > span {
+    display: none;
+  }
+  .simlab-guide .driver-popover-title {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .driver-overlay,
+  .driver-popover {
+    transition: none !important;
+  }
+}

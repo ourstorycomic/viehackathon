@@ -1,0 +1,5 @@
+MediaPipe Hand Landmarker and Vision Tasks WASM.
+Copyright Google LLC. Distributed under Apache License 2.0.
+The model and SDK runtime files are unmodified copies.
+Model source and SDK version: manifest.json.
+License text: /licenses/mediapipe-Apache-2.0.txt.

@@ -1,0 +1,1042 @@
+/* Audience-led entry points. All rules stay inside the landing page. */
+.home-page {
+  background: #f5f7f5;
+  color: #253c2e;
+  --home-font: "SimLab Sans", Arial, sans-serif;
+  font-family: var(--home-font);
+  font-synthesis: none;
+  font-kerning: normal;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1;
+  --home-muted: #5e705b;
+  --home-paper: #fbfbf6;
+  --home-accent: #af5739;
+}
+.home-page :is(button, input, select, textarea) {
+  font-family: var(--home-font);
+}
+.home-page :is(h1, h2, h3, p, a, button, span) {
+  font-synthesis: none;
+}
+.home-page .home-header-inner {
+  height: 82px;
+}
+.home-page .home-navigation {
+  font-size: 13px;
+  font-weight: 500;
+}
+.home-page .home-classroom-link,
+.home-page .home-login {
+  font-size: 13px;
+}
+.home-page .home-wordmark {
+  font-family: var(--home-font);
+  font-weight: 700;
+  font-size: 29px;
+  letter-spacing: -1.1px !important;
+}
+.home-page .home-hero {
+  padding-block: 44px 50px;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: start;
+  min-height: 0;
+}
+.home-page .hero-copy {
+  padding-top: 8px;
+}
+.home-page .home-eyebrow {
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 0.9px !important;
+  color: #65756a;
+}
+.home-page .audience-switch {
+  display: inline-flex;
+  gap: 4px;
+  background: #edf0e5;
+  border: 1px solid #dce2d4;
+  padding: 4px;
+  border-radius: 10px;
+  margin-top: 24px;
+}
+.home-page .audience-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5e705b;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+.home-page .audience-switch button[aria-pressed="true"] {
+  background: #fff;
+  color: #2e4b3c;
+  border-color: #d8dfce;
+  box-shadow: 0 2px 5px #253e3310;
+  font-weight: 600;
+}
+.home-page .audience-switch button:hover {
+  color: #2e4b3c;
+  background: #f7f8f1;
+}
+.home-page .home-hero h1 {
+  font-family: var(--home-font);
+  font-size: clamp(36px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -0.9px !important;
+  margin-block: 25px 19px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.home-page :is(h1, h2) .heading-accent {
+  color: #738c5b;
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: inherit !important;
+}
+.home-page h1 em,
+.home-page h2 em {
+  font-family: var(--home-font);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+.home-page .hero-description {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #63736b;
+  max-width: 450px;
+}
+.home-page .hero-start-actions {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 25px;
+}
+.home-page .home-primary {
+  font-family: var(--home-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  min-height: 49px;
+  padding: 14px 18px;
+  gap: 10px;
+  border-radius: 7px;
+  background: #254b3b;
+  border-color: #254b3b;
+  box-shadow: 0 4px 9px #254b3b0c;
+}
+.home-page .home-primary:hover {
+  background: #345f47;
+  border-color: #345f47;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px #254b3b15;
+}
+.home-page .home-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d8e1ce;
+  border-radius: 7px;
+  background: #fff;
+  color: #3b5747;
+  font-family: var(--home-font);
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 49px;
+  padding: 12px 15px;
+  text-decoration: none;
+}
+.home-page .home-secondary:hover {
+  background: #f0f4e8;
+  border-color: #b9cbaa;
+}
+.home-page .hero-action-hint {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #5e705b;
+  margin-top: 11px;
+  max-width: 450px;
+}
+.home-page .hero-subject-shortcuts {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #dce3d4;
+}
+.home-page .hero-subject-shortcuts > span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #5e705b;
+}
+.home-page .hero-subject-shortcuts > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 11px;
+}
+.home-page .hero-subject-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  border: 1px solid #dce3d4;
+  background: #f4f6ec;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #496342;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.home-page .hero-subject-shortcuts a:hover {
+  background: #eaf0de;
+  transform: translateY(-2px);
+  border-color: #b9cbaa;
+}
+.home-page .hero-subject-shortcuts a > svg:last-child {
+  margin-left: auto;
+  width: 11px;
+}
+.home-page .hero-subject-shortcuts a > svg:first-child {
+  margin-left: 9px;
+}
+.home-page .hero-reassurance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 11px;
+  color: #5e705b;
+}
+.home-page .hero-reassurance > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.home-page .hero-reassurance svg {
+  color: #789365;
+}
+.home-page .teacher-quick-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid #dce3d4;
+  margin-top: 23px;
+  padding-top: 19px;
+}
+.home-page .teacher-quick-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home-page .teacher-quick-summary > div > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5e705b;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #edf1e3;
+  flex-shrink: 0;
+}
+.home-page .teacher-quick-summary strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #47603f;
+}
+.home-page .teacher-quick-summary small {
+  display: block;
+  font-size: 11px;
+  color: #5e705b;
+  line-height: 1.7;
+  margin-top: 3px;
+}
+.home-page .home-experiment {
+  align-self: start;
+  padding-top: 9px;
+}
+.home-page .experiment-topline {
+  font-family: var(--home-font);
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.7;
+  color: #5e705b;
+  gap: 10px;
+}
+.home-page .experiment-topline > span:last-child {
+  font-size: 10px;
+  color: #5e705b;
+  text-align: right;
+}
+.home-page .experiment-tabs {
+  border-radius: 12px 12px 0 0;
+  background: #eef1e7;
+}
+.home-page .experiment-tabs button {
+  min-height: 48px;
+  font-family: var(--home-font);
+  font-size: 12px !important;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.home-page .experiment-tabs button > span {
+  font-family: var(--home-font);
+  font-size: 10px;
+  color: #5e705b;
+}
+.home-page .experiment-tabs button[aria-selected="true"] {
+  background: #fff;
+  border-bottom-color: #78965d;
+}
+.home-page .experiment-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  padding: 11px 15px;
+  border: 1px solid #dbe3d1;
+  border-top: 0;
+  background: #f8faf2;
+  color: #5e705b;
+  font-size: 10px;
+}
+.home-page .experiment-guide li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.home-page .experiment-guide b {
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 600;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #e9efde;
+  color: #5e705b;
+  flex-shrink: 0;
+}
+.home-page .experiment-stage {
+  height: 318px;
+}
+.home-page .experiment-workpad {
+  background: #fff;
+  border-radius: 0 0 12px 12px;
+  padding: 19px 21px 16px;
+}
+.home-page .workpad-heading h2 {
+  font-family: var(--home-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.35px !important;
+}
+.home-page .workpad-heading p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #5e705b;
+}
+.home-page .experiment-index {
+  font-family: var(--home-font);
+  font-size: 11px;
+  padding-top: 4px;
+  color: #5e705b;
+}
+.home-page .experiment-readouts > div > span {
+  font-size: 11px;
+  min-height: 24px;
+  font-family: var(--home-font);
+}
+.home-page .experiment-readouts strong {
+  font-family: var(--home-font);
+  font-size: 25px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.home-page .experiment-readouts strong small {
+  font-family: var(--home-font);
+  font-size: 11px;
+}
+.home-page .experiment-readouts .reaction-indicator span {
+  font-size: 10px;
+  min-height: 0;
+}
+.home-page .experiment-run {
+  font-family: var(--home-font);
+  font-size: 12px !important;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 6px;
+  padding: 11px 13px;
+}
+.home-page .experiment-range > span,
+.home-page .experiment-range b {
+  font-family: var(--home-font);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.home-page .experiment-range input {
+  height: 5px;
+  min-height: 22px;
+  margin-block: 0;
+  accent-color: #74945c;
+}
+.home-page .experiment-reset {
+  min-width: 40px;
+  min-height: 44px;
+  border: 1px solid #dce4d2;
+  border-radius: 6px;
+}
+.home-page .stage-motion {
+  width: 36px;
+  height: 36px;
+  top: 10px;
+  right: 11px;
+}
+.home-page .stage-interaction {
+  right: 57px;
+  font-size: 10px;
+  top: 20px;
+}
+.home-page .stage-coordinate {
+  display: none;
+}
+.home-page .stage-specimen {
+  font-family: var(--home-font);
+  font-size: 10px;
+  letter-spacing: 0.4px !important;
+}
+.home-page .experiment-equation {
+  font-family: var(--home-font);
+  font-size: 12px;
+  line-height: 1.85;
+}
+.home-page .experiment-bottomline {
+  font-family: var(--home-font);
+  font-size: 11px;
+  line-height: 1.6;
+  flex-wrap: wrap;
+}
+.home-page .experiment-bottomline a {
+  min-height: 32px;
+}
+.home-page .organelle-selector button {
+  font-size: 11px;
+  min-height: 39px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.home-page .organelle-caption {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.home-page .home-index-strip {
+  background: #f0f4e7;
+}
+.home-page .home-index-strip > .home-container {
+  padding-block: 20px;
+  font-size: 12px;
+}
+.home-page .home-index-strip > .home-container > span {
+  font-family: var(--home-font);
+  font-size: 10px;
+  letter-spacing: 0.5px !important;
+  color: #5e705b;
+}
+.home-page .home-index-strip b {
+  font-family: var(--home-font);
+  font-size: 17px;
+  font-weight: 600;
+}
+.home-page .home-subjects {
+  padding-block: 76px 82px;
+}
+.home-page .home-section-heading h2,
+.home-page .interaction-layout h2,
+.home-page .classroom-copy h2 {
+  font-family: var(--home-font);
+  font-size: clamp(29px, 3.1vw, 44px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -1px !important;
+}
+.home-page .home-section-heading > div {
+  align-items: center;
+}
+.home-page .home-section-heading > div > p {
+  font-size: 13px;
+  max-width: 265px;
+  line-height: 1.9;
+  color: #5e705b;
+}
+.home-page .home-subject-grid {
+  gap: 24px;
+  margin-top: 34px;
+}
+.home-page .subject-topline {
+  font-family: var(--home-font);
+  font-size: 10px;
+  letter-spacing: 0.3px !important;
+  color: #5e705b;
+}
+.home-page .subject-visual {
+  border-radius: 11px;
+  background: #edf2e4;
+}
+.home-page .subject-info h3 {
+  font-family: var(--home-font);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.5px !important;
+}
+.home-page .subject-info > p {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: none;
+  min-height: 50px;
+}
+.home-page .subject-info > small {
+  font-size: 10px;
+  line-height: 1.8;
+  color: #5e705b;
+}
+.home-page .subject-links {
+  font-size: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.home-page .subject-links a {
+  min-height: 35px;
+  font-weight: 500;
+}
+.home-page .subject-links a:last-child {
+  font-size: 11px;
+}
+.home-page .method-tabs > button {
+  font-size: 13px;
+  min-height: 51px;
+}
+.home-page .method-details > p,
+.home-page .interaction-description,
+.home-page .classroom-copy > p:not(.home-eyebrow) {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #5e705b;
+}
+.home-page .method-details > a {
+  font-size: 12px;
+  min-height: 35px;
+}
+.home-page .classroom-copy li {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.home-page .home-final h2 {
+  font-family: var(--home-font);
+  font-size: clamp(37px, 4.3vw, 58px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -1.5px !important;
+}
+.home-page .home-footer {
+  font-family: var(--home-font);
+}
+.home-page .footer-linkgroup {
+  font-size: 12px;
+  gap: 7px;
+}
+.home-page .footer-linkgroup a {
+  min-height: 30px;
+}
+.home-page .footer-linkgroup > span {
+  font-family: var(--home-font);
+  font-size: 10px;
+  letter-spacing: 0.6px !important;
+}
+.home-page .footer-bottom {
+  font-size: 11px;
+}
+@media (min-width: 1600px) {
+  .home-page .home-hero {
+    padding-block: 56px 64px;
+  }
+  .home-page .experiment-stage {
+    height: 355px;
+  }
+}
+@media (max-width: 1200px) {
+  .home-page .home-hero {
+    gap: 30px;
+  }
+  .home-page .hero-start-actions {
+    gap: 10px;
+  }
+  .home-page .hero-start-actions > .home-primary {
+    font-size: 12px;
+  }
+  .home-page .hero-start-actions > .home-secondary {
+    font-size: 11px;
+    padding-inline: 12px;
+  }
+  .home-page .hero-subject-shortcuts a {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .home-page .home-hero h1 {
+    font-size: 49px;
+  }
+  .home-page .experiment-controls {
+    gap: 9px;
+  }
+  .home-page .experiment-run {
+    font-size: 11px !important;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 1000px) {
+  .home-page .home-header-inner {
+    height: 72px;
+  }
+  .home-page .home-navigation.is-open {
+    top: 72px;
+  }
+  .home-page .home-hero {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 24px;
+    padding-block: 35px 40px;
+  }
+  .home-page .home-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.3px !important;
+  }
+  .home-page .hero-description {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .home-page .hero-start-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 21px;
+  }
+  .home-page .hero-start-actions > .home-primary,
+  .home-page .hero-start-actions > .home-secondary {
+    font-size: 12px;
+    justify-content: center;
+  }
+  .home-page .audience-switch button {
+    font-size: 11px;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .home-page .hero-subject-shortcuts > div {
+    gap: 6px;
+  }
+  .home-page .hero-subject-shortcuts a > svg:last-child {
+    display: none;
+  }
+  .home-page .hero-subject-shortcuts a > svg:first-child {
+    margin-left: 0;
+  }
+  .home-page .hero-subject-shortcuts a {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .home-page .hero-reassurance {
+    gap: 9px;
+    font-size: 10px;
+  }
+  .home-page .experiment-stage {
+    height: 292px;
+  }
+  .home-page .experiment-topline {
+    font-size: 10px;
+  }
+  .home-page .experiment-topline > span:last-child {
+    font-size: 9px;
+  }
+  .home-page .experiment-tabs button {
+    font-size: 11px !important;
+  }
+  .home-page .experiment-guide {
+    padding: 10px;
+    font-size: 9px;
+    gap: 5px;
+  }
+  .home-page .experiment-guide li {
+    gap: 4px;
+  }
+  .home-page .experiment-workpad {
+    padding: 17px 15px 14px;
+  }
+  .home-page .workpad-heading h2 {
+    font-size: 14px;
+  }
+  .home-page .workpad-heading p {
+    font-size: 11px;
+  }
+  .home-page .experiment-readouts > div > span {
+    font-size: 10px;
+  }
+  .home-page .experiment-readouts .reaction-indicator span {
+    font-size: 9px;
+  }
+  .home-page .experiment-readouts strong {
+    font-size: 23px;
+  }
+  .home-page .home-section-heading h2,
+  .home-page .interaction-layout h2,
+  .home-page .classroom-copy h2 {
+    font-size: 35px !important;
+  }
+  .home-page .subject-links {
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .home-page .subject-info > p {
+    font-size: 12px;
+  }
+  .home-page .subject-info > small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .home-page .home-container {
+    width: calc(100% - 36px);
+  }
+  .home-page .home-header-inner {
+    height: 68px;
+    width: calc(100% - 32px);
+  }
+  .home-page .home-navigation.is-open {
+    top: 68px;
+  }
+  .home-page .home-wordmark {
+    font-size: 25px;
+  }
+  .home-page .home-logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .home-page .home-login,
+  .home-page .home-classroom-link {
+    font-size: 11px;
+  }
+  .home-page .home-menu-toggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .home-page .home-hero {
+    display: flex;
+    gap: 33px;
+    padding-block: 29px 34px;
+  }
+  .home-page .home-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.6px !important;
+  }
+  .home-page .hero-copy {
+    padding-top: 0;
+  }
+  .home-page .audience-switch {
+    margin-top: 19px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .home-page .audience-switch button {
+    flex: 1;
+    font-size: 12px;
+    min-height: 44px;
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .home-page .home-hero h1 {
+    font-size: clamp(35px, 6.5vw, 49px);
+    line-height: 1.3;
+    letter-spacing: -1.25px !important;
+    margin-block: 23px 14px;
+  }
+  .home-page .hero-description {
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 580px;
+  }
+  .home-page .hero-start-actions {
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 21px;
+  }
+  .home-page .hero-start-actions > .home-primary {
+    font-size: 12px;
+    flex: 1 1 205px;
+    min-height: 50px;
+  }
+  .home-page .hero-start-actions > .home-secondary {
+    font-size: 12px;
+    min-height: 50px;
+    flex: 1 1 125px;
+  }
+  .home-page .hero-action-hint {
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 10px;
+    max-width: 550px;
+  }
+  .home-page .hero-subject-shortcuts {
+    margin-top: 19px;
+    padding-top: 17px;
+  }
+  .home-page .hero-subject-shortcuts > div {
+    gap: 9px;
+  }
+  .home-page .hero-subject-shortcuts a {
+    font-size: 12px;
+    min-height: 47px;
+    gap: 8px;
+  }
+  .home-page .hero-subject-shortcuts a > svg:last-child {
+    display: block;
+    margin-left: 0;
+  }
+  .home-page .hero-reassurance {
+    font-size: 11px;
+    gap: 18px;
+    margin-top: 17px;
+  }
+  .home-page .home-experiment {
+    padding-top: 0;
+  }
+  .home-page .experiment-stage {
+    height: 315px;
+  }
+  .home-page .experiment-topline {
+    font-size: 11px;
+  }
+  .home-page .experiment-topline > span:last-child {
+    font-size: 10px;
+  }
+  .home-page .experiment-tabs button {
+    font-size: 12px !important;
+    min-height: 48px;
+  }
+  .home-page .experiment-tabs button > span {
+    display: none;
+  }
+  .home-page .experiment-guide {
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+  .home-page .experiment-workpad {
+    padding: 19px 17px 15px;
+  }
+  .home-page .workpad-heading h2 {
+    font-size: 16px;
+  }
+  .home-page .workpad-heading p {
+    font-size: 12px;
+  }
+  .home-page .experiment-readouts > div > span {
+    font-size: 10px;
+  }
+  .home-page .experiment-readouts .reaction-indicator span {
+    font-size: 10px;
+  }
+  .home-page .experiment-controls {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .home-page .experiment-run {
+    font-size: 12px !important;
+    min-width: 130px;
+  }
+  .home-page .experiment-range {
+    min-width: 100px;
+  }
+  .home-page .experiment-readouts strong {
+    font-size: 25px;
+  }
+  .home-page .experiment-equation {
+    font-size: 12px;
+  }
+  .home-page .experiment-bottomline {
+    font-size: 11px;
+  }
+  .home-page .home-index-strip .home-container > div {
+    font-size: 10px;
+    gap: 13px;
+  }
+  .home-page .home-index-strip b {
+    font-size: 15px;
+  }
+  .home-page .home-index-strip .home-container > span {
+    font-size: 9px;
+  }
+  .home-page .home-subjects {
+    padding-block: 50px 55px;
+  }
+  .home-page .home-section-heading h2,
+  .home-page .interaction-layout h2,
+  .home-page .classroom-copy h2 {
+    font-size: 31px !important;
+    line-height: 1.45;
+    letter-spacing: -0.9px !important;
+  }
+  .home-page .home-section-heading > div {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .home-page .home-section-heading > div > p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .home-page .subject-info h3 {
+    font-size: 25px;
+  }
+  .home-page .subject-info > p {
+    font-size: 14px;
+    min-height: 0;
+  }
+  .home-page .subject-info > small {
+    font-size: 11px;
+    margin-top: 9px;
+  }
+  .home-page .subject-links {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 13px;
+  }
+  .home-page .subject-links a {
+    min-height: 42px;
+  }
+  .home-page .subject-links a:last-child {
+    font-size: 11px;
+  }
+  .home-page .home-final h2 {
+    font-size: 37px;
+    letter-spacing: -1px !important;
+  }
+  .home-page .footer-bottom {
+    font-size: 10px;
+  }
+}
+@media (max-width: 390px) {
+  .home-page .home-hero h1 {
+    font-size: 34px;
+    letter-spacing: -1.1px !important;
+  }
+  .home-page .hero-start-actions {
+    flex-direction: column;
+  }
+  .home-page .hero-start-actions > .home-primary,
+  .home-page .hero-start-actions > .home-secondary {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .home-page .hero-subject-shortcuts a {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .home-page .experiment-stage {
+    height: 283px;
+  }
+  .home-page .experiment-guide {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .home-page .experiment-guide li {
+    gap: 4px;
+  }
+  .home-page .experiment-topline {
+    font-size: 10px;
+  }
+  .home-page .experiment-topline > span:last-child {
+    font-size: 9px;
+  }
+  .home-page .experiment-tabs button {
+    font-size: 11px !important;
+  }
+  .home-page .experiment-controls {
+    gap: 9px;
+  }
+  .home-page .experiment-run {
+    min-width: 130px;
+  }
+  .home-page .experiment-reset {
+    min-width: 34px;
+  }
+  .home-page .home-index-strip .home-container > div {
+    gap: 10px;
+    font-size: 9px;
+  }
+  .home-page .hero-reassurance {
+    gap: 13px;
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .home-page .home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .home-page .hero-copy {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  .home-page .home-experiment {
+    width: 100%;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+  .home-page .hero-start-actions {
+    flex-direction: row;
+  }
+  .home-page .hero-description {
+    max-width: 590px;
+  }
+  .home-page .home-hero h1 {
+    font-size: 47px;
+  }
+  .home-page .experiment-stage {
+    height: 350px;
+  }
+}
+@media (max-width: 360px) {
+  .home-page .home-hero h1 {
+    font-size: 32px;
+  }
+  .home-page .audience-switch button {
+    font-size: 11px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}

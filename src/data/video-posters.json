@@ -1,0 +1,432 @@
+{
+  "/experiment-videos/d89e90e14d73.webm": {
+    "src": "/experiment-posters/d89e90e14d73.jpg",
+    "at": 8.44,
+    "duration": 21.11
+  },
+  "/experiment-videos/a888e319f20a.webm": {
+    "src": "/experiment-posters/a888e319f20a.jpg",
+    "at": 40.36,
+    "duration": 100.9
+  },
+  "/experiment-videos/b98e7ebcd79d.webm": {
+    "src": "/experiment-posters/b98e7ebcd79d.jpg",
+    "at": 4.8,
+    "duration": 12.0
+  },
+  "/experiment-videos/ce60c65fca4a.webm": {
+    "src": "/experiment-posters/ce60c65fca4a.jpg",
+    "at": 20.53,
+    "duration": 51.32
+  },
+  "/experiment-videos/8a4514ed4989.webm": {
+    "src": "/experiment-posters/8a4514ed4989.jpg",
+    "at": 17.2,
+    "duration": 43.0
+  },
+  "/experiment-videos/736a81acbbe8.webm": {
+    "src": "/experiment-posters/736a81acbbe8.jpg",
+    "at": 27.06,
+    "duration": 67.64
+  },
+  "/experiment-videos/de7d469c640f.webm": {
+    "src": "/experiment-posters/de7d469c640f.jpg",
+    "at": 5.89,
+    "duration": 14.72
+  },
+  "/experiment-videos/2119351c8ca4.webm": {
+    "src": "/experiment-posters/2119351c8ca4.jpg",
+    "at": 35.86,
+    "duration": 89.64
+  },
+  "/experiment-videos/6a166f25bd0d.webm": {
+    "src": "/experiment-posters/6a166f25bd0d.jpg",
+    "at": 58.75,
+    "duration": 146.88
+  },
+  "/experiment-videos/54f39d217294.webm": {
+    "src": "/experiment-posters/54f39d217294.jpg",
+    "at": 15.63,
+    "duration": 39.08
+  },
+  "/experiment-videos/7c7366574f82.webm": {
+    "src": "/experiment-posters/7c7366574f82.jpg",
+    "at": 27.62,
+    "duration": 69.04
+  },
+  "/experiment-videos/7494061c977f.webm": {
+    "src": "/experiment-posters/7494061c977f.jpg",
+    "at": 36.29,
+    "duration": 90.72
+  },
+  "/experiment-videos/4cea497b751e.webm": {
+    "src": "/experiment-posters/4cea497b751e.jpg",
+    "at": 4.4,
+    "duration": 10.99
+  },
+  "/experiment-videos/1a52e8f890e1.webm": {
+    "src": "/experiment-posters/1a52e8f890e1.jpg",
+    "at": 11.4,
+    "duration": 28.51
+  },
+  "/experiment-videos/1a6d1bde991b.webm": {
+    "src": "/experiment-posters/1a6d1bde991b.jpg",
+    "at": 17.2,
+    "duration": 42.99
+  },
+  "/experiment-videos/b7c7382f1db8.webm": {
+    "src": "/experiment-posters/b7c7382f1db8.jpg",
+    "at": 27.64,
+    "duration": 69.09
+  },
+  "/experiment-videos/3d5d797821d4.webm": {
+    "src": "/experiment-posters/3d5d797821d4.jpg",
+    "at": 20.24,
+    "duration": 50.61
+  },
+  "/experiment-videos/e5e036cd7c7d.webm": {
+    "src": "/experiment-posters/e5e036cd7c7d.jpg",
+    "at": 23.37,
+    "duration": 58.42
+  },
+  "/experiment-videos/b5172f93b368.webm": {
+    "src": "/experiment-posters/b5172f93b368.jpg",
+    "at": 101.53,
+    "duration": 253.82
+  },
+  "/experiment-videos/c0ecd6d9ee67.webm": {
+    "src": "/experiment-posters/c0ecd6d9ee67.jpg",
+    "at": 107.47,
+    "duration": 268.67
+  },
+  "/experiment-videos/3553fea01f08.webm": {
+    "src": "/experiment-posters/3553fea01f08.jpg",
+    "at": 48.68,
+    "duration": 121.71
+  },
+  "/experiment-videos/b3d6f86e6fd0.webm": {
+    "src": "/experiment-posters/b3d6f86e6fd0.jpg",
+    "at": 6.87,
+    "duration": 17.18
+  },
+  "/experiment-videos/1445e1af9aba.webm": {
+    "src": "/experiment-posters/1445e1af9aba.jpg",
+    "at": 33.0,
+    "duration": 82.51
+  },
+  "/experiment-videos/d94d2c0c53d9.webm": {
+    "src": "/experiment-posters/d94d2c0c53d9.jpg",
+    "at": 10.19,
+    "duration": 25.47
+  },
+  "/experiment-videos/f6b8c2f06da0.webm": {
+    "src": "/experiment-posters/f6b8c2f06da0.jpg",
+    "at": 5.63,
+    "duration": 14.07
+  },
+  "/experiment-videos/43df45c85812.webm": {
+    "src": "/experiment-posters/43df45c85812.jpg",
+    "at": 15.14,
+    "duration": 37.85
+  },
+  "/experiment-videos/d9f594ef3b05.webm": {
+    "src": "/experiment-posters/d9f594ef3b05.jpg",
+    "at": 16.09,
+    "duration": 40.22
+  },
+  "/experiment-videos/ab7220876c45.webm": {
+    "src": "/experiment-posters/ab7220876c45.jpg",
+    "at": 36.52,
+    "duration": 91.3
+  },
+  "/experiment-videos/d683a04d0aa6.webm": {
+    "src": "/experiment-posters/d683a04d0aa6.jpg",
+    "at": 60.9,
+    "duration": 152.24
+  },
+  "/experiment-videos/b71c3cdb4577.webm": {
+    "src": "/experiment-posters/b71c3cdb4577.jpg",
+    "at": 60.88,
+    "duration": 152.21
+  },
+  "/experiment-videos/34177cd4bed2.webm": {
+    "src": "/experiment-posters/34177cd4bed2.jpg",
+    "at": 11.52,
+    "duration": 28.8
+  },
+  "/experiment-videos/c69a7ef65272.webm": {
+    "src": "/experiment-posters/c69a7ef65272.jpg",
+    "at": 3.63,
+    "duration": 9.08
+  },
+  "/experiment-videos/3678460e054e.webm": {
+    "src": "/experiment-posters/3678460e054e.jpg",
+    "at": 8.18,
+    "duration": 20.45
+  },
+  "/experiment-videos/1844237a6b40.webm": {
+    "src": "/experiment-posters/1844237a6b40.jpg",
+    "at": 6.31,
+    "duration": 15.77
+  },
+  "/experiment-videos/48514192ac3f.webm": {
+    "src": "/experiment-posters/48514192ac3f.jpg",
+    "at": 20.39,
+    "duration": 50.97
+  },
+  "/experiment-videos/8e818f64f7b8.webm": {
+    "src": "/experiment-posters/8e818f64f7b8.jpg",
+    "at": 20.98,
+    "duration": 52.46
+  },
+  "/experiment-videos/9d403193ecbd.webm": {
+    "src": "/experiment-posters/9d403193ecbd.jpg",
+    "at": 82.0,
+    "duration": 205.01
+  },
+  "/experiment-videos/39fb356adc09.webm": {
+    "src": "/experiment-posters/39fb356adc09.jpg",
+    "at": 16.73,
+    "duration": 41.82
+  },
+  "/experiment-videos/677e5b8efe2b.webm": {
+    "src": "/experiment-posters/677e5b8efe2b.jpg",
+    "at": 6.96,
+    "duration": 17.41
+  },
+  "/experiment-videos/e5d0408dc837.webm": {
+    "src": "/experiment-posters/e5d0408dc837.jpg",
+    "at": 18.26,
+    "duration": 45.65
+  },
+  "/experiment-videos/9c320230c124.webm": {
+    "src": "/experiment-posters/9c320230c124.jpg",
+    "at": 26.01,
+    "duration": 65.03
+  },
+  "/experiment-videos/117853ecede8.webm": {
+    "src": "/experiment-posters/117853ecede8.jpg",
+    "at": 32.12,
+    "duration": 80.3
+  },
+  "/experiment-videos/67b4835d0a87.webm": {
+    "src": "/experiment-posters/67b4835d0a87.jpg",
+    "at": 38.04,
+    "duration": 95.1
+  },
+  "/experiment-videos/57a5072d2975.webm": {
+    "src": "/experiment-posters/57a5072d2975.jpg",
+    "at": 5.36,
+    "duration": 13.41
+  },
+  "/experiment-videos/d027395b9f27.webm": {
+    "src": "/experiment-posters/d027395b9f27.jpg",
+    "at": 43.75,
+    "duration": 109.37
+  },
+  "/experiment-videos/a17b106a2570.webm": {
+    "src": "/experiment-posters/a17b106a2570.jpg",
+    "at": 17.87,
+    "duration": 44.68
+  },
+  "/experiment-videos/3a1152a28348.webm": {
+    "src": "/experiment-posters/3a1152a28348.jpg",
+    "at": 47.11,
+    "duration": 117.78
+  },
+  "/experiment-videos/eeb0ef751cb7.webm": {
+    "src": "/experiment-posters/eeb0ef751cb7.jpg",
+    "at": 24.37,
+    "duration": 60.93
+  },
+  "/experiment-videos/fbdce2ce745e.webm": {
+    "src": "/experiment-posters/fbdce2ce745e.jpg",
+    "at": 78.53,
+    "duration": 196.33
+  },
+  "/experiment-videos/f20622cafd0d.webm": {
+    "src": "/experiment-posters/f20622cafd0d.jpg",
+    "at": 37.23,
+    "duration": 93.07
+  },
+  "/experiment-videos/93765abdde08.webm": {
+    "src": "/experiment-posters/93765abdde08.jpg",
+    "at": 61.73,
+    "duration": 154.32
+  },
+  "/experiment-videos/4bbe53b64f60.webm": {
+    "src": "/experiment-posters/4bbe53b64f60.jpg",
+    "at": 10.0,
+    "duration": 25.01
+  },
+  "/experiment-videos/fa4eeb3d00bd.webm": {
+    "src": "/experiment-posters/fa4eeb3d00bd.jpg",
+    "at": 16.55,
+    "duration": 41.37
+  },
+  "/experiment-videos/3bd979398084.webm": {
+    "src": "/experiment-posters/3bd979398084.jpg",
+    "at": 13.47,
+    "duration": 33.67
+  },
+  "/experiment-videos/d3344938a644.webm": {
+    "src": "/experiment-posters/d3344938a644.jpg",
+    "at": 6.41,
+    "duration": 16.02
+  },
+  "/experiment-videos/84058fd48504.webm": {
+    "src": "/experiment-posters/84058fd48504.jpg",
+    "at": 39.23,
+    "duration": 98.08
+  },
+  "/experiment-videos/b57b15f7d5d2.webm": {
+    "src": "/experiment-posters/b57b15f7d5d2.jpg",
+    "at": 25.41,
+    "duration": 63.53
+  },
+  "/experiment-videos/e60d9d4bb437.webm": {
+    "src": "/experiment-posters/e60d9d4bb437.jpg",
+    "at": 11.47,
+    "duration": 28.68
+  },
+  "/experiment-videos/01e6c03c834e.webm": {
+    "src": "/experiment-posters/01e6c03c834e.jpg",
+    "at": 7.76,
+    "duration": 19.4
+  },
+  "/experiment-videos/294428f24774.webm": {
+    "src": "/experiment-posters/294428f24774.jpg",
+    "at": 5.77,
+    "duration": 14.42
+  },
+  "/experiment-videos/cdc4bb0cc2bf.webm": {
+    "src": "/experiment-posters/cdc4bb0cc2bf.jpg",
+    "at": 16.04,
+    "duration": 40.1
+  },
+  "/experiment-videos/62692da51b7b.webm": {
+    "src": "/experiment-posters/62692da51b7b.jpg",
+    "at": 17.22,
+    "duration": 43.05
+  },
+  "/experiment-videos/611e991d7cf7.webm": {
+    "src": "/experiment-posters/611e991d7cf7.jpg",
+    "at": 47.57,
+    "duration": 118.92
+  },
+  "/experiment-videos/d3030a2b5f7b.webm": {
+    "src": "/experiment-posters/d3030a2b5f7b.jpg",
+    "at": 15.44,
+    "duration": 38.6
+  },
+  "/experiment-videos/cd243b76f38e.webm": {
+    "src": "/experiment-posters/cd243b76f38e.jpg",
+    "at": 32.67,
+    "duration": 81.67
+  },
+  "/experiment-videos/96c77852b7f0.webm": {
+    "src": "/experiment-posters/96c77852b7f0.jpg",
+    "at": 13.69,
+    "duration": 34.23
+  },
+  "/experiment-videos/51511852f637.webm": {
+    "src": "/experiment-posters/51511852f637.jpg",
+    "at": 48.52,
+    "duration": 121.29
+  },
+  "/experiment-videos/7716f8e9663e.webm": {
+    "src": "/experiment-posters/7716f8e9663e.jpg",
+    "at": 54.85,
+    "duration": 137.12
+  },
+  "/experiment-videos/35cbf7733993.webm": {
+    "src": "/experiment-posters/35cbf7733993.jpg",
+    "at": 24.08,
+    "duration": 60.21
+  },
+  "/experiment-videos/1e1cdb1690b9.webm": {
+    "src": "/experiment-posters/1e1cdb1690b9.jpg",
+    "at": 18.55,
+    "duration": 46.37
+  },
+  "/experiment-videos/0e655bfe60a6.webm": {
+    "src": "/experiment-posters/0e655bfe60a6.jpg",
+    "at": 32.03,
+    "duration": 80.07
+  },
+  "/experiment-videos/07b20505f757.webm": {
+    "src": "/experiment-posters/07b20505f757.jpg",
+    "at": 19.47,
+    "duration": 48.67
+  },
+  "/experiment-videos/8f5ee42f217c.webm": {
+    "src": "/experiment-posters/8f5ee42f217c.jpg",
+    "at": 14.8,
+    "duration": 37.0
+  },
+  "/experiment-videos/175298d161d7.webm": {
+    "src": "/experiment-posters/175298d161d7.jpg",
+    "at": 18.68,
+    "duration": 46.7
+  },
+  "/experiment-videos/3e26374964d0.webm": {
+    "src": "/experiment-posters/3e26374964d0.jpg",
+    "at": 5.42,
+    "duration": 13.55
+  },
+  "/experiment-videos/0ecedecdbd29.webm": {
+    "src": "/experiment-posters/0ecedecdbd29.jpg",
+    "at": 10.49,
+    "duration": 26.23
+  },
+  "/experiment-videos/c156465eca44.webm": {
+    "src": "/experiment-posters/c156465eca44.jpg",
+    "at": 27.16,
+    "duration": 67.89
+  },
+  "/experiment-videos/f40c541e9a1c.webm": {
+    "src": "/experiment-posters/f40c541e9a1c.jpg",
+    "at": 32.11,
+    "duration": 80.28
+  },
+  "/experiment-videos/e8c7c8db7d48.webm": {
+    "src": "/experiment-posters/e8c7c8db7d48.jpg",
+    "at": 71.18,
+    "duration": 177.94
+  },
+  "/experiment-videos/3765c029bd4e.webm": {
+    "src": "/experiment-posters/3765c029bd4e.jpg",
+    "at": 76.07,
+    "duration": 190.18
+  },
+  "/experiment-videos/75b425c6d95b.webm": {
+    "src": "/experiment-posters/75b425c6d95b.jpg",
+    "at": 3.79,
+    "duration": 9.48
+  },
+  "/experiment-videos/24e74191b5bc.webm": {
+    "src": "/experiment-posters/24e74191b5bc.jpg",
+    "at": 20.58,
+    "duration": 51.46
+  },
+  "/experiment-videos/90cf02f7d72d.webm": {
+    "src": "/experiment-posters/90cf02f7d72d.jpg",
+    "at": 19.89,
+    "duration": 49.72
+  },
+  "/experiment-videos/6fac1ae8f55e.webm": {
+    "src": "/experiment-posters/6fac1ae8f55e.jpg",
+    "at": 58.62,
+    "duration": 146.54
+  },
+  "/api/videos/dong-va-axit-nitric.mp4": {
+    "src": "/experiment-posters/dong-va-axit-nitric.jpg",
+    "at": 36.55,
+    "duration": 91.37
+  },
+  "/api/videos/dong-axit-sunfuric.mp4": {
+    "src": "/experiment-posters/dong-axit-sunfuric.jpg",
+    "at": 43.78,
+    "duration": 109.44
+  }
+}

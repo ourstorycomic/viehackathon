@@ -1,0 +1,78 @@
+.gesture-guide {
+  padding: 12px 0;
+  color: #294737;
+  text-align: left;
+}
+.gesture-guide h3 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.gesture-guide .gesture-live-status {
+  padding: 9px 10px;
+  border: 1px solid #d9e5d4;
+  border-radius: 6px;
+  background: #f2f7ed;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #466c4d;
+  min-height: 38px;
+  margin: 0 0 10px;
+}
+.gesture-guide ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.gesture-guide li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid #e2e9de;
+  border-radius: 6px;
+  background: white;
+}
+.gesture-guide li.is-current {
+  border-color: #8bb293;
+  background: #f1f7ed;
+}
+.gesture-guide li > svg {
+  flex: 0 0 55px;
+  width: 55px;
+  height: 55px;
+}
+.gesture-guide strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+.gesture-guide strong span {
+  font-size: 9px;
+  color: #819277;
+  margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.gesture-guide li p {
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 3px 0 0;
+  color: #61765d;
+}
+.gesture-guide .gesture-note,
+.gesture-guide details {
+  font-size: 10px;
+  line-height: 1.8;
+  color: #6b7e62;
+  margin: 10px 0 0;
+}
+.gesture-guide summary {
+  cursor: pointer;
+  color: #3b6244;
+}
+.gesture-guide details p {
+  font-size: 10px;
+  margin: 7px 0;
+}

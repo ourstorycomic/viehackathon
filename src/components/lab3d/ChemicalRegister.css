@@ -1,0 +1,374 @@
+.cabinet-register {
+  display: grid;
+  grid-auto-rows: minmax(70px, auto);
+  height: auto;
+  min-height: min-content;
+  gap: 0;
+  border: 1px solid #d9e0d9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+}
+.cabinet-register-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12px minmax(80px, 110px) 1fr auto;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  min-height: 70px;
+  padding: 13px 18px;
+  border: 0;
+  border-bottom: 1px solid #e5e9e2;
+  color: #253e33;
+  background: white;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cabinet-register-row:last-child {
+  border-bottom: 0;
+}
+.cabinet-register-row:hover,
+.cabinet-register-row.is-pointed {
+  background: #f2f6ee;
+}
+.cabinet-register-row.is-selected {
+  background: #eaf3e9;
+  box-shadow: inset 3px 0 #3b7658;
+}
+.cabinet-register-swatch {
+  width: 12px;
+  height: 28px;
+  border: 1px solid #a8b5ac;
+  border-radius: 2px;
+}
+.cabinet-register-row > strong {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cabinet-register-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.cabinet-register-status > div { flex: 1; min-width: 0; }
+.cabinet-register-status > div > span { display: block; }
+.cabinet-confirm-progress { height: 6px; background: #dce5dd; margin-top: 7px; width: min(100%,420px); border-radius: 2px; overflow: hidden; }
+.cabinet-confirm-progress > span { display: block; height: 100%; background: #386b51; }
+.cabinet-register-row.is-pointed { outline: 2px solid #537e65; outline-offset: -2px; background: #edf4ef; }
+.cabinet-register-name small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: #6c7c70;
+}
+.cabinet-register-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #38634b;
+  white-space: nowrap;
+}
+.cabinet-register-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.cabinet-register-bottom > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #447a58;
+}
+.cabinet-register-dwell {
+  display: none;
+}
+.cabinet-register-row:focus-visible {
+  outline: 3px solid #96b59a;
+  outline-offset: -3px;
+}
+.cabinet-register-modal .animate-ping,
+.cabinet-register-modal .animate-bounce {
+  animation: none !important;
+}
+.cabinet-register-modal [class*="shadow-2xl"] {
+  box-shadow: 0 12px 36px #203c3020 !important;
+}
+.cabinet-register-modal [class*="bg-gradient"] {
+  background-image: none !important;
+}
+.physics-step-buttons {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.physics-step-buttons button {
+  width: 42px;
+  height: 36px;
+  border: 1px solid #cbd8ca;
+  background: white;
+  border-radius: 4px;
+  color: #305b43;
+  font-size: 19px;
+}
+.physics-step-buttons small {
+  font-size: 10px;
+  color: #738270;
+}
+@media (max-width: 560px) {
+  .cabinet-register-row {
+    grid-template-columns: 9px 76px 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+  .cabinet-register-select {
+    grid-column: 3;
+    font-size: 10px;
+  }
+  .cabinet-register-row > strong {
+    font-size: 16px;
+  }
+}
+.cabinet-register-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: #23352c66;
+  padding: 22px;
+  color: #253d30;
+  font-family: "SimLab Sans", sans-serif;
+}
+.cabinet-register-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1020px, 100%);
+  height: min(820px, 90dvh);
+  background: #fff;
+  border: 1px solid #d1dacc;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #142a2030;
+}
+.cabinet-register-dialog > header {
+  flex: 0 0 auto;
+  padding: 23px 28px 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #e0e6db;
+}
+.cabinet-register-dialog header span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #70816a;
+}
+.cabinet-register-dialog h2 {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 4px 0;
+  color: #213d2c;
+}
+.cabinet-register-dialog header p {
+  font-size: 12px;
+  color: #71806b;
+  line-height: 1.8;
+}
+.cabinet-register-dialog header button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d5dfcd;
+  background: #f6f8f2;
+  border-radius: 4px;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+.cabinet-register-tools {
+  flex: 0 0 auto;
+  padding: 17px 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.cabinet-register-tools > label:first-child {
+  display: grid;
+  gap: 7px;
+  font-size: 11px;
+  flex: 1;
+  min-width: 200px;
+}
+.cabinet-register-tools input:not([type="checkbox"]) {
+  padding: 11px 13px;
+  border: 1px solid #cbd7c4;
+  border-radius: 4px;
+  font-size: 13px;
+  background: white;
+  min-width: 0;
+}
+.cabinet-register-hints {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  color: #5a7150;
+}
+.cabinet-register-dialog nav {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 0 28px 14px;
+}
+.cabinet-register-dialog nav button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid #dfe6d9;
+  border-radius: 4px;
+  font-size: 11px;
+  background: white;
+  color: #4e6745;
+}
+.cabinet-register-dialog nav button[aria-pressed="true"] {
+  background: #edf3e7;
+  border-color: #a3b796;
+  color: #2c572f;
+}
+.cabinet-register-dialog nav small {
+  font-size: 9px;
+  color: #7e8d72;
+}
+.cabinet-register-status {
+  flex: 0 0 auto;
+  padding: 10px 28px;
+  border-top: 1px solid #e2e7dc;
+  border-bottom: 1px solid #e2e7dc;
+  background: #f6f8f2;
+  font-size: 11px;
+  color: #657a57;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cabinet-register-list {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: #91a69b #edf2ef;
+  padding: 16px 28px;
+  flex: 1;
+  min-height: 0;
+}
+.cabinet-register-empty {
+  padding: 50px 0;
+  font-size: 13px;
+  text-align: center;
+  color: #6e7d64;
+}
+.cabinet-register-empty button {
+  text-decoration: underline;
+  color: #3a6b3a;
+}
+.cabinet-register-dialog > footer {
+  flex: 0 0 auto;
+  padding: 12px 28px;
+  border-top: 1px solid #dde5d6;
+  font-size: 10px;
+  color: #77876b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.cabinet-register-dialog > nav { flex: 0 0 auto; }
+.cabinet-register-list:focus-visible { outline: 2px solid #608d77; outline-offset: -3px; }
+@media (max-height: 600px) {
+  .cabinet-register-dialog { overflow-y: auto; }
+  .cabinet-register-dialog > header { padding: 12px 20px; }
+  .cabinet-register-tools { padding: 10px 20px; }
+  .cabinet-register-list { flex: 0 0 45dvh; min-height: 130px; }
+}
+.cabinet-register-dialog footer > div {
+  display: flex;
+  gap: 7px;
+}
+.cabinet-register-dialog footer button {
+  padding: 7px 12px;
+  border: 1px solid #d2dfc9;
+  background: white;
+  font-size: 11px;
+  border-radius: 4px;
+  color: #416334;
+  white-space: nowrap;
+}
+.cabinet-register-cursor {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #3d7652;
+  border-radius: 50%;
+  background: #ffffffb8;
+  pointer-events: none;
+  z-index: 125;
+}
+.cabinet-register-dialog button:focus-visible {
+  outline: 3px solid #9fb494;
+  outline-offset: 2px;
+}
+body[data-chemical-catalog="open"] .chemistry-hand-cursor {
+  visibility: hidden !important;
+}
+.lab-studio .room-toolbar {
+  flex-wrap: wrap;
+}
+.lab-studio .room-toolbar-actions {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .cabinet-register-overlay {
+    padding: 8px;
+  }
+  .cabinet-register-dialog {
+    height: 94dvh;
+  }
+  .cabinet-register-dialog > header,
+  .cabinet-register-tools,
+  .cabinet-register-dialog > footer {
+    padding: 14px;
+  }
+  .cabinet-register-dialog nav {
+    padding: 0 14px 12px;
+  }
+  .cabinet-register-list {
+    padding: 10px;
+  }
+  .cabinet-register-status {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+  .cabinet-register-dialog footer > span {
+    max-width: 180px;
+  }
+  .cabinet-register-dialog h2 {
+    font-size: 22px;
+  }
+}

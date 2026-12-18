@@ -1,0 +1,302 @@
+.experiment-media-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  background: #20382f66;
+  padding: 20px;
+  color: #213c31;
+  font-family: "SimLab Sans", sans-serif;
+}
+.experiment-video-dialog,
+.experiment-library-dialog {
+  width: min(960px, 100%);
+  max-height: 90dvh;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #d1dbce;
+  border-radius: 8px;
+  box-shadow: 0 18px 80px #12281b33;
+}
+.experiment-video-dialog > header,
+.experiment-library-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e7dd;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+}
+.experiment-media-backdrop h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+.experiment-media-backdrop header small {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #697b6b;
+}
+.experiment-media-backdrop header button {
+  width: 36px;
+  height: 36px;
+  font-size: 25px;
+  border: 1px solid #dbe3d6;
+  border-radius: 4px;
+  background: #f5f7f2;
+  flex-shrink: 0;
+}
+.experiment-video-body {
+  padding: 20px 24px;
+  display: grid;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.experiment-video-body video {
+  width: 100%;
+  max-height: 55dvh;
+  background: #101a14;
+  border-radius: 4px;
+}
+.experiment-video-body ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.experiment-video-equation {
+  font-size: 18px;
+  font-weight: 600;
+  background: #f1f5ed;
+  border: 1px solid #dce5d5;
+  border-radius: 5px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.experiment-video-body footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 11px;
+  color: #617661;
+  border-top: 1px solid #e1e7de;
+  padding-top: 12px;
+}
+.experiment-video-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.experiment-video-safety {
+  padding: 12px;
+  border-left: 3px solid #b58d4d;
+  background: #faf7ee;
+}
+.video-coverage-note { margin: 12px 0; border: 1px solid #d9e4de; background: #f5f8f6; border-radius: 5px; padding: 12px; font-size: 12px; line-height: 1.7; }
+.video-coverage-note summary, .reaction-related-videos summary { cursor: pointer; font-weight: 600; }
+.video-coverage-missing { display: flex; gap: 6px; flex-wrap: wrap; max-height: 200px; overflow: auto; margin-top: 10px; }
+.video-coverage-missing span { padding: 3px 7px; border: 1px solid #dfe7e2; border-radius: 3px; background: #fff; }
+.reaction-video-resources { display: grid; gap: 12px; padding: 18px 0 4px; border-top: 1px solid #e0e8e3; font-size: 13px; line-height: 1.7; min-width: 0; }
+.reaction-video-primary { display: grid; justify-items: start; gap: 7px; }
+.reaction-video-primary > span { font-size: 11px; color: #39715b; }
+.reaction-video-primary > strong { font-size: 14px; }
+.reaction-video-missing { color: #687971; }
+.reaction-related-videos > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+.reaction-related-videos button { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid #dbe5df; border-radius: 5px; padding: 12px; background: #fff; color: #2b5549; }
+.reaction-related-videos button:hover { border-color: #61907c; background: #f3f8f4; }
+.reaction-related-videos button > span:first-child { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; background: #ebf3ed; border-radius: 50%; font-size: 11px; }
+.reaction-related-videos strong { display: block; font-size: 12px; font-weight: 600; }
+.reaction-related-videos small { display: block; color: #7a867f; font-size: 10px; margin-top: 3px; }
+.reaction-video-resources.is-compact { font-size: 11px; gap: 8px; padding-top: 9px; }
+.reaction-video-resources.is-compact .reaction-related-videos > div { grid-template-columns: 1fr; }
+.reaction-video-resources.is-compact button { padding: 7px 10px; }
+.experiment-video-comparison { padding: 10px 13px; border-left: 3px solid #bda16d; background: #faf7ef; color: #6b5b3e; }
+@media (max-width: 600px) { .reaction-related-videos > div { grid-template-columns: 1fr; } }
+.experiment-video-body > small {
+  font-size: 10px;
+  color: #788774;
+}
+.experiment-library-search {
+  display: grid;
+  gap: 8px;
+  padding: 18px 24px;
+  font-size: 12px;
+}
+.experiment-library-search input {
+  border: 1px solid #cbd8c5;
+  border-radius: 5px;
+  padding: 11px 14px;
+  font-size: 13px;
+  min-width: 0;
+}
+.experiment-library-caption {
+  font-size: 11px;
+  color: #687a65;
+  padding: 0 24px 16px;
+}
+.experiment-library-list {
+  padding: 0 24px 20px;
+}
+.experiment-library-list > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid #e0e7dc;
+  text-align: left;
+  background: white;
+  width: 100%;
+  font-size: 12px;
+}
+.experiment-library-list > button:hover {
+  background: #f5f8f1;
+}
+.experiment-library-list small {
+  display: block;
+  font-size: 10px;
+  color: #788671;
+  margin-top: 5px;
+}
+.experiment-library-list strong {
+  font-weight: 500;
+}
+.reaction-floating-note {
+  position: absolute;
+  z-index: 5;
+  left: 20px;
+  top: 20px;
+  width: min(350px, calc(100% - 40px));
+  background: #fffffff5;
+  border: 1px solid #cad6c4;
+  border-radius: 6px;
+  padding: 12px 15px;
+  box-shadow: 0 4px 18px #203c3012;
+  color: #294231;
+  font-family: "SimLab Sans", sans-serif;
+}
+.reaction-floating-note header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #6a7d62;
+}
+.reaction-floating-note header button {
+  font-size: 18px;
+  line-height: 22px;
+  width: 24px;
+}
+.reaction-floating-note strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.reaction-floating-note p {
+  font-size: 11px;
+  line-height: 1.8;
+  max-height: 88px;
+  overflow: auto;
+  margin: 8px 0;
+}
+.reaction-floating-note small {
+  font-size: 10px;
+  line-height: 1.7;
+  display: block;
+  color: #7c6d50;
+}
+.reaction-floating-note > div {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+.reaction-floating-note > div > button {
+  font-size: 10px;
+  border-bottom: 1px solid #8fa588;
+  padding: 4px 0;
+  color: #346044;
+}
+.reaction-floating-note.is-collapsed {
+  width: 230px;
+}
+.reaction-floating-note { max-height: calc(100% - 36px); overflow-y: auto; }
+.reaction-floating-note .reaction-observation-strip { display: flex; gap: 5px; margin-top: 8px; justify-content: flex-start; font-size: 10px; }
+.reaction-floating-note .reaction-video-resources { margin-top: 10px; }
+.room-toolbar-actions select {
+  max-width: 180px;
+  border: 1px solid #d2dfcd;
+  border-radius: 4px;
+  padding: 9px;
+  background: white;
+  font-size: 11px;
+  color: #365540;
+}
+@media (max-width: 600px) {
+  .experiment-media-backdrop {
+    padding: 8px;
+  }
+  .experiment-video-dialog > header,
+  .experiment-library-dialog > header,
+  .experiment-video-body {
+    padding: 14px;
+  }
+  .experiment-media-backdrop h2 {
+    font-size: 16px;
+  }
+  .reaction-floating-note {
+    top: 10px;
+    left: 10px;
+    width: min(290px, calc(100% - 20px));
+    padding: 9px 12px;
+  }
+  .reaction-floating-note p {
+    max-height: 58px;
+  }
+  .room-toolbar-actions select {
+    max-width: 120px;
+  }
+}
+
+.physics-step-buttons {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.physics-step-buttons button {
+  width: 42px;
+  height: 36px;
+  border: 1px solid #cbd8ca;
+  background: white;
+  border-radius: 4px;
+  color: #305b43;
+  font-size: 19px;
+}
+.physics-step-buttons small {
+  font-size: 10px;
+  color: #738270;
+}
+.video-thumbnail { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #eef3ef; border-radius: 4px; }
+.video-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-thumbnail-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 25px; text-shadow: 0 1px 8px #000; background: #00000012; }
+.video-thumbnail > small { position: absolute; right: 7px; bottom: 6px; color: white; background: #15251cd9; padding: 1px 5px; border-radius: 2px; font-variant-numeric: tabular-nums; font-size: 11px; }
+.reaction-video-primary .video-resource-card, .reaction-related-videos .video-resource-card { display: grid; grid-template-columns: 1fr; width: 100%; padding: 0; text-align: left; overflow: hidden; border: 1px solid #d3dfd6; border-radius: 5px; background: #fff; color: #2d4f3e; gap: 0; }
+.video-resource-card > span:last-child { padding: 10px 12px; }
+.video-resource-card strong, .video-resource-card small { display: block; }
+.reaction-related-videos button.video-resource-card > .video-thumbnail { display: block; width: 100%; height: auto; border-radius: 0; background: #eef3ef; }
+.reaction-video-resources.is-compact .video-resource-card { padding: 0; }
+.video-resource-card:hover .video-thumbnail-play { background: #00000025; }
+.video-library-rows { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 16px; }
+.video-library-rows > button { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; padding: 0 !important; overflow: hidden; align-content: start; border: 1px solid #d6e1d9 !important; border-radius: 5px; background: #fff; text-align: left; }
+.video-library-rows > button > span:nth-child(2) { padding: 10px 12px 5px; }
+.video-library-rows > button > span:last-child { padding: 0 12px 11px; font-size: 11px; color: #557565; }
+.video-library-rows > button .video-thumbnail { width: 100%; height: auto; border-radius: 0; }

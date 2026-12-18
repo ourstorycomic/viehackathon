@@ -1,0 +1,3332 @@
+{
+  "summary": {
+    "localVideos": 84,
+    "supportedPairs": 182,
+    "pairsWithVideo": 31,
+    "pairsMissingVideo": 151,
+    "heatingCases": 14,
+    "heatingWithVideo": 6
+  },
+  "scope": "Các cặp đã được bộ quy tắc mô tả; không bao gồm cặp chưa có dữ liệu. Cùng cặp chất vẫn cần đối chiếu nồng độ, trạng thái và thuốc thử bổ sung trong ghi chú video.",
+  "pairs": [
+    {
+      "id": "hcl+naoh",
+      "chemicals": "HCl + NaOH",
+      "names": "Axit Clohidric + Natri Hidroxit",
+      "equation": "NaOH + HCl → NaCl + H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Trung hòa HCl và NaOH có phenolphtalein",
+      "videoUrl": "/experiment-videos/b7c7382f1db8.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:27._%D0%95%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BD%D0%B0_%D1%82%D0%B8%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%98%D0%B0.ogv",
+      "note": "Video có thêm phenolphtalein để nhìn điểm chuyển màu; HCl và NaOH riêng không có chất chỉ thị vẫn không màu.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+nh3",
+      "chemicals": "HCl + NH₃",
+      "names": "Axit Clohidric + Amoniac",
+      "equation": "NH₃ + HCl → NH₄Cl",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Amoniac và hiđro clorua · khói trắng NH₄Cl",
+      "videoUrl": "/experiment-videos/d89e90e14d73.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:08._%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BD%D0%B0_%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D0%B7%D0%B0_%D0%BD%D0%B0_%D0%B0%D0%BC%D0%BE%D0%BD%D0%B8%D1%83%D0%BC_%D1%85%D0%BB%D0%BE%D1%80%D0%B8%D0%B4.webm",
+      "note": "Video dùng hơi NH₃ và HCl từ dung dịch đậm đặc tạo aerosol NH₄Cl trắng; dung dịch loãng trộn trực tiếp không cho cùng đám khói.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caoh2+hcl",
+      "chemicals": "HCl + Ca(OH)₂",
+      "names": "Axit Clohidric + Nước Vôi Trong",
+      "equation": "Ca(OH)₂ + 2HCl → CaCl₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+koh",
+      "chemicals": "HCl + KOH",
+      "names": "Axit Clohidric + Kali Hidroxit",
+      "equation": "KOH + HCl → KCl + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+hcl",
+      "chemicals": "HCl + Ba(OH)₂",
+      "names": "Axit Clohidric + Bari Hidroxit",
+      "equation": "Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+quytim",
+      "chemicals": "HCl + -",
+      "names": "Axit Clohidric + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+metyl_da",
+      "chemicals": "HCl + C₁₄H₁₄N₃NaO₃S",
+      "names": "Axit Clohidric + Metyl Da Cam",
+      "equation": "Metyl da cam + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+zn",
+      "chemicals": "HCl + Zn",
+      "names": "Axit Clohidric + Kẽm",
+      "equation": "Zn + 2HCl → ZnCl₂ + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "So sánh đồng, sắt, magie, kẽm với HCl",
+      "videoUrl": "/experiment-videos/3553fea01f08.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:64._%D0%A5%D0%BB%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0_%D0%BA%D0%B8%D1%81%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0_%D1%81%D0%BE_%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D0%B8_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%B8.ogg",
+      "note": "Video so sánh bốn kim loại với HCl. Chọn đúng đoạn có nhãn kim loại; Cu không đẩy H₂ khỏi HCl loãng.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fe+hcl",
+      "chemicals": "HCl + Fe",
+      "names": "Axit Clohidric + Sắt",
+      "equation": "Fe + 2HCl → FeCl₂ + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "So sánh đồng, sắt, magie, kẽm với HCl",
+      "videoUrl": "/experiment-videos/3553fea01f08.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:64._%D0%A5%D0%BB%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0_%D0%BA%D0%B8%D1%81%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0_%D1%81%D0%BE_%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D0%B8_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%B8.ogg",
+      "note": "Video so sánh bốn kim loại với HCl. Chọn đúng đoạn có nhãn kim loại; Cu không đẩy H₂ khỏi HCl loãng.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+mg",
+      "chemicals": "HCl + Mg",
+      "names": "Axit Clohidric + Magie",
+      "equation": "Mg + 2HCl → MgCl₂ + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "So sánh đồng, sắt, magie, kẽm với HCl",
+      "videoUrl": "/experiment-videos/3553fea01f08.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:64._%D0%A5%D0%BB%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0_%D0%BA%D0%B8%D1%81%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0_%D1%81%D0%BE_%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D0%B8_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%B8.ogg",
+      "note": "Video so sánh bốn kim loại với HCl. Chọn đúng đoạn có nhãn kim loại; Cu không đẩy H₂ khỏi HCl loãng.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+hcl",
+      "chemicals": "HCl + Al",
+      "names": "Axit Clohidric + Nhôm",
+      "equation": "2Al + 6HCl → 2AlCl₃ + 3H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+hcl",
+      "chemicals": "HCl + AgNO₃",
+      "names": "Axit Clohidric + Bạc Nitrat",
+      "equation": "AgNO₃ + HCl → AgCl↓ + HNO₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+na2co3",
+      "chemicals": "HCl + Na₂CO₃",
+      "names": "Axit Clohidric + Natri Cacbonat",
+      "equation": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caco3+hcl",
+      "chemicals": "HCl + CaCO₃",
+      "names": "Axit Clohidric + Canxi Cacbonat",
+      "equation": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Đá vôi với HCl; CO₂ làm đục nước vôi trong",
+      "videoUrl": "/experiment-videos/1a6d1bde991b.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:24._%D0%88%D0%B0%D0%B3%D0%BB%D0%B5%D1%80%D0%BE%D0%B4_%D0%B4%D0%B8%D0%BE%D0%BA%D1%81%D0%B8%D0%B4_%D1%81%D0%BE_%D0%B2%D0%B0%D1%80%D0%BE%D0%B2%D0%B0_%D0%B2%D0%BE%D0%B4%D0%B0.ogv",
+      "note": "Video có hai phần: CaCO₃ và HCl sinh CO₂; sau đó CO₂ làm đục nước vôi trong. CO₂ dư có thể làm kết tủa tan trở lại.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+hcl",
+      "chemicals": "HCl + Cu(OH)₂",
+      "names": "Axit Clohidric + Đồng(II) Hidroxit",
+      "equation": "Cu(OH)₂ + 2HCl → CuCl₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh3+hcl",
+      "chemicals": "HCl + Fe(OH)₃",
+      "names": "Axit Clohidric + Sắt(III) Hidroxit",
+      "equation": "Fe(OH)₃ + 3HCl → FeCl₃ + 3H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh2+hcl",
+      "chemicals": "HCl + Fe(OH)₂",
+      "names": "Axit Clohidric + Sắt(II) Hidroxit",
+      "equation": "Fe(OH)₂ + 2HCl → FeCl₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aloh3+hcl",
+      "chemicals": "HCl + Al(OH)₃",
+      "names": "Axit Clohidric + Nhôm Hidroxit",
+      "equation": "Al(OH)₃ + 3HCl → AlCl₃ + 3H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baco3+hcl",
+      "chemicals": "HCl + BaCO₃",
+      "names": "Axit Clohidric + Bari Cacbonat",
+      "equation": "BaCO₃ + 2HCl → BaCl₂ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fes+hcl",
+      "chemicals": "HCl + FeS",
+      "names": "Axit Clohidric + Sắt(II) Sunfua",
+      "equation": "FeS + 2HCl → FeCl₂ + H₂S↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuo+hcl",
+      "chemicals": "HCl + CuO",
+      "names": "Axit Clohidric + Đồng(II) Oxit",
+      "equation": "CuO + 2HCl → CuCl₂ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al2o3+hcl",
+      "chemicals": "HCl + Al₂O₃",
+      "names": "Axit Clohidric + Nhôm Oxit",
+      "equation": "Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+na",
+      "chemicals": "HCl + Na",
+      "names": "Axit Clohidric + Natri",
+      "equation": "2Na + 2HCl → 2NaCl + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+k",
+      "chemicals": "HCl + K",
+      "names": "Axit Clohidric + Kali",
+      "equation": "2K + 2HCl → 2KCl + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ca+hcl",
+      "chemicals": "HCl + Ca",
+      "names": "Axit Clohidric + Canxi",
+      "equation": "Ca + 2HCl → CaCl₂ + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hcl+k2cro4",
+      "chemicals": "HCl + K₂CrO₄",
+      "names": "Axit Clohidric + Kali Cromat",
+      "equation": "2K₂CrO₄ + H₂SO₄ ⇌ K₂Cr₂O₇ + K₂SO₄ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+naoh",
+      "chemicals": "H₂SO₄ + NaOH",
+      "names": "Axit Sunfuric + Natri Hidroxit",
+      "equation": "2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+koh",
+      "chemicals": "H₂SO₄ + KOH",
+      "names": "Axit Sunfuric + Kali Hidroxit",
+      "equation": "2KOH + H₂SO₄ → K₂SO₄ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+h2so4",
+      "chemicals": "H₂SO₄ + Ba(OH)₂",
+      "names": "Axit Sunfuric + Bari Hidroxit",
+      "equation": "Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+quytim",
+      "chemicals": "H₂SO₄ + -",
+      "names": "Axit Sunfuric + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+metyl_da",
+      "chemicals": "H₂SO₄ + C₁₄H₁₄N₃NaO₃S",
+      "names": "Axit Sunfuric + Metyl Da Cam",
+      "equation": "Metyl da cam + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+zn",
+      "chemicals": "H₂SO₄ + Zn",
+      "names": "Axit Sunfuric + Kẽm",
+      "equation": "Zn + H₂SO₄ → ZnSO₄ + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fe+h2so4",
+      "chemicals": "H₂SO₄ + Fe",
+      "names": "Axit Sunfuric + Sắt",
+      "equation": "Fe + H₂SO₄ → FeSO₄ + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Sắt và axit sunfuric, điều chế sắt(II) sunfat",
+      "videoUrl": "/experiment-videos/611e991d7cf7.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADprava_zelen%C3%A9_skalice.webm",
+      "note": "Video điều chế muối sắt(II) sunfat bằng thép và axit sunfuric; mẫu thép có tạp chất nên màu quan sát có thể khác sắt tinh khiết.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cu+h2so4",
+      "chemicals": "H₂SO₄ + Cu",
+      "names": "Axit Sunfuric + Đồng",
+      "equation": "Cu + 2H₂SO₄(đặc) →(t°) CuSO₄ + SO₂↑ + 2H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Thí nghiệm thực tế: Kim loại Đồng (Cu) tác dụng Axit Sunfuric đặc nóng (H₂SO₄)",
+      "videoUrl": "/api/videos/dong-axit-sunfuric.mp4",
+      "sourceUrl": null,
+      "note": "Hiện tượng phản ứng thực nghiệm ngoài đời: Khi đun nóng lá đồng trong axit sunfuric đặc H₂SO₄, đồng tan dần sinh bọt khí SO₂ mùi hắc nồng và dung dịch chuyển sang màu xanh lam đặc trưng của ion Cu²⁺ (muối CuSO₄).",
+      "conditions": [
+        "Đặc + đun nóng"
+      ]
+    },
+    {
+      "id": "h2so4+mg",
+      "chemicals": "H₂SO₄ + Mg",
+      "names": "Axit Sunfuric + Magie",
+      "equation": "Mg + H₂SO₄ → MgSO₄ + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+h2so4",
+      "chemicals": "H₂SO₄ + Al",
+      "names": "Axit Sunfuric + Nhôm",
+      "equation": "2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+na2co3",
+      "chemicals": "H₂SO₄ + Na₂CO₃",
+      "names": "Axit Sunfuric + Natri Cacbonat",
+      "equation": "Na₂CO₃ + H₂SO₄ → 2Na₂SO₄ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "bacl2+h2so4",
+      "chemicals": "H₂SO₄ + BaCl₂",
+      "names": "Axit Sunfuric + Bari Clorua",
+      "equation": "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caco3+h2so4",
+      "chemicals": "H₂SO₄ + CaCO₃",
+      "names": "Axit Sunfuric + Canxi Cacbonat",
+      "equation": "CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+h2so4",
+      "chemicals": "H₂SO₄ + Cu(OH)₂",
+      "names": "Axit Sunfuric + Đồng(II) Hidroxit",
+      "equation": "Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baco3+h2so4",
+      "chemicals": "H₂SO₄ + BaCO₃",
+      "names": "Axit Sunfuric + Bari Cacbonat",
+      "equation": "BaCO₃ + H₂SO₄ → BaSO₄ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ba_no32+h2so4",
+      "chemicals": "H₂SO₄ + Ba(NO₃)₂",
+      "names": "Axit Sunfuric + Bari Nitrat",
+      "equation": "Ba(NO₃)₂ + H₂SO₄ → BaSO₄↓ + 2HNO₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fes+h2so4",
+      "chemicals": "H₂SO₄ + FeS",
+      "names": "Axit Sunfuric + Sắt(II) Sunfua",
+      "equation": "FeS + H₂SO₄ → FeSO₄ + H₂S↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuo+h2so4",
+      "chemicals": "H₂SO₄ + CuO",
+      "names": "Axit Sunfuric + Đồng(II) Oxit",
+      "equation": "CuO + H₂SO₄ → CuSO₄ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2so4+k2cro4",
+      "chemicals": "H₂SO₄ + K₂CrO₄",
+      "names": "Axit Sunfuric + Kali Cromat",
+      "equation": "2K₂CrO₄ + H₂SO₄ ⇌ K₂Cr₂O₇ + K₂SO₄ + H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Cân bằng cromat–đicromat theo nồng độ",
+      "videoUrl": "/experiment-videos/9d403193ecbd.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concentration_Effect_on_Chemical_Equilibrium_(chromate_and_dichromate).webm",
+      "note": "Màu cân bằng thay đổi theo môi trường axit/bazơ.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hno3+koh",
+      "chemicals": "HNO₃ + KOH",
+      "names": "Axit Nitric + Kali Hidroxit",
+      "equation": "KOH + HNO₃ → KNO₃ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hno3+quytim",
+      "chemicals": "HNO₃ + -",
+      "names": "Axit Nitric + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hno3+metyl_da",
+      "chemicals": "HNO₃ + C₁₄H₁₄N₃NaO₃S",
+      "names": "Axit Nitric + Metyl Da Cam",
+      "equation": "Metyl da cam + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fe+hno3",
+      "chemicals": "HNO₃ + Fe",
+      "names": "Axit Nitric + Sắt",
+      "equation": "Fe + 4HNO₃(loãng) → Fe(NO₃)₃ + NO↑ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cu+hno3",
+      "chemicals": "HNO₃ + Cu",
+      "names": "Axit Nitric + Đồng",
+      "equation": "3Cu + 8HNO₃ (loãng) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Thí nghiệm thực tế: Kim loại Đồng (Cu) tác dụng Axit Nitric (HNO₃)",
+      "videoUrl": "/api/videos/dong-va-axit-nitric.mp4",
+      "sourceUrl": null,
+      "note": "Video có sẵn minh họa axit nitric đặc sinh NO₂. Không đồng nhất video này với chế độ axit loãng đang chọn: sản phẩm khí ban đầu là NO.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+hno3",
+      "chemicals": "HNO₃ + Al",
+      "names": "Axit Nitric + Nhôm",
+      "equation": "Al + 4HNO₃(loãng) → Al(NO₃)₃ + NO↑ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ag+hno3",
+      "chemicals": "HNO₃ + Ag",
+      "names": "Axit Nitric + Bạc",
+      "equation": "Ag + 2HNO₃ → AgNO₃ + NO₂↑ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hno3+na2co3",
+      "chemicals": "HNO₃ + Na₂CO₃",
+      "names": "Axit Nitric + Natri Cacbonat",
+      "equation": "Na₂CO₃ + 2HNO₃ → 2NaNO₃ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caco3+hno3",
+      "chemicals": "HNO₃ + CaCO₃",
+      "names": "Axit Nitric + Canxi Cacbonat",
+      "equation": "CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+hno3",
+      "chemicals": "HNO₃ + Cu(OH)₂",
+      "names": "Axit Nitric + Đồng(II) Hidroxit",
+      "equation": "Cu(OH)₂ + 2HNO₃ → Cu(NO₃)₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baco3+hno3",
+      "chemicals": "HNO₃ + BaCO₃",
+      "names": "Axit Nitric + Bari Cacbonat",
+      "equation": "BaCO₃ + 2HNO₃ → Ba(NO₃)₂ + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuo+hno3",
+      "chemicals": "HNO₃ + CuO",
+      "names": "Axit Nitric + Đồng(II) Oxit",
+      "equation": "CuO + 2HNO₃ → Cu(NO₃)₂ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooh+naoh",
+      "chemicals": "CH₃COOH + NaOH",
+      "names": "Axit Axetic + Natri Hidroxit",
+      "equation": "NaOH + CH₃COOH → CH₃COONa + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooh+koh",
+      "chemicals": "CH₃COOH + KOH",
+      "names": "Axit Axetic + Kali Hidroxit",
+      "equation": "CH₃COOH + KOH → CH₃COOK + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooh+quytim",
+      "chemicals": "CH₃COOH + -",
+      "names": "Axit Axetic + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooh+metyl_da",
+      "chemicals": "CH₃COOH + C₁₄H₁₄N₃NaO₃S",
+      "names": "Axit Axetic + Metyl Da Cam",
+      "equation": "Metyl da cam + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooh+na2co3",
+      "chemicals": "CH₃COOH + Na₂CO₃",
+      "names": "Axit Axetic + Natri Cacbonat",
+      "equation": "Na₂CO₃ + 2CH₃COOH → 2CH₃COONa + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caco3+ch3cooh",
+      "chemicals": "CH₃COOH + CaCO₃",
+      "names": "Axit Axetic + Canxi Cacbonat",
+      "equation": "CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baco3+ch3cooh",
+      "chemicals": "CH₃COOH + BaCO₃",
+      "names": "Axit Axetic + Bari Cacbonat",
+      "equation": "BaCO₃ + 2CH₃COOH → (CH₃COO)₂Ba + H₂O + CO₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooh+etanol",
+      "chemicals": "CH₃COOH + C₂H₅OH",
+      "names": "Axit Axetic + Etanol",
+      "equation": "C₂H₅OH + CH₃COOH ⇄(H₂SO₄ đ, t°) CH₃COOC₂H₅ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "naoh+phenolphthalein",
+      "chemicals": "NaOH + C₂₀H₁₄O₄",
+      "names": "Natri Hidroxit + Phenolphthalein",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "naoh+quytim",
+      "chemicals": "NaOH + -",
+      "names": "Natri Hidroxit + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "metyl_da+naoh",
+      "chemicals": "NaOH + C₁₄H₁₄N₃NaO₃S",
+      "names": "Natri Hidroxit + Metyl Da Cam",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+naoh",
+      "chemicals": "NaOH + Al",
+      "names": "Natri Hidroxit + Nhôm",
+      "equation": "2Al + 2NaOH + 2H₂O → 2NaAlO₂ + 3H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+naoh",
+      "chemicals": "NaOH + CuSO₄",
+      "names": "Natri Hidroxit + Đồng(II) Sunfat",
+      "equation": "2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feso4+naoh",
+      "chemicals": "NaOH + FeSO₄",
+      "names": "Natri Hidroxit + Sắt(II) Sunfat",
+      "equation": "FeSO₄ + 2NaOH → Fe(OH)₂↓ + Na₂SO₄",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fecl3+naoh",
+      "chemicals": "NaOH + FeCl₃",
+      "names": "Natri Hidroxit + Sắt(III) Clorua",
+      "equation": "FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+naoh",
+      "chemicals": "NaOH + AgNO₃",
+      "names": "Natri Hidroxit + Bạc Nitrat",
+      "equation": "2AgNO₃ + 2NaOH → Ag₂O↓ + 2NaNO₃ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aloh3+naoh",
+      "chemicals": "NaOH + Al(OH)₃",
+      "names": "Natri Hidroxit + Nhôm Hidroxit",
+      "equation": "Al(OH)₃ + NaOH → NaAlO₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "alcl3+naoh",
+      "chemicals": "NaOH + AlCl₃",
+      "names": "Natri Hidroxit + Nhôm Clorua",
+      "equation": "AlCl₃ + 3NaOH → Al(OH)₃↓ + 3NaCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fecl2+naoh",
+      "chemicals": "NaOH + FeCl₂",
+      "names": "Natri Hidroxit + Sắt(II) Clorua",
+      "equation": "FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cucl2+naoh",
+      "chemicals": "NaOH + CuCl₂",
+      "names": "Natri Hidroxit + Đồng(II) Clorua",
+      "equation": "CuCl₂ + 2NaOH → Cu(OH)₂↓ + 2NaCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al2o3+naoh",
+      "chemicals": "NaOH + Al₂O₃",
+      "names": "Natri Hidroxit + Nhôm Oxit",
+      "equation": "Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch3cooc2h5+naoh",
+      "chemicals": "NaOH + CH₃COOC₂H₅",
+      "names": "Natri Hidroxit + Etyl Axetat",
+      "equation": "CH₃COOC₂H₅ + NaOH →(t°) CH₃COONa + C₂H₅OH",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "k2cr2o7+naoh",
+      "chemicals": "NaOH + K₂Cr₂O₇",
+      "names": "Natri Hidroxit + Kali Đicromat",
+      "equation": "K₂Cr₂O₇ + 2KOH ⇌ 2K₂CrO₄ + H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Cân bằng cromat–đicromat theo nồng độ",
+      "videoUrl": "/experiment-videos/9d403193ecbd.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concentration_Effect_on_Chemical_Equilibrium_(chromate_and_dichromate).webm",
+      "note": "Màu cân bằng thay đổi theo môi trường axit/bazơ.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "lipid+naoh",
+      "chemicals": "NaOH + (RCOO)₃C₃H₅",
+      "names": "Natri Hidroxit + Chất Béo (Dầu Ăn)",
+      "equation": "(RCOO)₃C₃H₅ + 3NaOH →(t°) 3RCOONa + C₃H₅(OH)₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Đun nóng",
+        "Đặc + đun nóng"
+      ]
+    },
+    {
+      "id": "nh3+phenolphthalein",
+      "chemicals": "NH₃ + C₂₀H₁₄O₄",
+      "names": "Amoniac + Phenolphthalein",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "nh3+quytim",
+      "chemicals": "NH₃ + -",
+      "names": "Amoniac + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "metyl_da+nh3",
+      "chemicals": "NH₃ + C₁₄H₁₄N₃NaO₃S",
+      "names": "Amoniac + Metyl Da Cam",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caoh2+phenolphthalein",
+      "chemicals": "Ca(OH)₂ + C₂₀H₁₄O₄",
+      "names": "Nước Vôi Trong + Phenolphthalein",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caoh2+quytim",
+      "chemicals": "Ca(OH)₂ + -",
+      "names": "Nước Vôi Trong + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caoh2+metyl_da",
+      "chemicals": "Ca(OH)₂ + C₁₄H₁₄N₃NaO₃S",
+      "names": "Nước Vôi Trong + Metyl Da Cam",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "caoh2+co2",
+      "chemicals": "Ca(OH)₂ + CO₂",
+      "names": "Nước Vôi Trong + Khí Cacbonic",
+      "equation": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Đá vôi với HCl; CO₂ làm đục nước vôi trong",
+      "videoUrl": "/experiment-videos/1a6d1bde991b.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:24._%D0%88%D0%B0%D0%B3%D0%BB%D0%B5%D1%80%D0%BE%D0%B4_%D0%B4%D0%B8%D0%BE%D0%BA%D1%81%D0%B8%D0%B4_%D1%81%D0%BE_%D0%B2%D0%B0%D1%80%D0%BE%D0%B2%D0%B0_%D0%B2%D0%BE%D0%B4%D0%B0.ogv",
+      "note": "Video có hai phần: CaCO₃ và HCl sinh CO₂; sau đó CO₂ làm đục nước vôi trong. CO₂ dư có thể làm kết tủa tan trở lại.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "koh+phenolphthalein",
+      "chemicals": "KOH + C₂₀H₁₄O₄",
+      "names": "Kali Hidroxit + Phenolphthalein",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "koh+quytim",
+      "chemicals": "KOH + -",
+      "names": "Kali Hidroxit + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "koh+metyl_da",
+      "chemicals": "KOH + C₁₄H₁₄N₃NaO₃S",
+      "names": "Kali Hidroxit + Metyl Da Cam",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+koh",
+      "chemicals": "KOH + Al",
+      "names": "Kali Hidroxit + Nhôm",
+      "equation": "2Al + 2KOH + 2H₂O → 2KAlO₂ + 3H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+koh",
+      "chemicals": "KOH + CuSO₄",
+      "names": "Kali Hidroxit + Đồng(II) Sunfat",
+      "equation": "2KOH + CuSO₄ → Cu(OH)₂↓ + K₂SO₄",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feso4+koh",
+      "chemicals": "KOH + FeSO₄",
+      "names": "Kali Hidroxit + Sắt(II) Sunfat",
+      "equation": "FeSO₄ + 2KOH → Fe(OH)₂↓ + K₂SO₄",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fecl3+koh",
+      "chemicals": "KOH + FeCl₃",
+      "names": "Kali Hidroxit + Sắt(III) Clorua",
+      "equation": "FeCl₃ + 3KOH → Fe(OH)₃↓ + 3KCl",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Kết tủa sắt(III) hiđroxit",
+      "videoUrl": "/experiment-videos/24e74191b5bc.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vlo%C4%8Dkov%C3%A1n%C3%AD.webm",
+      "note": "Dung dịch sắt(III) clorua và kali hiđroxit tạo kết tủa sắt(III) hiđroxit.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+koh",
+      "chemicals": "KOH + AgNO₃",
+      "names": "Kali Hidroxit + Bạc Nitrat",
+      "equation": "2AgNO₃ + 2KOH → Ag₂O↓ + 2KNO₃ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aloh3+koh",
+      "chemicals": "KOH + Al(OH)₃",
+      "names": "Kali Hidroxit + Nhôm Hidroxit",
+      "equation": "Al(OH)₃ + KOH → KAlO₂ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "alcl3+koh",
+      "chemicals": "KOH + AlCl₃",
+      "names": "Kali Hidroxit + Nhôm Clorua",
+      "equation": "AlCl₃ + 3KOH → Al(OH)₃↓ + 3KCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cucl2+koh",
+      "chemicals": "KOH + CuCl₂",
+      "names": "Kali Hidroxit + Đồng(II) Clorua",
+      "equation": "CuCl₂ + 2KOH → Cu(OH)₂↓ + 2KCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al2o3+koh",
+      "chemicals": "KOH + Al₂O₃",
+      "names": "Kali Hidroxit + Nhôm Oxit",
+      "equation": "Al₂O₃ + 2KOH → 2KAlO₂ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "k2cr2o7+koh",
+      "chemicals": "KOH + K₂Cr₂O₇",
+      "names": "Kali Hidroxit + Kali Đicromat",
+      "equation": "K₂Cr₂O₇ + 2KOH ⇌ 2K₂CrO₄ + H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Cân bằng cromat–đicromat theo nồng độ",
+      "videoUrl": "/experiment-videos/9d403193ecbd.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concentration_Effect_on_Chemical_Equilibrium_(chromate_and_dichromate).webm",
+      "note": "Màu cân bằng thay đổi theo môi trường axit/bazơ.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+phenolphthalein",
+      "chemicals": "Ba(OH)₂ + C₂₀H₁₄O₄",
+      "names": "Bari Hidroxit + Phenolphthalein",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+quytim",
+      "chemicals": "Ba(OH)₂ + -",
+      "names": "Bari Hidroxit + Giấy Quỳ Tím",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+metyl_da",
+      "chemicals": "Ba(OH)₂ + C₁₄H₁₄N₃NaO₃S",
+      "names": "Bari Hidroxit + Metyl Da Cam",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+cuso4",
+      "chemicals": "Ba(OH)₂ + CuSO₄",
+      "names": "Bari Hidroxit + Đồng(II) Sunfat",
+      "equation": "Ba(OH)₂ + CuSO₄ → Cu(OH)₂↓ + BaSO₄↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+fecl3",
+      "chemicals": "Ba(OH)₂ + FeCl₃",
+      "names": "Bari Hidroxit + Sắt(III) Clorua",
+      "equation": "3Ba(OH)₂ + 2FeCl₃ → 3BaCl₂ + 2Fe(OH)₃↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+na2co3",
+      "chemicals": "Ba(OH)₂ + Na₂CO₃",
+      "names": "Bari Hidroxit + Natri Cacbonat",
+      "equation": "Ba(OH)₂ + Na₂CO₃ → BaCO₃↓ + 2NaOH",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+na2so4",
+      "chemicals": "Ba(OH)₂ + Na₂SO₄",
+      "names": "Bari Hidroxit + Natri Sunfat",
+      "equation": "Ba(OH)₂ + Na₂SO₄ → BaSO₄↓ + 2NaOH",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "baoh2+co2",
+      "chemicals": "Ba(OH)₂ + CO₂",
+      "names": "Bari Hidroxit + Khí Cacbonic",
+      "equation": "CO₂ + Ba(OH)₂ → BaCO₃↓ + H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+phenolphthalein",
+      "chemicals": "C₂₀H₁₄O₄ + Cu(OH)₂",
+      "names": "Phenolphthalein + Đồng(II) Hidroxit",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh3+phenolphthalein",
+      "chemicals": "C₂₀H₁₄O₄ + Fe(OH)₃",
+      "names": "Phenolphthalein + Sắt(III) Hidroxit",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh2+phenolphthalein",
+      "chemicals": "C₂₀H₁₄O₄ + Fe(OH)₂",
+      "names": "Phenolphthalein + Sắt(II) Hidroxit",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aloh3+phenolphthalein",
+      "chemicals": "C₂₀H₁₄O₄ + Al(OH)₃",
+      "names": "Phenolphthalein + Nhôm Hidroxit",
+      "equation": "Phenolphthalein + OH⁻ → Màu hồng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+quytim",
+      "chemicals": "- + Cu(OH)₂",
+      "names": "Giấy Quỳ Tím + Đồng(II) Hidroxit",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh3+quytim",
+      "chemicals": "- + Fe(OH)₃",
+      "names": "Giấy Quỳ Tím + Sắt(III) Hidroxit",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh2+quytim",
+      "chemicals": "- + Fe(OH)₂",
+      "names": "Giấy Quỳ Tím + Sắt(II) Hidroxit",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aloh3+quytim",
+      "chemicals": "- + Al(OH)₃",
+      "names": "Giấy Quỳ Tím + Nhôm Hidroxit",
+      "equation": "Quỳ tím + OH⁻ → Màu xanh",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hbr+quytim",
+      "chemicals": "- + HBr",
+      "names": "Giấy Quỳ Tím + Axit Bromhidric",
+      "equation": "Quỳ tím + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h3po4+quytim",
+      "chemicals": "- + H₃PO₄",
+      "names": "Giấy Quỳ Tím + Axit Photphoric",
+      "equation": "Quỳ tím + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+metyl_da",
+      "chemicals": "C₁₄H₁₄N₃NaO₃S + Cu(OH)₂",
+      "names": "Metyl Da Cam + Đồng(II) Hidroxit",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh3+metyl_da",
+      "chemicals": "C₁₄H₁₄N₃NaO₃S + Fe(OH)₃",
+      "names": "Metyl Da Cam + Sắt(III) Hidroxit",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feoh2+metyl_da",
+      "chemicals": "C₁₄H₁₄N₃NaO₃S + Fe(OH)₂",
+      "names": "Metyl Da Cam + Sắt(II) Hidroxit",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aloh3+metyl_da",
+      "chemicals": "C₁₄H₁₄N₃NaO₃S + Al(OH)₃",
+      "names": "Metyl Da Cam + Nhôm Hidroxit",
+      "equation": "Metyl da cam + OH⁻ → Màu vàng",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "hbr+metyl_da",
+      "chemicals": "C₁₄H₁₄N₃NaO₃S + HBr",
+      "names": "Metyl Da Cam + Axit Bromhidric",
+      "equation": "Metyl da cam + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h3po4+metyl_da",
+      "chemicals": "C₁₄H₁₄N₃NaO₃S + H₃PO₄",
+      "names": "Metyl Da Cam + Axit Photphoric",
+      "equation": "Metyl da cam + H⁺ → Màu đỏ",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+zn",
+      "chemicals": "Zn + CuSO₄",
+      "names": "Kẽm + Đồng(II) Sunfat",
+      "equation": "Zn + CuSO₄ → ZnSO₄ + Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cucl2+zn",
+      "chemicals": "Zn + CuCl₂",
+      "names": "Kẽm + Đồng(II) Clorua",
+      "equation": "Zn + CuCl₂ → ZnCl₂ + Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+fe",
+      "chemicals": "Fe + CuSO₄",
+      "names": "Sắt + Đồng(II) Sunfat",
+      "equation": "Fe + CuSO₄ → FeSO₄ + Cu↓",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Sắt và dung dịch đồng(II) sunfat",
+      "videoUrl": "/experiment-videos/51511852f637.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reaction_of_copper_sulfate_with_iron.webm",
+      "note": "Sắt đẩy đồng khỏi dung dịch muối đồng; quan sát đồng bám và thay đổi màu dung dịch.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fe+fecl3",
+      "chemicals": "Fe + FeCl₃",
+      "names": "Sắt + Sắt(III) Clorua",
+      "equation": "Fe + 2FeCl₃ → 3FeCl₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+fe",
+      "chemicals": "Fe + AgNO₃",
+      "names": "Sắt + Bạc Nitrat",
+      "equation": "Fe + 2AgNO₃ → Fe(NO₃)₂ + 2Ag↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cucl2+fe",
+      "chemicals": "Fe + CuCl₂",
+      "names": "Sắt + Đồng(II) Clorua",
+      "equation": "Fe + CuCl₂ → FeCl₂ + Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cl2+fe",
+      "chemicals": "Fe + Cl₂",
+      "names": "Sắt + Khí Clo",
+      "equation": "2Fe + 3Cl₂ →(t°) 2FeCl₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Đun nóng",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cu+fecl3",
+      "chemicals": "Cu + FeCl₃",
+      "names": "Đồng + Sắt(III) Clorua",
+      "equation": "Cu + 2FeCl₃ → CuCl₂ + 2FeCl₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+cu",
+      "chemicals": "Cu + AgNO₃",
+      "names": "Đồng + Bạc Nitrat",
+      "equation": "Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cl2+cu",
+      "chemicals": "Cu + Cl₂",
+      "names": "Đồng + Khí Clo",
+      "equation": "Cu + Cl₂ →(t°) CuCl₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Đun nóng",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+mg",
+      "chemicals": "Mg + CuSO₄",
+      "names": "Magie + Đồng(II) Sunfat",
+      "equation": "Mg + CuSO₄ → MgSO₄ + Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "alcl3+mg",
+      "chemicals": "Mg + AlCl₃",
+      "names": "Magie + Nhôm Clorua",
+      "equation": "2AlCl₃ + 3Mg → 2Al↓ + 3MgCl₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cucl2+mg",
+      "chemicals": "Mg + CuCl₂",
+      "names": "Magie + Đồng(II) Clorua",
+      "equation": "Mg + CuCl₂ → MgCl₂ + Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+cuso4",
+      "chemicals": "Al + CuSO₄",
+      "names": "Nhôm + Đồng(II) Sunfat",
+      "equation": "2Al + 3CuSO₄ → Al₂(SO₄)₃ + 3Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+al",
+      "chemicals": "Al + AgNO₃",
+      "names": "Nhôm + Bạc Nitrat",
+      "equation": "Al + 3AgNO₃ → Al(NO₃)₃ + 3Ag↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+cucl2",
+      "chemicals": "Al + CuCl₂",
+      "names": "Nhôm + Đồng(II) Clorua",
+      "equation": "2Al + 3CuCl₂ → 2AlCl₃ + 3Cu↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+cuo",
+      "chemicals": "Al + CuO",
+      "names": "Nhôm + Đồng(II) Oxit",
+      "equation": "2Al + 3CuO → Al₂O₃ + 3Cu",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Nhiệt nhôm với đồng oxit",
+      "videoUrl": "/experiment-videos/677e5b8efe2b.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copper_oxide_aluminothermic_reaction.webm",
+      "note": "Phản ứng nhiệt nhôm cần năng lượng kích hoạt; video dùng điều kiện riêng.",
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "al+fe2o3",
+      "chemicals": "Al + Fe₂O₃",
+      "names": "Nhôm + Sắt(III) Oxit",
+      "equation": "2Al + Fe₂O₃ → Al₂O₃ + 2Fe",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Phản ứng nhiệt nhôm",
+      "videoUrl": "/experiment-videos/e8c7c8db7d48.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thermit_Reaction.webm",
+      "note": "Video có bước mồi phản ứng; trộn bột ở nhiệt độ phòng chưa tự cháy.",
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+nacl",
+      "chemicals": "NaCl + AgNO₃",
+      "names": "Natri Clorua + Bạc Nitrat",
+      "equation": "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+      "mediaStatus": "same-pair",
+      "videoTitle": "So sánh kết tủa bạc cromat và bạc clorua",
+      "videoUrl": "/experiment-videos/cdc4bb0cc2bf.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Precipitation_of_Ag2CrO4_and_AgCl.webm",
+      "note": "Video so sánh hai kết tủa bạc khác nhau; màu phụ thuộc anion.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+na",
+      "chemicals": "CuSO₄ + Na",
+      "names": "Đồng(II) Sunfat + Natri",
+      "equation": "2Na + 2H₂O + CuSO₄ → Na₂SO₄ + Cu(OH)₂↓ + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuso4+k",
+      "chemicals": "CuSO₄ + K",
+      "names": "Đồng(II) Sunfat + Kali",
+      "equation": "2K + 2H₂O + CuSO₄ → K₂SO₄ + Cu(OH)₂↓ + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "feso4+kmno4",
+      "chemicals": "FeSO₄ + KMnO₄",
+      "names": "Sắt(II) Sunfat + Kali Pemanganat",
+      "equation": "2KMnO₄ + 10FeSO₄ + 8H₂SO₄ → K₂SO₄ + 2MnSO₄ + 5Fe₂(SO₄)₃ + 8H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+fecl3",
+      "chemicals": "FeCl₃ + AgNO₃",
+      "names": "Sắt(III) Clorua + Bạc Nitrat",
+      "equation": "FeCl₃ + 3AgNO₃ → 3AgCl↓ + Fe(NO₃)₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fecl3+kscn",
+      "chemicals": "FeCl₃ + KSCN",
+      "names": "Sắt(III) Clorua + Kali Thioxyanat",
+      "equation": "FeCl₃ + 3KSCN → [Fe(SCN)]²⁺ (đỏ máu) + ...",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Sắt(III) và thiocyanat · phức màu đỏ",
+      "videoUrl": "/experiment-videos/d94d2c0c53d9.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:92._%D0%92%D0%B5%D1%88%D1%82%D0%B0%D1%87%D0%BA%D0%B0_%D0%BA%D1%80%D0%B2.ogg",
+      "note": "Tạo phức sắt(III)–thiocyanat màu đỏ; màu thay đổi theo nồng độ và cân bằng tạo phức.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "fecl3+na",
+      "chemicals": "FeCl₃ + Na",
+      "names": "Sắt(III) Clorua + Natri",
+      "equation": "3Na + 3H₂O + FeCl₃ → 3NaCl + Fe(OH)₃↓ + 3/2 H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+ki",
+      "chemicals": "AgNO₃ + KI",
+      "names": "Bạc Nitrat + Kali Iodua",
+      "equation": "AgNO₃ + KI → AgI↓ + KNO₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+alcl3",
+      "chemicals": "AgNO₃ + AlCl₃",
+      "names": "Bạc Nitrat + Nhôm Clorua",
+      "equation": "AlCl₃ + 3AgNO₃ → 3AgCl↓ + Al(NO₃)₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+glucose",
+      "chemicals": "AgNO₃ + C₆H₁₂O₆",
+      "names": "Bạc Nitrat + Glucose",
+      "equation": "C₆H₁₂O₆ + 2AgNO₃ + 3NH₃ + H₂O →(t°) 2Ag↓ + ...",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Thí nghiệm tráng gương",
+      "videoUrl": "/experiment-videos/fbdce2ce745e.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Mirror.webm",
+      "note": "Tráng bạc dùng thuốc thử Tollens trong môi trường amoniac và điều kiện gia nhiệt phù hợp. Video có thêm thuốc thử; chỉ hai chất được chọn chưa mô tả toàn bộ quy trình.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "agno3+cucl2",
+      "chemicals": "AgNO₃ + CuCl₂",
+      "names": "Bạc Nitrat + Đồng(II) Clorua",
+      "equation": "CuCl₂ + 2AgNO₃ → Cu(NO₃)₂ + 2AgCl↓",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "c2h4+kmno4",
+      "chemicals": "KMnO₄ + C₂H₄",
+      "names": "Kali Pemanganat + Khí Etilen",
+      "equation": "3C₂H₄ + 2KMnO₄ + 4H₂O → 3C₂H₄(OH)₂ + 2MnO₂↓ + 2KOH",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "bacl2+na2co3",
+      "chemicals": "Na₂CO₃ + BaCl₂",
+      "names": "Natri Cacbonat + Bari Clorua",
+      "equation": "BaCl₂ + Na₂CO₃ → BaCO₃↓ + 2NaCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "bacl2+na2so4",
+      "chemicals": "BaCl₂ + Na₂SO₄",
+      "names": "Bari Clorua + Natri Sunfat",
+      "equation": "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ki+pbno32",
+      "chemicals": "Pb(NO₃)₂ + KI",
+      "names": "Chì(II) Nitrat + Kali Iodua",
+      "equation": "Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Kết tủa và tinh thể mưa vàng",
+      "videoUrl": "/experiment-videos/93765abdde08.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_rain_demonstration.webm",
+      "note": "Mưa vàng còn có bước hòa tan nóng và làm nguội; không chỉ là trộn hai dung dịch.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cl2+ki",
+      "chemicals": "KI + Cl₂",
+      "names": "Kali Iodua + Khí Clo",
+      "equation": "Cl₂ + 2KI → 2KCl + I₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "br2+ki",
+      "chemicals": "KI + Br₂",
+      "names": "Kali Iodua + Nước Brom",
+      "equation": "Br₂ + 2KI → 2KBr + I₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ba_no32+na2so4",
+      "chemicals": "Na₂SO₄ + Ba(NO₃)₂",
+      "names": "Natri Sunfat + Bari Nitrat",
+      "equation": "Ba(NO₃)₂ + Na₂SO₄ → BaSO₄↓ + 2NaNO₃",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cuoh2+glucose",
+      "chemicals": "Cu(OH)₂ + C₆H₁₂O₆",
+      "names": "Đồng(II) Hidroxit + Glucose",
+      "equation": "2C₆H₁₂O₆ + Cu(OH)₂ → (C₆H₁₁O₆)₂Cu + 2H₂O",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Phép thử Fehling với đường khử",
+      "videoUrl": "/experiment-videos/6a166f25bd0d.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:116._%D0%A4%D0%B5%D0%BB%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2%D0%B0_%D1%80%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%98%D0%B0.webm",
+      "note": "Video dùng thuốc thử Fehling trong môi trường kiềm và đun nóng; có chất tạo phức bổ sung, khác việc chỉ trộn hai chất lạnh.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "kclo3+mno2",
+      "chemicals": "KClO₃ + MnO₂",
+      "names": "Kali Clorat + Mangan Đioxit",
+      "equation": "2KClO₃ →(MnO₂, t°) 2KCl + 3O₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "i2+tinh_bot",
+      "chemicals": "I₂ + (C₆H₁₀O₅)ₙ",
+      "names": "Iot + Tinh Bột",
+      "equation": "I₂ + Tinh bột → Hợp chất màu xanh tím",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Iot và tinh bột · phức màu xanh tím",
+      "videoUrl": "/experiment-videos/2119351c8ca4.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:113._%D0%9B%D1%83%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0_%D1%80%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%98%D0%B0.webm",
+      "note": "Iot tạo phức màu xanh tím với tinh bột phù hợp; không phải mọi polisaccarit đều cho phép thử dương tính.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "h2o2+mno2",
+      "chemicals": "MnO₂ + H₂O₂",
+      "names": "Mangan Đioxit + Hidro Peroxit",
+      "equation": "2H₂O₂ →(MnO₂) 2H₂O + O₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Phân hủy hiđro peroxit có xúc tác",
+      "videoUrl": "/experiment-videos/3678460e054e.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catalytic_decomposition_of_hydrogen_peroxide.webm",
+      "note": "Minh họa sự phân hủy có xúc tác; tốc độ phụ thuộc nồng độ và chất xúc tác.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "o2+s",
+      "chemicals": "O₂ + S",
+      "names": "Khí Oxi + Lưu Huỳnh",
+      "equation": "S + O₂ →(t°) SO₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Lưu huỳnh cháy trong oxi · ngọn lửa xanh",
+      "videoUrl": "/experiment-videos/ce60c65fca4a.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:104._%D0%93%D0%BE%D1%80%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D1%81%D1%83%D0%BB%D1%84%D1%83%D1%80_%D0%B2%D0%BE_%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4.webm",
+      "note": "Lưu huỳnh được mồi cháy trong oxi cho ngọn lửa xanh. SO₂ là khí không màu; phần sương nhìn thấy ở điều kiện riêng không phải màu của khí SO₂ tinh khiết.",
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "o2+p",
+      "chemicals": "O₂ + P",
+      "names": "Khí Oxi + Photpho Đỏ",
+      "equation": "4P + 5O₂ →(t°) 2P₂O₅",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Photpho đỏ cháy trong oxi · khói trắng",
+      "videoUrl": "/experiment-videos/8a4514ed4989.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:105._%D0%93%D0%BE%D1%80%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D1%84%D0%BE%D1%81%D1%84%D0%BE%D1%80_%D0%B2%D0%BE_%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4.webm",
+      "note": "Photpho đỏ đã mồi cháy tạo hạt oxit photpho trắng. Ánh sáng mạnh không đồng nghĩa với một vụ nổ.",
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "c+o2",
+      "chemicals": "O₂ + C",
+      "names": "Khí Oxi + Cacbon (Than)",
+      "equation": "C + O₂ →(t°) CO₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Than chì cháy trong oxi · phát sáng đỏ",
+      "videoUrl": "/experiment-videos/736a81acbbe8.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:106._%D0%93%D0%BE%D1%80%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%82_%D0%B2%D0%BE_%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4.webm",
+      "note": "Than chì được nung đỏ trước khi đưa vào oxi. Quan sát sự phát sáng của chất rắn.",
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ch4+o2",
+      "chemicals": "O₂ + CH₄",
+      "names": "Khí Oxi + Khí Metan",
+      "equation": "CH₄ + 2O₂ →(t°) CO₂↑ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "c2h2+o2",
+      "chemicals": "O₂ + C₂H₂",
+      "names": "Khí Oxi + Khí Axetilen",
+      "equation": "2C₂H₂ + 5O₂ →(t°) 4CO₂↑ + 2H₂O",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cl2+h2",
+      "chemicals": "H₂ + Cl₂",
+      "names": "Khí Hiđro + Khí Clo",
+      "equation": "H₂ + Cl₂ →(as) 2HCl",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "na+water",
+      "chemicals": "Na + H₂O",
+      "names": "Natri + Nước Cất",
+      "equation": "2Na + 2H₂O → 2NaOH + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Natri phản ứng với nước",
+      "videoUrl": "/experiment-videos/7716f8e9663e.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reaction_of_Sodium_and_Water.webm",
+      "note": "Video của NCSSM: natri với nước. Mức độ cháy phụ thuộc lượng chất, bề mặt và điều kiện; không mặc định mọi lần trộn đều nổ.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "k+water",
+      "chemicals": "K + H₂O",
+      "names": "Kali + Nước Cất",
+      "equation": "2K + 2H₂O → 2KOH + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Kali phản ứng với nước · ngọn lửa tím",
+      "videoUrl": "/experiment-videos/e60d9d4bb437.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Potassium_metal_in_water.webm",
+      "note": "Quan sát kali phản ứng mạnh với nước và màu ngọn lửa. Video là một điều kiện thí nghiệm cụ thể.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ba+water",
+      "chemicals": "Ba + H₂O",
+      "names": "Bari + Nước Cất",
+      "equation": "Ba + 2H₂O → Ba(OH)₂ + H₂↑",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "ca+water",
+      "chemicals": "Ca + H₂O",
+      "names": "Canxi + Nước Cất",
+      "equation": "Ca + 2H₂O → Ca(OH)₂ + H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Canxi phản ứng với nước ấm",
+      "videoUrl": "/experiment-videos/f6b8c2f06da0.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:About_1_gram_of_metallic_calcium_reacts_with_warm_water.webm",
+      "note": "Video dùng nước ấm; tốc độ phụ thuộc nhiệt độ và bề mặt kim loại.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "p2o5+water",
+      "chemicals": "H₂O + P₂O₅",
+      "names": "Nước Cất + Điphotpho Pentaoxit",
+      "equation": "P₂O₅ + 3H₂O → 2H₃PO₄",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cac2+water",
+      "chemicals": "H₂O + CaC₂",
+      "names": "Nước Cất + Đất Đèn (Canxi Cacbua)",
+      "equation": "CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑",
+      "mediaStatus": "same-pair",
+      "videoTitle": "Canxi cacbua và nước",
+      "videoUrl": "/experiment-videos/34177cd4bed2.webm",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calcium_carbide_and_water.webm",
+      "note": "Quan sát khí và hỗn hợp canxi hiđroxit; không đồng nhất sinh khí với cháy.",
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "cl2+kbr",
+      "chemicals": "Cl₂ + KBr",
+      "names": "Khí Clo + Kali Bromua",
+      "equation": "Cl₂ + 2KBr → 2KCl + Br₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "br2+c2h4",
+      "chemicals": "Br₂ + C₂H₄",
+      "names": "Nước Brom + Khí Etilen",
+      "equation": "C₂H₄ + Br₂ → C₂H₄Br₂",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "br2+c2h2",
+      "chemicals": "Br₂ + C₂H₂",
+      "names": "Nước Brom + Khí Axetilen",
+      "equation": "C₂H₂ + 2Br₂ → C₂H₂Br₄",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "aniline+br2",
+      "chemicals": "Br₂ + C₆H₅NH₂",
+      "names": "Nước Brom + Anilin",
+      "equation": "C₆H₅NH₂ + 3Br₂ → C₆H₂Br₃NH₂↓ + 3HBr",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    },
+    {
+      "id": "br2+phenol",
+      "chemicals": "Br₂ + C₆H₅OH",
+      "names": "Nước Brom + Phenol",
+      "equation": "C₆H₅OH + 3Br₂ → C₆H₂Br₃OH↓ + 3HBr",
+      "mediaStatus": "missing",
+      "videoTitle": null,
+      "videoUrl": null,
+      "sourceUrl": null,
+      "note": null,
+      "conditions": [
+        "Nhiệt độ phòng",
+        "Đun nóng",
+        "Axit đặc",
+        "Đặc + đun nóng",
+        "Có mồi"
+      ]
+    }
+  ],
+  "heating": [
+    {
+      "id": "mg",
+      "chemical": "Mg",
+      "equation": "2Mg + O₂ → 2MgO",
+      "videoUrl": "/experiment-videos/de7d469c640f.webm"
+    },
+    {
+      "id": "agno3",
+      "chemical": "AgNO₃",
+      "equation": "2AgNO₃ →(t°) 2Ag↓ + 2NO₂↑ + O₂↑",
+      "videoUrl": null
+    },
+    {
+      "id": "kmno4",
+      "chemical": "KMnO₄",
+      "equation": "2KMnO₄ →(t°) K₂MnO₄ + MnO₂ + O₂↑",
+      "videoUrl": null
+    },
+    {
+      "id": "caco3",
+      "chemical": "CaCO₃",
+      "equation": "CaCO₃ →(t°) CaO + CO₂↑",
+      "videoUrl": "/experiment-videos/3d5d797821d4.webm"
+    },
+    {
+      "id": "cuoh2",
+      "chemical": "Cu(OH)₂",
+      "equation": "Cu(OH)₂ →(t°) CuO + H₂O",
+      "videoUrl": null
+    },
+    {
+      "id": "feoh3",
+      "chemical": "Fe(OH)₃",
+      "equation": "2Fe(OH)₃ →(t°) Fe₂O₃ + 3H₂O",
+      "videoUrl": null
+    },
+    {
+      "id": "nh4cl",
+      "chemical": "NH₄Cl",
+      "equation": "NH₄Cl ⇄(t°) NH₃↑ + HCl↑",
+      "videoUrl": null
+    },
+    {
+      "id": "h2o2",
+      "chemical": "H₂O₂",
+      "equation": "2H₂O₂ →(t°) 2H₂O + O₂↑",
+      "videoUrl": null
+    },
+    {
+      "id": "baco3",
+      "chemical": "BaCO₃",
+      "equation": "BaCO₃ →(t°) BaO + CO₂↑",
+      "videoUrl": null
+    },
+    {
+      "id": "etanol",
+      "chemical": "C₂H₅OH",
+      "equation": "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O",
+      "videoUrl": "/experiment-videos/4cea497b751e.webm"
+    },
+    {
+      "id": "cuo",
+      "chemical": "CuO",
+      "equation": "4CuO →(>1000°C) 2Cu₂O + O₂↑",
+      "videoUrl": null
+    },
+    {
+      "id": "s",
+      "chemical": "S",
+      "equation": "S + O₂ →(t°) SO₂↑",
+      "videoUrl": "/experiment-videos/ce60c65fca4a.webm"
+    },
+    {
+      "id": "p",
+      "chemical": "P",
+      "equation": "4P + 5O₂ →(t°) 2P₂O₅",
+      "videoUrl": "/experiment-videos/8a4514ed4989.webm"
+    },
+    {
+      "id": "c",
+      "chemical": "C",
+      "equation": "C + O₂ →(t°) CO₂↑",
+      "videoUrl": "/experiment-videos/736a81acbbe8.webm"
+    }
+  ]
+}
