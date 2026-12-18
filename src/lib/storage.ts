@@ -194,6 +194,7 @@ export function onDataChange(callback: (reason?: string) => void): () => void {
 }
 
 export function syncStoreFromLocalStorage() {
+  store.session = lsRead<string | null>(K_SESSION, null);
   store.users = lsRead<User[]>(K_USERS, store.users);
   store.classes = lsRead<ClassRoom[]>(K_CLASSES, store.classes);
   store.assignments = lsRead<Assignment[]>(K_ASSIGNMENTS, store.assignments);

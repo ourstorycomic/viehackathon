@@ -9,6 +9,7 @@ import {
   Box,
   ChevronDown,
   Dna,
+  Flame,
   FlaskConical,
   GraduationCap,
   HelpCircle,
@@ -26,6 +27,7 @@ export type NavSubject =
   | "biology"
   | "3d"
   | "minigame"
+  | "daily-question"
   | "dashboard"
   | "home";
 interface UnifiedNavbarProps {
@@ -47,6 +49,7 @@ const links = [
     href: "/minigame",
     icon: GraduationCap,
   },
+  { id: "daily-question", label: "Daily Question", href: "/daily-question", icon: Flame },
 ];
 export default function WorkspaceNavbar({
   currentSubject,
@@ -76,7 +79,9 @@ export default function WorkspaceNavbar({
               ? "dashboard"
               : pathname?.startsWith("/minigame")
                 ? "minigame"
-                : "home");
+                : pathname?.startsWith("/daily-question")
+                  ? "daily-question"
+                  : "home");
   useEffect(() => {
     setUser(getCurrentUser());
     const unsubscribe = onDataChange(() => setUser(getCurrentUser()));

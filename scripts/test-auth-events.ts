@@ -56,14 +56,18 @@ async function run() {
     syncUser(user("fixture-b"));
     setSession("fixture-b");
     logout();
+    window.localStorage.setItem("simlab_session", JSON.stringify("fixture-a"));
+    target.dispatchEvent(Object.assign(new Event("storage"), { key: "simlab_session" }));
+    window.localStorage.removeItem("simlab_session");
+    target.dispatchEvent(Object.assign(new Event("storage"), { key: "simlab_session" }));
     off();
     assert.deepEqual(
       observed,
-      ["fixture-a", "fixture-b", null],
-      "same-tab login, account switch and logout must update guide identity immediately",
+      ["fixture-a", "fixture-b", null, "fixture-a", null],
+      "same-tab and cross-tab login, account switch and logout must update identity immediately",
     );
     console.log(
-      "PASS auth events: onboarding and navigation observe same-tab account changes without a reload or background sync",
+      "PASS auth events: onboarding, navigation and daily questions observe same-tab and cross-tab account changes",
     );
   } finally {
     Object.assign(globalThis, {

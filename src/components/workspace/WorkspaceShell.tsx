@@ -8,6 +8,7 @@ import {
   Box,
   Dna,
   FlaskConical,
+  Flame,
   Hand,
   PanelLeftClose,
   PanelLeftOpen,
@@ -108,6 +109,10 @@ export default function WorkspaceShell({
             <Link href="/minigame" title="Luyện tập">
               <BookOpen size={18} />
               <span>Luyện tập phương trình</span>
+            </Link>
+            <Link href="/daily-question" title="Daily Question">
+              <Flame size={18} />
+              <span>5 câu Hóa mỗi ngày</span>
             </Link>
           </nav>
           <div className="sidebar-footer">
