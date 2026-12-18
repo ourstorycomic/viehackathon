@@ -1,0 +1,2 @@
+.dat-observations { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin: 12px 0; color: #325b50; font: 12px/1.5 system-ui, sans-serif; }
+.dat-observations > span { padding: 5px 9px; border: 1px solid #cfe1d6; border-radius: 6px; background: #f0f7f3; }
