@@ -47,6 +47,8 @@ const {
   isReactionEffectType,
   isReactionGas,
 } = require(path.join(outputDirectory, "reactionPresentation.js"));
+const { reactionDefinitions } = require(path.join(outputDirectory, "reactionData.js"));
+const { heatingDefinitions } = require(path.join(outputDirectory, "heatingData.js"));
 
 test("catalog identifiers are unique and resolve to their own entries", () => {
   assert.equal(labChemicals.length, 137);
@@ -141,5 +143,23 @@ test("effect and gas guards reject invalid values and inherited keys", () => {
   for (const input of [null, undefined, "", "smoke", "constructor", "__proto__", "toString", 1, {}, []]) {
     assert.equal(isReactionEffectType(input), false);
     assert.equal(isReactionGas(input), false);
+  }
+});
+
+test("all 196 source pairs and 14 heating cases have valid references and effects", () => {
+  assert.equal(reactionDefinitions.length, 196);
+  assert.equal(heatingDefinitions.length, 14);
+  const pairKeys = reactionDefinitions.map((definition) => JSON.stringify([...definition.reactants].sort()));
+  assert.equal(new Set(pairKeys).size, pairKeys.length);
+  for (const definition of [...reactionDefinitions, ...heatingDefinitions]) {
+    for (const id of [...(definition.reactants || [definition.chemicalId]), ...definition.products]) {
+      assert.ok(getChemicalById(id), id);
+      assert.notEqual(getChemicalById(id).catalogOrigin, "approved-extension", id);
+    }
+    assert.ok(definition.equation.trim());
+    for (const effect of definition.effects) {
+      assert.ok(isReactionEffectType(effect.type), definition.equation);
+      assert.ok(Number.isFinite(effect.duration) && effect.duration > 0);
+    }
   }
 });
