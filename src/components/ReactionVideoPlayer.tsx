@@ -20,7 +20,8 @@ export interface VideoReference {
 export interface CommonsClip {
   id: string; title: string; url: string; poster: string; author: string; license: string;
   licenseUrl: string; sourcePage: string; modified: boolean; bytes: number; sha1: string;
-  topic: string; reactants?: readonly string[]; condition?: string; extraConditions?: boolean;
+  topic: string; reactants?: readonly string[]; pairs?: readonly (readonly string[])[];
+  condition?: string; extraConditions?: boolean;
 }
 export const commonsClips: readonly CommonsClip[] = assets;
 const normalizeId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^h2o$/, "water");
@@ -29,7 +30,8 @@ const normalizeId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g,
 export function matchCommonsClip(reactants: readonly string[], mode: ConditionMode): VideoReference | null {
   if (reactants.length !== 2) return null;
   const pair = reactants.map(normalizeId).sort().join("|");
-  const clip = commonsClips.find((item) => item.reactants?.map(normalizeId).sort().join("|") === pair);
+  const lists = (item: CommonsClip) => item.pairs?.length ? item.pairs : item.reactants ? [item.reactants] : [];
+  const clip = commonsClips.find((item) => lists(item).some((list) => list.map(normalizeId).sort().join("|") === pair));
   return clip ? { ...clip, sourceUrl: clip.sourcePage, match: clip.extraConditions || clip.condition !== mode ? "different-conditions" : "exact" } : null;
 }
 export function resolveCommonsClip(reference: VideoReference | null | undefined): VideoReference | null {
@@ -53,7 +55,7 @@ export function VideoAttribution({ video }: { video: VideoReference }) {
   </div>;
 }
 
-export default function ReactionVideoPlayer({ video, showLibrary = true }: { video?: VideoReference | null; showLibrary?: boolean }) {
+export default function ReactionVideoPlayer({ video, showLibrary = false }: { video?: VideoReference | null; showLibrary?: boolean }) {
   const [chosen, setChosen] = useState<VideoReference | null>(null);
   const [query, setQuery] = useState("");
   const [failed, setFailed] = useState(false);
@@ -74,6 +76,7 @@ export default function ReactionVideoPlayer({ video, showLibrary = true }: { vid
     {showLibrary && <details className="dat-video-library"><summary>Commons video library · {commonsClips.length}</summary>
       <label>Search videos<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search chemistry videos"/></label>
       <div className="dat-video-library__results">{results.map((clip) => <button key={clip.id} type="button" onClick={() => setChosen({ ...clip, sourceUrl: clip.sourcePage, match: "related" })}>
+        <img src={clip.poster} alt="" />
         <span>{clip.title}</span><small>{clip.license} · {clip.author}</small>
       </button>)}</div>
       {!results.length && <p>No matching videos.</p>}

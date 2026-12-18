@@ -1,17 +1,45 @@
+.daily-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.daily-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(28, 40, 32, 0.35);
+  cursor: pointer;
+}
+
+.daily-popup-panel {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-radius: 16px;
+  background: #f6f7f9;
+  box-shadow: 0 18px 60px rgba(24, 40, 32, 0.2);
+}
+
 .daily-page {
   --daily-green: var(--ui-accent, #16765b);
   --daily-ink: var(--ui-ink, #202b3b);
   --daily-muted: var(--ui-muted, #687487);
-  min-height: calc(100vh - 116px);
-  background: var(--ui-canvas, #f6f7f9);
+  background: transparent;
   color: var(--daily-ink);
-  padding: 0 32px;
+  padding: 0 28px 8px;
 }
 
 .daily-container { max-width: 1180px; margin: 0 auto; }
 .daily-workspace { background: var(--ui-canvas, #f6f7f9); }
 .daily-nav { min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid #dce4d8; }
-.daily-back { color: #47634f; font-size: 14px; text-decoration: none; }
+.daily-back { border: 0; background: transparent; padding: 0; color: #47634f; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
 .daily-back:hover { text-decoration: underline; }
 .daily-brand { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 650; }
 .daily-brand > span { font-size: 27px; color: var(--daily-green); }
@@ -77,7 +105,7 @@
 .daily-feedback.is-correct { color: #2f6140; background: #f0f7ec; }
 .daily-feedback strong { font-weight: 650; }
 .daily-feedback p { margin: 5px 0 0; }
-.daily-sidebar { display: grid; gap: 18px; position: sticky; top: 140px; }
+.daily-sidebar { display: grid; gap: 18px; position: sticky; top: 12px; }
 .daily-streak-card { border-radius: 16px; padding: 25px; background: #eaf0df; border: 1px solid #d4dfc6; }
 .daily-streak-card.is-complete { background: #e4efdb; }
 .daily-streak-top { display: flex; align-items: center; gap: 9px; color: #48643c; font-size: 10px; letter-spacing: 0.1em; font-weight: 750; }

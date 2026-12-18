@@ -9,7 +9,8 @@
 .dat-video-library summary { cursor: pointer; font-weight: 600; padding: 7px 0; }
 .dat-video-library label { display: grid; gap: 5px; margin: 10px 0; }
 .dat-video-library input { padding: 9px; border: 1px solid #ccddd0; border-radius: 5px; font: inherit; }
-.dat-video-library__results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; max-height: 300px; overflow-y: auto; }
-.dat-video-library__results button { padding: 10px; border: 1px solid #dce7df; border-radius: 6px; background: white; color: #315b48; text-align: left; cursor: pointer; font: inherit; }
-.dat-video-library__results span, .dat-video-library__results small { display: block; }
+.dat-video-library__results { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; max-height: 460px; overflow-y: auto; }
+.dat-video-library__results button { display: grid; gap: 6px; padding: 0 0 8px; border: 1px solid #dce7df; border-radius: 6px; background: white; color: #315b48; text-align: left; cursor: pointer; font: inherit; overflow: hidden; }
+.dat-video-library__results img { width: 100%; height: 96px; object-fit: cover; background: #15251d; }
+.dat-video-library__results span, .dat-video-library__results small { display: block; padding: 0 8px; }
 .dat-video a:focus-visible, .dat-video button:focus-visible, .dat-video summary:focus-visible, .dat-video input:focus-visible { outline: 2px solid #28755c; outline-offset: 3px; }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   DAILY_QUESTION_COUNT, getDailyQuestions, getDaySummary, getStreakSummary,
   shiftDate, type ChemistryQuestion,
@@ -12,8 +12,16 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC", day: "numeric", month: "long", year: "numeric",
 }).format(new Date(`${date}T12:00:00Z`));
 
-export default function DailyQuestions({ person }: { person: string }) {
+export default function DailyQuestions({ person, onClose }: { person: string; onClose?: () => void }) {
   const { today, progress, storageUnavailable, announcement, submitAnswer } = useDailyQuestions(person);
+  useEffect(() => {
+    if (!onClose) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   if (!today) return (
     <main className="daily-page" lang="en">
@@ -32,7 +40,11 @@ export default function DailyQuestions({ person }: { person: string }) {
     <main className="daily-page" lang="en">
       <div className="daily-container">
         <nav className="daily-nav" aria-label="Navigation">
-          <Link href="/lab" className="daily-back">← Chemistry lab</Link>
+          {onClose ? (
+            <button type="button" className="daily-back" onClick={onClose}>Close</button>
+          ) : (
+            <Link href="/lab" className="daily-back">← Chemistry lab</Link>
+          )}
           <span className="daily-brand">Daily chemistry questions</span>
         </nav>
 

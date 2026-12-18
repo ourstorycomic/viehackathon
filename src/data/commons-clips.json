@@ -354,7 +354,13 @@
     "bytes": 12333362,
     "sha1": "1918a0cef3767f206bb7c5bde23c9612d4b68cbf",
     "modified": false,
-    "topic": "redox"
+    "topic": "redox",
+    "reactants": [
+      "fe",
+      "s"
+    ],
+    "condition": "heated",
+    "extraConditions": true
   },
   {
     "id": "3553fea01f08",
@@ -368,7 +374,31 @@
     "bytes": 3722013,
     "sha1": "9f9abef6be6a31ba85d0f665d23cd168ed6828fb",
     "modified": false,
-    "topic": "redox"
+    "topic": "redox",
+    "reactants": [
+      "mg",
+      "hcl"
+    ],
+    "pairs": [
+      [
+        "mg",
+        "hcl"
+      ],
+      [
+        "zn",
+        "hcl"
+      ],
+      [
+        "fe",
+        "hcl"
+      ],
+      [
+        "cu",
+        "hcl"
+      ]
+    ],
+    "condition": "room",
+    "extraConditions": true
   },
   {
     "id": "b3d6f86e6fd0",
@@ -382,7 +412,13 @@
     "bytes": 1462063,
     "sha1": "44c23ea4b4c0ed0c327b13a5d018eaca9117deda",
     "modified": false,
-    "topic": "redox"
+    "topic": "redox",
+    "reactants": [
+      "zn",
+      "s"
+    ],
+    "condition": "heated",
+    "extraConditions": true
   },
   {
     "id": "1445e1af9aba",
@@ -612,7 +648,27 @@
     "bytes": 5447575,
     "sha1": "82db71d858a3a469f548a7ac9c78fb1a06fe2cf4",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "k2cro4",
+      "h2so4"
+    ],
+    "pairs": [
+      [
+        "k2cro4",
+        "h2so4"
+      ],
+      [
+        "k2cr2o7",
+        "naoh"
+      ],
+      [
+        "k2cr2o7",
+        "koh"
+      ]
+    ],
+    "condition": "room",
+    "extraConditions": true
   },
   {
     "id": "39fb356adc09",
@@ -790,7 +846,13 @@
     "bytes": 13605289,
     "sha1": "126372b052269acc341cbfd1e505961f3ab41a3e",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "agno3",
+      "glucose"
+    ],
+    "condition": "heated",
+    "extraConditions": true
   },
   {
     "id": "f20622cafd0d",
@@ -818,7 +880,13 @@
     "bytes": 12030745,
     "sha1": "c0d12d1e803491e35cd88a0629b09cc51d9b96f5",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "pb_no32",
+      "ki"
+    ],
+    "condition": "heated",
+    "extraConditions": true
   },
   {
     "id": "4bbe53b64f60",
@@ -997,7 +1065,13 @@
     "bytes": 4944347,
     "sha1": "b5c745028179f0c4c8dfbe09069fa126c2790b4d",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "fe",
+      "h2so4"
+    ],
+    "condition": "room",
+    "extraConditions": true
   },
   {
     "id": "d3030a2b5f7b",
@@ -1011,7 +1085,13 @@
     "bytes": 28360983,
     "sha1": "ea92181d1bedf76027e95c9799f28fd2c9524150",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "nahco3",
+      "ch3cooh"
+    ],
+    "condition": "room",
+    "extraConditions": true
   },
   {
     "id": "cd243b76f38e",
@@ -1044,7 +1124,13 @@
     "bytes": 2715161,
     "sha1": "7c0a25ae6b5fe82f3df36b78a16b58f11a4b009c",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "na",
+      "cl2"
+    ],
+    "condition": "ignited",
+    "extraConditions": true
   },
   {
     "id": "51511852f637",
@@ -1185,7 +1271,13 @@
     "bytes": 482380,
     "sha1": "fcdb730f06134ee85610dee543b0d3a7a4f29a04",
     "modified": false,
-    "topic": "chemistry"
+    "topic": "chemistry",
+    "reactants": [
+      "fecl3",
+      "koh"
+    ],
+    "condition": "room",
+    "extraConditions": false
   },
   {
     "id": "0ecedecdbd29",

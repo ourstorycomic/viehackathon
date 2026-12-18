@@ -8,5 +8,11 @@ export const metadata: Metadata = {
 };
 
 export default function DailyQuestionPage() {
-  return <DailyQuestionScreen />;
+  return (
+    <div className="daily-popup">
+      <div className="daily-popup-panel">
+        <DailyQuestionScreen />
+      </div>
+    </div>
+  );
 }
