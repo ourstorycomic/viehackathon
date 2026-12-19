@@ -7,6 +7,74 @@
   overflow: hidden;
 }
 
+.lab-workspace {
+  --workspace-header-height: 64px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.reaction-explanation { margin-top:22px; padding:20px 0 0; border-top:1px solid #dedbd2; color:#282622; font:13px/1.65 Arial,sans-serif; }
+.reaction-explanation>header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:16px; }
+.reaction-explanation h3 { margin:0; font-size:16px; font-weight:600; }
+.reaction-explanation>header>span { font-size:10px; color:#6b665e; }
+.reaction-explanation dl { margin:0; display:grid; gap:16px; }
+.reaction-explanation dl>div { display:grid; grid-template-columns:145px minmax(0,1fr); gap:16px; }
+.reaction-explanation dt { color:#6b665e; font-size:12px; }
+.reaction-explanation dd { margin:0; }
+.reaction-thinking { display:flex; gap:16px; margin:18px 0 0; padding:14px; background:#f6f3eb; border-left:2px solid #a79578; }
+.reaction-thinking>span { flex:none; color:#833d32; font-size:11px; }
+.reaction-explanation-note,.reaction-explanation-loading { color:#6b665e; font-size:12px; }
+.reaction-explanation-note button { border:0; padding:4px; background:transparent; color:#833d32; text-decoration:underline; cursor:pointer; font:inherit; }
+@media(max-width:600px) { .reaction-explanation>header { flex-direction:column; gap:4px; } .reaction-explanation dl>div { grid-template-columns:1fr; gap:4px; } .reaction-thinking { flex-direction:column; gap:5px; } }
+.lab-workspace > .lab-shell {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.lab-workspace .safety-modal,
+.lab-workspace .experiment-panel,
+.lab-workspace .daily-popup {
+  top: var(--workspace-header-height);
+}
+.lab-workspace .daily-popup-panel {
+  max-height: calc(100dvh - var(--workspace-header-height) - 32px);
+}
+.lab-workspace .safety-card {
+  margin-top: min(12vh, 32px);
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+}
+.lab-workspace .dat-analyst {
+  z-index: 160;
+  bottom: 16px;
+}
+.lab-workspace .dat-analyst__trigger {
+  min-height: 44px;
+}
+.lab-workspace .dat-analyst__dialog {
+  max-height: calc(100dvh - var(--workspace-header-height) - 88px);
+}
+.lab-workspace .dat-analyst__dialog > header,
+.lab-workspace .dat-analyst__dialog > form,
+.lab-workspace .dat-analyst__suggestions {
+  flex-shrink: 0;
+}
+.lab-workspace .dat-analyst__body {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 700px) {
+  .bench-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bench-toolbar-actions {
+    flex-wrap: wrap;
+  }
+}
+
 .chemical-register {
   display: flex;
   flex-direction: column;
@@ -251,8 +319,13 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.bench-daily-link:hover { background: #dbead9; }
-.bench-daily-link:focus-visible { outline: 3px solid #50876c; outline-offset: 3px; }
+.bench-daily-link:hover {
+  background: #dbead9;
+}
+.bench-daily-link:focus-visible {
+  outline: 3px solid #50876c;
+  outline-offset: 3px;
+}
 
 .bench-toolbar > button:disabled,
 .bench-toolbar-actions button:disabled {

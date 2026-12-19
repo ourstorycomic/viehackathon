@@ -2,9 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  dailyProgressKey, emptyProgress, getStudyDate, mergeProgress,
-  parseProgress, readDailyProgress, recordAnswer, saveDailyProgress,
-  shiftDate, type DailyProgress,
+  dailyProgressKey,
+  emptyProgress,
+  getStudyDate,
+  mergeProgress,
+  getDailyQuestions,
+  parseProgress,
+  readDailyProgress,
+  recordAnswer,
+  saveDailyProgress,
+  shiftDate,
+  type DailyProgress,
 } from "@/lib/dailyQuestions";
 
 // The parent keys this component by person so account switches discard in-memory answers.
@@ -19,9 +27,24 @@ export function useDailyQuestions(person: string) {
     const date = getStudyDate();
     let merged = progressRef.current;
     try {
-      merged = mergeProgress(merged, readDailyProgress(window.localStorage, person));
+      merged = mergeProgress(
+        merged,
+        readDailyProgress(window.localStorage, person),
+      );
     } catch {
       setStorageUnavailable(true);
+    }
+    if (!merged.seed || !merged.forms?.[date]) {
+      merged = { ...merged, seed: merged.seed || crypto.randomUUID() };
+      merged.forms = {
+        ...merged.forms,
+        [date]: getDailyQuestions(date, merged).map((question) => question.id),
+      };
+      try {
+        saveDailyProgress(window.localStorage, person, merged);
+      } catch {
+        setStorageUnavailable(true);
+      }
     }
     progressRef.current = merged;
     setProgress(merged);
@@ -30,7 +53,9 @@ export function useDailyQuestions(person: string) {
 
   useEffect(() => {
     refresh();
-    const onVisibility = () => { if (document.visibilityState === "visible") refresh(); };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
     const onStorage = (event: StorageEvent) => {
       if (event.key !== dailyProgressKey(person)) return;
       const incoming = parseProgress(event.newValue);
@@ -39,15 +64,22 @@ export function useDailyQuestions(person: string) {
       setProgress(merged);
       setToday(getStudyDate());
       // Restore answers from this tab if another open tab wrote an older snapshot.
-      const hasMissingAnswers = Object.entries(merged.days).some(([date, answers]) =>
-        Object.keys(answers).some((id) => incoming.days[date]?.[id] === undefined),
+      const hasMissingAnswers = Object.entries(merged.days).some(
+        ([date, answers]) =>
+          Object.keys(answers).some(
+            (id) => incoming.days[date]?.[id] === undefined,
+          ),
       );
-      const hasMissingCompletions = merged.completedDays?.some((date) => !incoming.completedDays?.includes(date));
+      const hasMissingCompletions = merged.completedDays?.some(
+        (date) => !incoming.completedDays?.includes(date),
+      );
       if (hasMissingAnswers || hasMissingCompletions) {
         try {
           saveDailyProgress(window.localStorage, person, merged);
           setStorageUnavailable(false);
-        } catch { setStorageUnavailable(true); }
+        } catch {
+          setStorageUnavailable(true);
+        }
       }
     };
     const interval = window.setInterval(refresh, 30_000);
@@ -65,28 +97,43 @@ export function useDailyQuestions(person: string) {
   useEffect(() => {
     if (!today) return;
     const nextMidnight = Date.parse(`${shiftDate(today, 1)}T00:00:00+07:00`);
-    const timer = window.setTimeout(refresh, Math.max(1, nextMidnight - Date.now()));
+    const timer = window.setTimeout(
+      refresh,
+      Math.max(1, nextMidnight - Date.now()),
+    );
     return () => window.clearTimeout(timer);
   }, [today, refresh]);
 
-  const submitAnswer = useCallback((date: string, questionId: string, choice: number) => {
-    if (date !== getStudyDate()) {
-      refresh();
-      setAnnouncement("A new study day has started. Today's quiz has been refreshed.");
-      return;
-    }
-    let latest = progressRef.current;
-    try {
-      latest = mergeProgress(latest, readDailyProgress(window.localStorage, person));
-    } catch { setStorageUnavailable(true); }
-    const updated = recordAnswer(latest, date, questionId, choice);
-    progressRef.current = updated;
-    setProgress(updated);
-    try {
-      saveDailyProgress(window.localStorage, person, updated);
-      setStorageUnavailable(false);
-    } catch { setStorageUnavailable(true); }
-  }, [refresh, person]);
+  const submitAnswer = useCallback(
+    (date: string, questionId: string, choice: number) => {
+      if (date !== getStudyDate()) {
+        refresh();
+        setAnnouncement(
+          "A new study day has started. Today's quiz has been refreshed.",
+        );
+        return;
+      }
+      let latest = progressRef.current;
+      try {
+        latest = mergeProgress(
+          latest,
+          readDailyProgress(window.localStorage, person),
+        );
+      } catch {
+        setStorageUnavailable(true);
+      }
+      const updated = recordAnswer(latest, date, questionId, choice);
+      progressRef.current = updated;
+      setProgress(updated);
+      try {
+        saveDailyProgress(window.localStorage, person, updated);
+        setStorageUnavailable(false);
+      } catch {
+        setStorageUnavailable(true);
+      }
+    },
+    [refresh, person],
+  );
 
   return { today, progress, storageUnavailable, announcement, submitAnswer };
 }

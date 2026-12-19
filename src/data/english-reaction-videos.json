@@ -1,0 +1,32 @@
+[
+  {
+    "id": "yt-pJSQq494oV4",
+    "provider": "youtube",
+    "videoId": "pJSQq494oV4",
+    "title": "Reaction of copper with nitric acid",
+    "displayTitle": "Copper and nitric acid",
+    "sourcePage": "https://www.youtube.com/watch?v=pJSQq494oV4",
+    "author": "Royal Society of Chemistry",
+    "authorUrl": "https://www.youtube.com/@royalsocietyofchemistry",
+    "verification": "publisher-metadata",
+    "language": "en",
+    "checkedAt": "2026-12-19",
+    "pairs": [["cu", "hno3"]],
+    "match": "different-conditions"
+  },
+  {
+    "id": "yt-_JVrN-_31UQ",
+    "provider": "youtube",
+    "videoId": "_JVrN-_31UQ",
+    "title": "Precipitation reaction: copper sulfate and sodium hydroxide",
+    "displayTitle": "Copper sulfate and sodium hydroxide",
+    "sourcePage": "https://www.youtube.com/watch?v=_JVrN-_31UQ",
+    "author": "Doc Tang",
+    "authorUrl": "https://www.youtube.com/watch?v=_JVrN-_31UQ",
+    "verification": "publisher-metadata",
+    "language": "en",
+    "checkedAt": "2026-12-19",
+    "pairs": [["cuso4", "naoh"]],
+    "match": "different-conditions"
+  }
+]

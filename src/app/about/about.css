@@ -1,0 +1,77 @@
+.about-content {
+  max-width: 780px;
+  padding-block: 45px 70px;
+}
+.about-content > .eyebrow {
+  display: flex;
+  margin-top: 40px;
+  color: var(--accent);
+}
+.about-content h1 {
+  font:
+    400 48px/1.25 Georgia,
+    serif;
+  letter-spacing: -1.1px;
+  margin-block: 20px;
+}
+.about-lead {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 660px;
+}
+.about-content section {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  margin-top: 30px;
+}
+.about-content section > svg {
+  color: #685b49;
+  width: 20px;
+  height: 20px;
+}
+.about-content section h2 {
+  font:
+    400 27px Georgia,
+    serif;
+  margin-block: 16px;
+}
+.about-content section p {
+  font-size: 14px;
+  line-height: 1.95;
+  color: #60574a;
+}
+.about-content section a {
+  text-underline-offset: 4px;
+  color: var(--accent);
+}
+.about-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  align-items: center;
+  margin-top: 40px;
+}
+@media (max-width: 700px) {
+  .about-content h1 {
+    font-size: 39px;
+  }
+  .about-lead {
+    font-size: 14px;
+  }
+  .about-content section p {
+    font-size: 13px;
+  }
+  .about-content > .eyebrow {
+    font-size: 11px;
+  }
+  .about-cta {
+    gap: 20px;
+  }
+  .about-cta .button {
+    font-size: 12px;
+  }
+  .about-cta .text-link {
+    font-size: 12px;
+  }
+}

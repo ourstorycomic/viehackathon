@@ -9,7 +9,8 @@ const sourceManifest = require("./fixtures/chemistry-source.json");
 
 // Compile only the library modules. These checks do not need React or an API key.
 const libraryDirectory = path.resolve(__dirname, "../src/lib");
-const temporaryRoot = fs.realpathSync(os.tmpdir());
+const temporaryRoot = path.resolve(__dirname, "../.test-tmp");
+fs.mkdirSync(temporaryRoot, { recursive: true });
 const outputDirectory = fs.mkdtempSync(path.join(temporaryRoot, "chemistry-tests-"));
 after(() => {
   const resolvedOutput = fs.realpathSync(outputDirectory);

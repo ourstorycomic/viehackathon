@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import LabAITutorWidget from "./LabAITutorWidget";
+import ReactionExplanation from "./ReactionExplanation";
 import DailyQuestions from "@/components/daily-question/DailyQuestions";
 import "@/app/daily-question/daily-question.css";
 import ChemicalShelf from "@/components/chemical-shelf/ChemicalShelf";
@@ -280,7 +282,8 @@ export default function LabBench() {
               <strong>{equationText}</strong>
             </div>
             {resultNote ? <p className="reaction-pending">{resultNote}</p> : null}
-            {sampleVideo ? <ReactionVideoPlayer video={sampleVideo} showLibrary={false} /> : null}
+            {slot1 && slot2 && <ReactionExplanation left={slot1.id} right={slot2.id} />}
+            <ReactionVideoPlayer video={sampleVideo} reactants={slot1 && slot2 ? [slot1.id, slot2.id] : []} showLibrary />
           </div>
         </section>
       </section>
@@ -294,6 +297,7 @@ export default function LabBench() {
         }}
         onAccept={acceptSafety}
       />
+      <LabAITutorWidget chemical1={slot1} chemical2={slot2} activeReaction={reaction ? { result: reaction, startTime: reactionAt || 0 } : null} presentation={presentation} />
       {dailyOpen ? (
         <div className="daily-popup" role="dialog" aria-modal="true" aria-label="Daily chemistry questions">
           <button type="button" className="daily-popup-backdrop" aria-label="Close daily questions" onClick={() => setDailyOpen(false)} />

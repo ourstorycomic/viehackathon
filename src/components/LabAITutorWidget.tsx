@@ -5,7 +5,8 @@ import type { ChemicalSample, ReactionPresentation } from "../lib/glassware";
 import type { ConditionMode } from "./ReactionConditions";
 import { EquationHtml, type ReactionViewData } from "./ReactionInfo";
 import ReactionEffects from "./ReactionEffects";
-import { VideoAttribution, matchCommonsClip, type VideoReference } from "./ReactionVideoPlayer";
+import { VideoAttribution, type VideoReference } from "./ReactionVideoPlayer";
+import { findReactionVideos } from "@/media/reaction-media";
 import { FormattedAIMessage } from "./FormattedAIMessage";
 import "./LabAITutorWidget.css";
 
@@ -23,14 +24,14 @@ export default function LabAITutorWidget({ chemical1, chemical2, activeReaction,
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([{ role: "assistant", text: "Ask about the current simulation. The host supplies the equation and effects; I explain them in English." }]);
+  const [messages, setMessages] = useState<Message[]>([{ role: "assistant", text: "What did you notice? I can help you reason about the recorded reaction. Questions and simulation context are sent to Groq; leave out personal information." }]);
   const requestRef = useRef<AbortController | null>(null);
   const mounted = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const result = activeReaction?.result;
-  const reference = video || result?.realVideo || (chemical1 && chemical2 ? matchCommonsClip([chemical1.id, chemical2.id], conditionMode) : null);
+  const reference = video || result?.realVideo || (chemical1 && chemical2 ? findReactionVideos([chemical1.id, chemical2.id], conditionMode)[0] || null : null);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; requestRef.current?.abort(); }; }, []);
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [messages, loading]);
   useEffect(() => {
@@ -70,9 +71,9 @@ export default function LabAITutorWidget({ chemical1, chemical2, activeReaction,
     }
   }
 
-  return <aside className="dat-analyst" lang="en" aria-label="English lab analyst">
-    {open && <section id="dat-analyst-dialog" className="dat-analyst__dialog" role="dialog" aria-label="English chemistry lab analyst">
-      <header><div><h2>English lab analyst</h2><small>Simulation data stays authoritative</small></div><button type="button" aria-label="Close lab analyst" onClick={() => { setOpen(false); trigger.current?.focus(); }}>×</button></header>
+  return <aside className="dat-analyst" lang="en" aria-label="Lab analyst">
+    {open && <section id="dat-analyst-dialog" className="dat-analyst__dialog" role="dialog" aria-label="Chemistry lab analyst">
+      <header><div><h2>Lab analyst</h2><small>Simulation data stays authoritative</small></div><button type="button" aria-label="Close lab analyst" onClick={() => { setOpen(false); trigger.current?.focus(); }}>×</button></header>
       <div className="dat-analyst__body">
         <div className="dat-analyst__reference" aria-label="Current simulation reference">
           <p>{chemical1?.formula || "No sample"}{chemical2 ? ` + ${chemical2.formula}` : ""} · {conditionMode.replace(/-/g, " ")}</p>
@@ -99,6 +100,6 @@ export default function LabAITutorWidget({ chemical1, chemical2, activeReaction,
         <button type="submit" disabled={loading || !query.trim()}>Send</button>
       </form>
     </section>}
-    <button ref={trigger} type="button" className="dat-analyst__trigger" aria-expanded={open} aria-controls="dat-analyst-dialog" onClick={() => setOpen((value) => !value)}>{open ? "Close lab analyst" : "Open English lab analyst"}</button>
+    <button ref={trigger} type="button" className="dat-analyst__trigger" aria-expanded={open} aria-controls="dat-analyst-dialog" onClick={() => setOpen((value) => !value)}>{open ? "Close lab analyst" : "Open lab analyst"}</button>
   </aside>;
 }

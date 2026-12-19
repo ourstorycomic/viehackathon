@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import Landing from "@/components/bond/Landing";
 
 export default function HomePage() {
-  redirect("/lab");
+  return <Landing />;
 }

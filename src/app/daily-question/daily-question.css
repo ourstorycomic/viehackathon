@@ -7,6 +7,10 @@
   padding: 16px;
 }
 
+.standalone-quiz { --workspace-header-height: 64px; min-height: 100dvh; }
+.standalone-quiz-content { top: var(--workspace-header-height); }
+.standalone-quiz-content .daily-popup-panel { max-height: calc(100dvh - var(--workspace-header-height) - 32px); }
+
 .daily-popup-backdrop {
   position: absolute;
   inset: 0;

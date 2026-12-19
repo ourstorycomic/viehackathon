@@ -5,3 +5,9 @@ out
 .env
 .env*.local
 *.tsbuildinfo
+playwright-report/
+test-results/
+.test-tmp/
+.next-e2e/
+.tools/
+exports/

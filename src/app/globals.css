@@ -11,12 +11,43 @@
 html,
 body {
   margin: 0;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
 }
 
 body {
-  font-family: "Segoe UI", sans-serif;
-  background: #f4f7f3;
-  color: #24362b;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  background: #faf9f5;
+  color: #282622;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #833d32;
+  outline-offset: 4px;
+}
+::selection {
+  background: #e8d8c9;
+  color: #282622;
 }
