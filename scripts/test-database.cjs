@@ -12,15 +12,17 @@ process.env.DATABASE_URL = "postgresql://test-only/not-a-network-connection";
 
 // Run the application's real tagged SQL against embedded PostgreSQL.
 // Only the transport is replaced; no production database or network is used.
-const fakeNeon =
-  () =>
-  async (parts, ...values) => {
+let selectedConnection;
+const fakeNeon = (connection) => {
+  selectedConnection = connection;
+  return async (parts, ...values) => {
     const statement = parts.reduce(
       (sql, part, i) => sql + (i ? `$${i}` : "") + part,
       "",
     );
     return (await pg.query(statement, values)).rows;
   };
+};
 const loaded = new Map();
 function serverModule(name) {
   const file = path.resolve(__dirname, "../src/server", name + ".ts");
@@ -56,7 +58,8 @@ test.after(async () => {
   if (originalURL === undefined) delete process.env.DATABASE_URL;
   else process.env.DATABASE_URL = originalURL;
 });
-const { saveAttempt, listAttempts, deleteAttempts } = serverModule("database");
+const { database, saveAttempt, listAttempts, deleteAttempts } =
+  serverModule("database");
 const { allowRequest } = serverModule("limits");
 const ownerA = "a".repeat(64),
   ownerB = "b".repeat(64);
@@ -74,6 +77,41 @@ const evidence = (id = randomUUID()) => ({
   transferCorrect: true,
   calibration: 37,
   insight: "growing",
+});
+
+test("Neon accepts the project's Vercel connection prefix and preserves standard URL priority", () => {
+  const names = [
+    "DATABASE_URL",
+    "VIEHACKATHON_DATABASE_URL",
+    "POSTGRES_URL",
+    "VIEHACKATHON_POSTGRES_URL",
+  ];
+  const original = Object.fromEntries(
+    names.map((name) => [name, process.env[name]]),
+  );
+  try {
+    for (const name of names) delete process.env[name];
+    assert.equal(database(), null);
+    process.env.VIEHACKATHON_DATABASE_URL = "postgresql://prefix-only/test";
+    database();
+    assert.equal(selectedConnection, "postgresql://prefix-only/test");
+    process.env.DATABASE_URL = "postgresql://standard/test";
+    database();
+    assert.equal(selectedConnection, "postgresql://standard/test");
+    delete process.env.DATABASE_URL;
+    delete process.env.VIEHACKATHON_DATABASE_URL;
+    process.env.VIEHACKATHON_POSTGRES_URL = "postgresql://legacy-prefix/test";
+    database();
+    assert.equal(selectedConnection, "postgresql://legacy-prefix/test");
+    process.env.POSTGRES_URL = "postgresql://legacy-standard/test";
+    database();
+    assert.equal(selectedConnection, "postgresql://legacy-standard/test");
+  } finally {
+    for (const name of names) {
+      if (original[name] === undefined) delete process.env[name];
+      else process.env[name] = original[name];
+    }
+  }
 });
 
 test("the migration is repeatable and creates both indexed tables", async () => {

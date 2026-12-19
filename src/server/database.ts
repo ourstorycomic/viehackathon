@@ -2,7 +2,11 @@ import { neon } from "@neondatabase/serverless";
 import type { Attempt } from "@/lib/learning";
 
 export function database() {
-  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  const url =
+    process.env.DATABASE_URL ||
+    process.env.VIEHACKATHON_DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.VIEHACKATHON_POSTGRES_URL;
   return url
     ? neon(url, { fetchOptions: { signal: AbortSignal.timeout(10000) } })
     : null;
