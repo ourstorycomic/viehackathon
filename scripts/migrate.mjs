@@ -1,7 +1,7 @@
-import { loadEnvConfig } from "@next/env";
+import nextEnv from "@next/env";
 import { neon } from "@neondatabase/serverless";
 import { readFile } from "node:fs/promises";
-loadEnvConfig(process.cwd());
+nextEnv.loadEnvConfig(process.cwd());
 const connection =
   process.env.DATABASE_URL ||
   process.env.VIEHACKATHON_DATABASE_URL ||
