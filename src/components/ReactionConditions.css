@@ -1,0 +1,6 @@
+.dat-conditions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; padding: 12px 0; font: 12px/1.5 system-ui, sans-serif; color: #355c50; }
+.dat-conditions > span { margin-right: 8px; font-weight: 600; }
+.dat-conditions button { padding: 7px 11px; border: 1px solid #ccdcd1; background: white; color: #355c50; border-radius: 6px; cursor: pointer; font: inherit; }
+.dat-conditions button[aria-pressed="true"] { background: #e8f4ed; border-color: #28755c; box-shadow: inset 0 -2px #28755c; }
+.dat-conditions button:disabled { opacity: .5; cursor: wait; }
+.dat-conditions button:focus-visible { outline: 2px solid #28755c; outline-offset: 3px; }

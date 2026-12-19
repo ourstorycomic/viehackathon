@@ -1,0 +1,12 @@
+Next.js
+React
+TypeScript
+CSS
+Groq
+GPT-OSS 20B
+Web Audio API
+Vercel
+Playwright
+Lucide
+Neon
+PostgreSQL
