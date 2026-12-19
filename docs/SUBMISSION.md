@@ -1,5 +1,7 @@
 # Submission notes
 
+Ready-to-copy text: [project story](submission/project-story.md), [elevator pitch](submission/elevator-pitch.txt), and [Built with tags](submission/built-with.txt).
+
 ## Project
 
 **VieHackathon | Chemistry workbook**
@@ -14,7 +16,7 @@ VieHackathon gives students a short sequence to work through: record a predictio
 
 ## What the demo shows
 
-- A complete precipitation lesson, including a prediction that does not match the result.
+- A complete iron/copper sulfate lesson, including a prediction that does not match the result.
 - A qualitative reaction model, a particle diagram, and the recorded equation.
 - Optional tutor feedback based on the student's explanation and server-selected lesson.
 - A follow-up question and a saved notebook entry.

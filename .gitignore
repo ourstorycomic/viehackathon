@@ -11,3 +11,7 @@ test-results/
 .next-e2e/
 .tools/
 exports/
+# Local demo recording/editing tools are kept outside the application repository.
+/scripts/demo/
+__pycache__/
+*.py[cod]

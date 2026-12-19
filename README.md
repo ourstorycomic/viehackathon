@@ -40,7 +40,7 @@ Guided observations include a tilting reagent bottle, a continuous pour, droplet
 
 Filmed evidence is available after a guided observation and from the lab's searchable video library. The catalog includes **84 attributed Commons clips**, **two curated English publisher sources**, and SimLab's **109-entry multilingual source index**. English publisher sources appear first; the multilingual index is opt-in. The lab shows compact thumbnails, and a separate library provides search, filters, and pagination. These are source entries, not a count of distinct reactions. Pair matching is explicit, condition differences are labelled, and YouTube's player connects only after a learner requests it. Students are prompted to compare a visible detail with the model and identify unknown conditions.
 
-See [video sources and demo production](docs/VIDEO.md) for provenance, limitations, and the reproducible recording/editing workflow.
+See [reaction media sources](docs/VIDEO.md) for provenance and matching limitations.
 
 ![Lesson list](docs/images/studio.png)
 

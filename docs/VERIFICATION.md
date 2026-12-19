@@ -65,14 +65,6 @@ The final mobile run also caught and corrected navigation overflow caused by the
 
 The final browser run covers discovery from the study desk, a fixed paper after reload, submitted-answer retention, four answers not earning a completed day, completion over two study dates, a continuing streak, different profile seeds, mobile navigation, and grading by authored meaning after lesson options shuffle. The unit suite also checks unique reaction setups, every numerical mole-ratio variant, restored legacy packets, and progress when a profile seed changes.
 
-## Demo export verification
-
-The English submission edit is approximately 2:13 and the full walkthrough approximately 5:44, with 12 and 20 chapters respectively. Both final MP4s decode completely as H.264/AAC, 1920 × 1080 at 30 fps. They include an original instrumental bed ducked beneath speech, captured application sound cues, short captions, paper reveals and brief animated chapter text. The daily-exam footage was recorded again after the final UI copy correction; its four focused browser regressions passed against the new production build.
-
-The earlier export lost audio samples during per-scene loudness processing. The editor now uses static gain and explicit sample counts, and verifies the full audio duration. Cross-correlation matches every narration stem against both completed mixes, with maximum measured placement error below 0.023 seconds across all 32 chapters. Caption timing uses the synthesis word boundaries; independent final-mix transcription checks all 72 submission phrases. The median phrase starts 0.077 seconds before its estimated spoken onset; none starts more than 0.3 seconds late. ASR intervals that absorb a preceding pause are excluded from the phrase estimate. The generated timing reports record the measurements and file hashes. Packaging checks those hashes and ZIP integrity.
-
-See [the video workflow](VIDEO.md) for reproducible commands. These are local recordings with sample learner responses. They have not been uploaded to YouTube.
-
 ## Screenshots
 
 [`docs/images`](images/) contains actual local app captures from a sample guest learning session. The screenshot script uses its own isolated browser profile. It does not access real student data or expose API credentials.

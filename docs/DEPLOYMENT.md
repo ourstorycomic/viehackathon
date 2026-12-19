@@ -2,6 +2,12 @@
 
 This guide configures the real cloud notebook. A successful local build alone does not provision a database or deploy a site.
 
+## Which environment file to use
+
+`.env.example` is a public template and is not loaded by Next.js. `.env.local` is the ignored local configuration with real values. They should use the same variable names, but the template must not contain secrets. Vercel has its own environment settings; the ignored local file is not uploaded through Git.
+
+`GROQ_API_KEY` enables live coaching. `GROQ_MODEL` selects the model. `DATABASE_URL` connects the optional Neon notebook. `NEXT_PUBLIC_SITE_URL` is an optional public URL for previews and can remain empty on Vercel. The daily exam and streak remain browser-based even when the lesson notebook uses Neon.
+
 ## 1. Connect the repository
 
 Import this GitHub repository into your Vercel project, or keep the existing project connected. Use the Next.js framework preset, the repository root as the root directory, `npm run build` as the build command, and the default output settings. Choose Node.js 22 or a later supported runtime.
@@ -10,7 +16,7 @@ The existing project does not need a new hostname. Deployment should serve the l
 
 ## 2. Create and connect Neon
 
-Open **Vercel → your project → Storage → Create/Connect Database**, select the **Neon Postgres** Marketplace integration, and choose a region near the Vercel function region. Review the provider’s plan before creating resources.
+Open **Vercel → your project → Storage → Create/Connect Database**, select the **Neon Postgres** Marketplace integration, and choose a region near the Vercel function region. Alternatively, start from the [Neon Marketplace page](https://vercel.com/marketplace/neon). Review the provider’s plan before creating resources. This application uses its own anonymous guest session, so Neon Auth and Realtime are not required.
 
 Connect the database to the project and the intended environment scopes. The integration should supply `DATABASE_URL`; `POSTGRES_URL` is also accepted by VieHackathon as a fallback. Use the actual integration-provided connection string. The driver is the Neon serverless driver; an arbitrary Supabase URL is not a drop-in substitute for its HTTP transport.
 
@@ -34,7 +40,7 @@ The default model was verified with the Groq models API. A different model must 
 
 ## 4. Run the schema migration
 
-Copy `.env.example` to the ignored `.env.local` file and add the same Neon connection locally, then run:
+Add the actual Neon connection as `DATABASE_URL` in the ignored `.env.local` file. If the local file already exists, preserve its API key and add or update only the database variable. Copy the template only for a fresh setup. Then run:
 
 ```bash
 npm ci

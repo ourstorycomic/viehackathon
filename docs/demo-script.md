@@ -1,6 +1,6 @@
 # VieHackathon: English submission script
 
-Target: under three minutes. See [the production workflow](VIDEO.md). The spoken text below matches the current submission narration.
+Target: under three minutes. See [the submission guide](SUBMISSION.md). The spoken text below matches the current submission demo.
 
 ## A plausible mistake
 
